@@ -1,1 +1,1 @@
-Welcome to the zettsu-t.github.io wiki!
+Welcome to the zettsu-t wiki!
