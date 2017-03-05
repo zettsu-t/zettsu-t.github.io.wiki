@@ -1,0 +1,66 @@
+# Books for programmers
+
+## Programming
+
+|Title|Author(s)|Year|Publisher|
+|:---|:---|:---|:---|
+|The Art of Readable Code: Simple and Practical Techniques for Writing Better Code|Dustin Boswell and Trevor Foucher|2011|O'Reilly Media|
+|The Practice of Programming|Brian W.Kernighan and Rob Pike|1999|Addison-Wesley|
+|Programming Pearls 2nd Edition|Jon Bentley|1999|Addison-Wesley Professional|
+|Hacker's Delight 2nd Edition|Henry S. Warren Jr.|2012|Addison-Wesley Professional|
+|Hacking: The Art of Exploitation 2nd Edition|Jon Erickson|2008|No Starch Press|
+|Puzzles for Programmers and Pros|Dennis E. Shasha|2007|Wrox|
+|Cracking the Coding Interview: 189 Programming Questions and Solutions 6th Edition|Gayle Laakmann McDowell|2015|CareerCup|
+|Algorithm Design|Jon Kleinberg and Eva Tardos|2013|Pearson Education|
+|The Garbage Collection Handbook: The Art of Automatic Memory Management|Richard Jones, Antony Hosking, and Eliot Moss|2011| Chapman and Hall/CRC|
+|The Art of Multiprocessor Programming|Maurice Herlihy and Nir Shavit|2012|Morgan Kaufmann|
+|Structured Analysis and System Specification|Tom Demarco|1979|Prentice Hall|
+
+## Programming languages
+
+|Title|Author(s)|Year|Publisher|
+|:---|:---|:---|:---|
+|The C Programming Language 2nd Edition|Brian W. Kernighan and Dennis M. Ritchie|1988|Prentice Hall|
+|The C++ Programming Language 4th Edition|Bjarne Stroustrup|2013|Addison-Wesley Professional|
+|Effective C++: 55 Specific Ways to Improve Your Programs and Designs 3rd Edition|Scott Meyers|2005|Addison-Wesley Professional|
+|More Effective C++: 35 New Ways to Improve Your Programs and Designs|Scott Meyers|1996|Addison-Wesley Professional|
+|Effective Modern C++: 42 Specific Ways to Improve Your Use of C++11 and C++14|Scott Meyers|2014|O'Reilly Media|
+|Beyond the C++ Standard Library: An Introduction to Boost|Björn Karlsson|2005|Addison-Wesley Professional|
+|Modern C++ Design: Generic Programming and Design Patterns Applied|Andrei Alexandrescu|2001|Addison-Wesley Professional|
+|Exceptional C++ Style: 40 New Engineering Puzzles, Programming Problems, and Solutions|Herb Sutter|2004|Addison-Wesley Professional|
+|More Exceptional C++: 40 New Engineering Puzzles, Programming Problems, and Solutions|Herb Sutter|2001|Addison-Wesley Professional|
+|API Design for C++|Martin Reddy|2011|Morgan Kaufmann|
+|The Ruby Programming Language: Everything You Need to Know|David Flanagan and Yukihiro Matsumoto|2008|O'Reilly Media|
+|Effective Ruby: 48 Specific Ways to Write Better Ruby|PeterJ.Jones|2014|Addison-Wesley Professional|
+|Metaprogramming Ruby 2: Program Like the Ruby Pros|Paolo Perrotta|2014|Pragmatic Bookshelf|
+|Learn You a Haskell for Great Good!: A Beginner's Guide|Miran Lipovača|2011|No Starch Press|
+
+## Software development
+
+|Title|Author(s)|Year|Publisher|
+|:---|:---|:---|:---|
+|Learning UML 2.0: A Pragmatic Introduction to UML|Russ Miles and Kim Hamilton|2006|O'Reilly Media|
+|Design Patterns: Elements of Reusable Object-Oriented Software|Erich Gamma, Ralph Johnson, Richard Helm and John Vlissides|1994|Addison-Wesley Professional|
+|The Pragmatic Programmer: From Journeyman to Master|Andrew Hunt and David Thomas|1999|Addison-Wesley Professional|
+|Code Complete: A Practical Handbook of Software Construction 2nd Edition|Steve McConnell|2004|Microsoft Press|
+|Secure Coding in C and C++ 2nd Edition|Robert C. Seacord|2012|Addison-Wesley Professional|
+|Test Driven Development for Embedded C|James W. Grenning|2011|Pragmatic Bookshelf|
+|Testing Computer Software 2nd Edition|Cem Kaner, Hung Quoc Nguyen and Jack Falk|1993|Coriolis Group|
+|Software Testing Techniques|Boris Beizer|1990|Van Nostrand Reinhold|
+|Refactoring: Improving the Design of Existing Code|Martin Fowler|1999|Addison-Wesley Professional|
+|Working Effectively with Legacy Code|Michael C. Feathers|2004|Prentice Hall|
+|Peer Reviews in Software: A Practical Guide|Karl E.Wiegers|2001|Addison-Wesley Professional|
+|Making Software: What Really Works, and Why We Believe It|Andy Oram and Greg Wilson|2010|O'Reilly Media|
+
+## Real software development
+
+|Title|Author(s)|Year|Publisher|
+|:---|:---|:---|:---|
+|Peopleware: Productive Projects and Teams 3rd Edition|Tom Demarco and Timothy Lister|2013|Addison-Wesley Professional|
+|Joel on Software|Joel Spolsky|2004|Apress|
+|More Joel on Software|Joel Spolsky|2008|Apress|
+|Death March 2nd Edition|Edward Yourdon|2003|Prentice Hall|
+|Adrenaline Junkies and Template Zombies: Understanding Patterns of Project Behavior|Tom DeMarco, Peter Hruschka, Tim Lister, Steve McMenamin, James Robertson and Suzanne Robertson|2008|Dorset House|
+|The Mythical Man-Month: Essays on Software Engineering  Anniversary Edition|Frederick P. Brooks Jr.|1995|Addison-Wesley Professional|
+|AntiPatterns: Refactoring Software, Architectures, and Projects in Crisis|William J. Brown, Raphael C. Malveau, Hays W. "Skip" McCormick III and Thomas J. Mowbray|1998|Wiley|
+|Showstopper!: The Breakneck Race to Create Windows NT and the Next Generation at Microsoft|G. Pascal Zachary|2014|Open Road Media|
