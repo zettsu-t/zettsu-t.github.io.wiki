@@ -28,11 +28,11 @@ C++がいつも連れ歩いている天才。平方根を小数点以下一万�
 
 ## JavaScript : 本田未央
 
-クラスメイトにしたい女の子No.1。あなたもブラウザで、今日も実行しているはず。友達もたくさんいる(altJS)。頭がよく、運動能力も高く、状況を読んで適応するのも早い(tracing JIT compilation)。
+クラスメイトにしたい女の子No.1。あなたもブラウザで、今日も実行しているはず。たくさんいるお友達(altJS)が横断幕を作って持ってきてくれたくらい人気者である。頭がよく、運動能力も高く、状況を読んで適応するのも早い(tracing JIT compilation)。
 
 ## Java : 島村卯月
 
-どこにでもいる(run everywhere)普通の女の子、に見えるが、どこにでもいるということ自体が普通ではなく華がある。かつてメモリ解放に悩まされたプログラマを笑顔にした。実行時に最適化ですね、頑張りますっ。
+どこにでもいる(run everywhere)普通の女の子、に見えるが、どこにでもいるということ自体が普通ではなく華がある。シンデレラの舞踏会ではセンターを務めた([TIOBE index](http://www.tiobe.com/tiobe-index)では2017年3月時点で一位である)。かつてメモリ管理に悩まされたプログラマを笑顔にした。実行時に最適化ですね、頑張りますっ。
 
 ## Scala : 渋谷凛
 
@@ -40,11 +40,11 @@ Javaのhot spot VMがキラキラで眩しかったから、私も輝けるか�
 
 ## Assembly : 赤城みりあ
 
-元気いっぱいで、今も語彙(BMI : Bit Manipulation Instruction Setsとか、AVX-512とか)がどんどん増えていく小学生。
+元気いっぱいで、今も語彙(BMI : Bit Manipulation Instruction Setsとか、AVX-512とか)がどんどん増えていく小学生。お外(register renaming)でみんなで一緒に歌う(superscalarとSIMD)ことで通行人を巻き込んでいく。
 
 ## VBA (Visual Basic for Applications) : 城ヶ崎莉嘉
 
-Excelファイルをキラキラにデコって、オフィスのみんなをノックアウトしちゃう子。姉のVisual Basic(城ヶ崎美嘉)に憧れてこの世界に入った。
+Excelファイルをキラキラにデコって、オフィスのみんなをノックアウトしちゃう子。姉のVisual Basic(城ヶ崎美嘉)に憧れてこの世界に入った。木登りして虫を捕まえていたが、虫といえばLotus 123に由来する、1900年を閏年とみなすかどうかの動作についてJoel Spolsky氏の[逸話](https://www.joelonsoftware.com/2006/06/16/my-first-billg-review/)がある。
 
 ## Make : 神崎蘭子
 
