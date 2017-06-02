@@ -18,7 +18,7 @@
 |ガベージコレクション 自動的メモリ管理を構成する理論と実装|Richard Jones, Antony Hosking, Eliot Moss 著/前田敦司, 鵜川始陽, 小宮常康 訳|2016/03|翔泳社|
 |The Art of Multiprocessor Programming 並行プログラミングの原理から実践まで|Maurice Herlihy, Nir Shavit 著/株式会社クイープ 訳|2009/09|アスキー・メディアワークス|
 |構造化分析とシステム仕様 目指すシステムを明確にするモデル化技法|Tom Demarco 著/高梨智弘, 黒田順一郎 訳|1994/09|日経BP社|
-|わかばちゃんと学ぶ Git使い方入門<GitHub、Bitbucket、SourceTree>|湊川あい著, DQNEO監修|2017/4|C&R研究所|
+|わかばちゃんと学ぶ Git使い方入門<GitHub、Bitbucket、SourceTree>|湊川あい著, DQNEO監修|2017/04|C&R研究所|
 
 ## プログラミング言語
 
