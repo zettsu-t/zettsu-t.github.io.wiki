@@ -15,6 +15,7 @@
 |The Garbage Collection Handbook: The Art of Automatic Memory Management|Richard Jones, Antony Hosking, and Eliot Moss|2011| Chapman and Hall/CRC|
 |The Art of Multiprocessor Programming|Maurice Herlihy and Nir Shavit|2012|Morgan Kaufmann|
 |Structured Analysis and System Specification|Tom Demarco|1979|Prentice Hall|
+|Effective Debugging: 66 Specific Ways to Debug Software and Systems|Diomidis Spinellis|2016|Addison-Wesley Professional|
 
 ## Programming languages
 
