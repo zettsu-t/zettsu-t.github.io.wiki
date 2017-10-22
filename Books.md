@@ -36,6 +36,8 @@
 |Exceptional C++ Style 40のクイズ形式によるプログラム問題と解法=スタイル編|Herb Sutter 著/浜田光之 監修/浜田真理 訳|2006/09|ピアソンエデュケーション|
 |More Exceptional C++ さらに40のクイズ形式によるプログラム問題と解法|Herb Sutter 著/浜田光之 監修/浜田真理 訳|2008/11|ピアソンエデュケーション|
 |C++のためのAPIデザイン|Martin Reddy 著/三宅 陽一郎 監修/ホジソンますみ 訳|2012/10|ソフトバンククリエイティブ|
+|入門 Python 3|Bill Lubanovic 著/斎藤康毅 監訳, 長尾高弘 訳|2015/12|オライリー・ジャパン|
+|Effective Python Pythonプログラムを改良する59項目|Brett Slatkin 著/黒川利明 訳, 石本敦夫 監修|2016/01|オライリー・ジャパン|
 |プログラミング言語 Ruby|まつもとゆきひろ, David Flanagan 著/卜部昌平 監訳/長尾高弘 訳|2009/01|オライリー・ジャパン|
 |Effective Ruby|PeterJ.Jones 著/arton 監修/長尾高弘 訳|2015/01|翔泳社|
 |メタプログラミングRuby 第2版|Paolo Perrotta 著/角征典 訳|2015/10|オライリー・ジャパン|
