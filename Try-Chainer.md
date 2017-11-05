@@ -48,6 +48,8 @@ $ pip install C:\フルパス\numpy‑1.13.3+mkl‑cp36‑cp36m‑win_amd64.whl
 
 初めての機械学習の定番は、顔画像による人物判定のようなので(?)、numpy, Pillow, chainer, opencv-python, scikit-image, scikit_learn の各パッケージをインストールする。
 
+Pythonスクリプトの検査のために、pylintをインストールする。pip install pylintに失敗したら、先にwrapt-1.10.11-cp36-cp36m-win_amd64.whlをインストールする。
+
 ### Cygwinシェルから使えるようエイリアスを設定する(任意)
 
 ```bash
