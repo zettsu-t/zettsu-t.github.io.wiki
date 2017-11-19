@@ -38,7 +38,13 @@ MinGW GCCにPATHを通す。
 $ set PATH=C:\MinGW\bin;%PATH%
 ```
 
-### pipでパッケージをインストールする
+### conda/pipでパッケージをインストールする
+
+Anacondaを使うときはまずcondaでインストールし、そうではうまくいかない場合(例えばcondaではChainer 2.1.0がインストールされるので、Chainer 3.0.0をインストールしたい)場合はpipを使う。condaにパッケージ名だけを指定してインストールする。
+
+```bash
+$ conda install numpy
+```
 
 pipにパッケージ名だけを指定してインストールする。MinGW GCCでコンパイルできる環境があれば、バイナリが必要なパッケージもインストールできる。
 
@@ -57,6 +63,17 @@ $ pip install C:\フルパス\numpy‑1.13.3+mkl‑cp36‑cp36m‑win_amd64.whl
 Pythonスクリプトの検査のために、pylintをインストールする。pip install pylintに失敗したら、先にwrapt-1.10.11-cp36-cp36m-win_amd64.whlをインストールする。
 
 インストールに失敗するのは、インストールしたいパッケージそのものではなく、インストールしたいパッケージが依存している別のパッケージということがある。そのときは依存しているパッケージ.whlをインストールする。cp932が元でインストールできない、とエラーメッセージが出たら、落ち着いてwhlを探すとよい。
+
+### Theanoパッケージをインストールする
+
+Theanoパッケージをインストールするときに、C++に::hypotがないと言われてコンパイルエラーになることがある。~/.theanorcに下記の通りコンパイルオプションを書いてからインストールする。
+
+```text
+[gcc](改行)
+cxxflags = -D_hypot=hypot
+```
+
+[元記事](https://stackoverflow.com/questions/38536788/g-error-on-import-of-theano-on-windows-7)には、C:/Users/_username_ 以下に.theanorcを置くとされているが、環境変数 _HOME_ を設定しているときはそこに置く。
 
 ### Cygwinシェルから使えるようエイリアスを設定する(任意)
 
