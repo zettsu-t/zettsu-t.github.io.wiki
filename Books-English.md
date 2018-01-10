@@ -33,10 +33,12 @@
 |API Design for C++|Martin Reddy|2011|Morgan Kaufmann|
 |Introducing Python|Bill Lubanovic|2014|Oreilly & Associates|
 |Effective Python: 59 Specific Ways to Write Better Python|Brett Slatkin|2015|Addison-Wesley Professional|
+|Fluent Python Clear, Concise, and Effective Programming|Luciano Ramalho|2015|O'Reilly Media|
 |The Ruby Programming Language: Everything You Need to Know|David Flanagan and Yukihiro Matsumoto|2008|O'Reilly Media|
 |Effective Ruby: 48 Specific Ways to Write Better Ruby|PeterJ.Jones|2014|Addison-Wesley Professional|
 |Metaprogramming Ruby 2: Program Like the Ruby Pros|Paolo Perrotta|2014|Pragmatic Bookshelf|
 |Learn You a Haskell for Great Good!: A Beginner's Guide|Miran Lipovača|2011|No Starch Press|
+|R for Marketing Research and Analytics|Christopher N. Chapman and Elea McDonnell Feit|2015|Springer|
 
 ## Software development
 
