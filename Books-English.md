@@ -31,6 +31,7 @@
 |Exceptional C++ Style: 40 New Engineering Puzzles, Programming Problems, and Solutions|Herb Sutter|2004|Addison-Wesley Professional|
 |More Exceptional C++: 40 New Engineering Puzzles, Programming Problems, and Solutions|Herb Sutter|2001|Addison-Wesley Professional|
 |API Design for C++|Martin Reddy|2011|Morgan Kaufmann|
+|Programming Rust: Fast, Safe Systems Development|Jim Blandy and Jason Orendorff|2017|O'Reilly Media|
 |Introducing Python|Bill Lubanovic|2014|Oreilly & Associates|
 |Effective Python: 59 Specific Ways to Write Better Python|Brett Slatkin|2015|Addison-Wesley Professional|
 |Fluent Python Clear, Concise, and Effective Programming|Luciano Ramalho|2015|O'Reilly Media|
