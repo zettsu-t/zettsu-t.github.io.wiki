@@ -40,6 +40,7 @@
 |Metaprogramming Ruby 2: Program Like the Ruby Pros|Paolo Perrotta|2014|Pragmatic Bookshelf|
 |Learn You a Haskell for Great Good!: A Beginner's Guide|Miran Lipovača|2011|No Starch Press|
 |R for Marketing Research and Analytics|Christopher N. Chapman and Elea McDonnell Feit|2015|Springer|
+|R for Everyone: Advanced Analytics and Graphics, 2nd Edition|Jared P. Lander|2017|Addison-Wesley Professional|
 
 ## Software development
 
