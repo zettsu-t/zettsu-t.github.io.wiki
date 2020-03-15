@@ -41,6 +41,9 @@
 |Learn You a Haskell for Great Good!: A Beginner's Guide|Miran Lipovača|2011|No Starch Press|
 |R for Marketing Research and Analytics|Christopher N. Chapman and Elea McDonnell Feit|2015|Springer|
 |R for Everyone: Advanced Analytics and Graphics, 2nd Edition|Jared P. Lander|2017|Addison-Wesley Professional|
+|R Cookbook 2nd Edition|James (JD) Long and Paul Teetor|2019/09|https://rc2e.com/|
+|R for Data Science|Garrett Grolemund and Hadley Wickham|2017/01|https://r4ds.had.co.nz/|
+|Advanced R|Hadley Wickham|2019/05|https://adv-r.hadley.nz/|
 
 ## Software development
 
