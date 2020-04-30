@@ -44,6 +44,7 @@
 |R Cookbook 2nd Edition|James (JD) Long and Paul Teetor|2019/09|https://rc2e.com/|
 |R for Data Science|Garrett Grolemund and Hadley Wickham|2017/01|https://r4ds.had.co.nz/|
 |Advanced R|Hadley Wickham|2019/05|https://adv-r.hadley.nz/|
+|R packages|Hadley Wickham|2015/04|http://r-pkgs.had.co.nz/|
 
 ## Software development
 
