@@ -80,6 +80,7 @@
 |ピープルウエア 第3版 ヤル気こそプロジェクト成功の鍵|Tom Demarco, Timothy Lister 著/松原友夫, 山浦恒央, 長尾高弘 訳|2013/12|日経BP社|
 |Joel on Software|Joel Spolsky 著/青木靖 訳|2005/12|オーム社|
 |More Joel on Software|Joel Spolsky 著/青木靖 訳|2009/04|翔泳社|
+|ゆとりの法則 誰も書かなかったプロジェクト管理の誤解|Tom DeMarco 著/伊豆原弓 訳|2001/11|日経BP社|
 |デスマーチ 第2版 ソフトウエア開発プロジェクトはなぜ混乱するのか|Edward Yourdon 著/松原友夫, 山浦恒央 訳|2006/05|日経BP社|
 |アドレナリンジャンキー プロジェクトの現在と未来を映す86パターン|Tom DeMarco, Peter Hruschka, Tim Lister, Steve McMenamin, James Robertson, Suzanne Robertson 著/伊豆原弓 訳|2009/10|日経BP社|
 |人月の神話 新装版|Frederick P. Brooks Jr. 著/滝沢徹, 牧野祐子, 富澤昇 訳|2014/04|丸善出版|

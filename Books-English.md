@@ -71,6 +71,7 @@
 |Peopleware: Productive Projects and Teams 3rd Edition|Tom Demarco and Timothy Lister|2013|Addison-Wesley Professional|
 |Joel on Software|Joel Spolsky|2004|Apress|
 |More Joel on Software|Joel Spolsky|2008|Apress|
+|Slack: Getting Past Burnout, Busywork, and the Myth of Total Efficiency|Tom Demarco|2001|Broadway|
 |Death March 2nd Edition|Edward Yourdon|2003|Prentice Hall|
 |Adrenaline Junkies and Template Zombies: Understanding Patterns of Project Behavior|Tom DeMarco, Peter Hruschka, Tim Lister, Steve McMenamin, James Robertson and Suzanne Robertson|2008|Dorset House|
 |The Mythical Man-Month: Essays on Software Engineering  Anniversary Edition|Frederick P. Brooks Jr.|1995|Addison-Wesley Professional|
