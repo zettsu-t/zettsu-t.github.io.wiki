@@ -19,7 +19,7 @@
 |The Art of Multiprocessor Programming 並行プログラミングの原理から実践まで|Maurice Herlihy, Nir Shavit 著/株式会社クイープ 訳|2009/09|アスキー・メディアワークス|
 |構造化分析とシステム仕様 目指すシステムを明確にするモデル化技法|Tom Demarco 著/高梨智弘, 黒田順一郎 訳|1994/09|日経BP社|
 |まつもとゆきひろ コードの未来|まつもとゆきひろ 著|2012/05|日経BP社|
-|わかばちゃんと学ぶ Git使い方入門<GitHub、Bitbucket、SourceTree>|湊川あい著, DQNEO監修|2017/04|C&R研究所|
+|わかばちゃんと学ぶ Git使い方入門<GitHub、Bitbucket、SourceTree>|湊川あい 著, DQNEO 監修|2017/04|C&R研究所|
 |Effective Debugging ソフトウェアとシステムをデバッグする66項目|Diomidis Spinellis 著/黒川利明 訳/大岩尚宏 監修|2017/06|オライリー・ジャパン|
 
 ## プログラミング言語
@@ -53,6 +53,14 @@
 |R言語徹底解説|Hadley Wickham 著/石田基広, 市川太祐, 高柳慎一, 福島真太朗 訳|2016/02|共立出版|
 |Rパッケージ開発入門 テスト、文書化、コード共有の手法を学ぶ|Hadley Wickham 著/瀬戸山雅人, 石井弓美子, 古畠敦 訳|2016/2|オライリー・ジャパン|
 
+## 他人に読んで頂く文章を書く
+
+|書名|著者|発行年|出版社|
+|:---|:---|:---|:---|
+|数学文章作法 基礎編, 推敲編|結城浩 著|2013/04, 2014/12|筑摩書房|
+|伝わるデザインの基本 よい資料を作るためのレイアウトのルール|高橋佑磨, 片山なつ 著|2016/08|技術評論社|
+|日本人の英語|Mark Petersen 著|1988/04|岩波書店|
+
 ## 開発工程
 
 |書名|著者|発行年|出版社|
@@ -84,6 +92,7 @@
 |デスマーチ 第2版 ソフトウエア開発プロジェクトはなぜ混乱するのか|Edward Yourdon 著/松原友夫, 山浦恒央 訳|2006/05|日経BP社|
 |アドレナリンジャンキー プロジェクトの現在と未来を映す86パターン|Tom DeMarco, Peter Hruschka, Tim Lister, Steve McMenamin, James Robertson, Suzanne Robertson 著/伊豆原弓 訳|2009/10|日経BP社|
 |人月の神話 新装版|Frederick P. Brooks Jr. 著/滝沢徹, 牧野祐子, 富澤昇 訳|2014/04|丸善出版|
+|プロジェクトマネジメント知識体系ガイド PMBOKガイド 第6版|Project Management Institute 著|2018/01|Project Management Institute|
 |新装版 アンチパターン ソフトウェア危篤患者の救出|William J. Brown, Raphael C. Malveau, Hays W. "Skip" McCormick III, Thomas J. Mowbray 著/岩谷宏 訳|2002/7|ソフトバンククリエイティブ|
 |闘うプログラマー 新装版|G. Pascal Zachary 著/ 山岡洋一 訳|2009/07|日経BP社|
 
