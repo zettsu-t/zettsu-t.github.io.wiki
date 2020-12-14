@@ -62,6 +62,7 @@
 |Refactoring: Improving the Design of Existing Code|Martin Fowler|1999|Addison-Wesley Professional|
 |Working Effectively with Legacy Code|Michael C. Feathers|2004|Prentice Hall|
 |Peer Reviews in Software: A Practical Guide|Karl E.Wiegers|2001|Addison-Wesley Professional|
+|A Guide to the Project Management Body of Knowledge : Sixth Edition|Project Management Institute|2017|Project Management Institute|
 |Making Software: What Really Works, and Why We Believe It|Andy Oram and Greg Wilson|2010|O'Reilly Media|
 
 ## Real software development
@@ -75,6 +76,5 @@
 |Death March 2nd Edition|Edward Yourdon|2003|Prentice Hall|
 |Adrenaline Junkies and Template Zombies: Understanding Patterns of Project Behavior|Tom DeMarco, Peter Hruschka, Tim Lister, Steve McMenamin, James Robertson and Suzanne Robertson|2008|Dorset House|
 |The Mythical Man-Month: Essays on Software Engineering  Anniversary Edition|Frederick P. Brooks Jr.|1995|Addison-Wesley Professional|
-|A Guide to the Project Management Body of Knowledge : Sixth Edition|Project Management Institute|2017|Project Management Institute|
 |AntiPatterns: Refactoring Software, Architectures, and Projects in Crisis|William J. Brown, Raphael C. Malveau, Hays W. "Skip" McCormick III and Thomas J. Mowbray|1998|Wiley|
 |Showstopper!: The Breakneck Race to Create Windows NT and the Next Generation at Microsoft|G. Pascal Zachary|2014|Open Road Media|

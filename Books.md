@@ -79,6 +79,7 @@
 |レガシーコード改善ガイド|Michael C. Feathers 著/ウルシステムズ株式会社 監訳/平澤章, 越智典子, 稲葉信之, 田村友彦, 小堀真義 訳|2009/07|翔泳社|
 |ピアレビュー|Karl E.Wiegers 著/大久保雅一 訳|2004/02|日経BP社|
 |定量的品質予測のススメ ITシステム開発における品質予測の実践的アプローチ|独立行政法人情報処理推進機構 ソフトウェア・エンジニアリング・センター 編集|2008/11|オーム社|
+|プロジェクトマネジメント知識体系ガイド PMBOKガイド 第6版|Project Management Institute 著|2018/01|Project Management Institute|
 |Making Software エビデンスが変えるソフトウェア開発|Andy Oram, Greg Wilson 編/久野禎子, 久野靖 訳|2011/09|オライリー・ジャパン|
 
 ## 開発の現実
@@ -92,7 +93,6 @@
 |デスマーチ 第2版 ソフトウエア開発プロジェクトはなぜ混乱するのか|Edward Yourdon 著/松原友夫, 山浦恒央 訳|2006/05|日経BP社|
 |アドレナリンジャンキー プロジェクトの現在と未来を映す86パターン|Tom DeMarco, Peter Hruschka, Tim Lister, Steve McMenamin, James Robertson, Suzanne Robertson 著/伊豆原弓 訳|2009/10|日経BP社|
 |人月の神話 新装版|Frederick P. Brooks Jr. 著/滝沢徹, 牧野祐子, 富澤昇 訳|2014/04|丸善出版|
-|プロジェクトマネジメント知識体系ガイド PMBOKガイド 第6版|Project Management Institute 著|2018/01|Project Management Institute|
 |新装版 アンチパターン ソフトウェア危篤患者の救出|William J. Brown, Raphael C. Malveau, Hays W. "Skip" McCormick III, Thomas J. Mowbray 著/岩谷宏 訳|2002/7|ソフトバンククリエイティブ|
 |闘うプログラマー 新装版|G. Pascal Zachary 著/ 山岡洋一 訳|2009/07|日経BP社|
 
