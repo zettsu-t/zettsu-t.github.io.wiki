@@ -16,6 +16,7 @@
 |The Art of Multiprocessor Programming|Maurice Herlihy and Nir Shavit|2012|Morgan Kaufmann|
 |Structured Analysis and System Specification|Tom Demarco|1979|Prentice Hall|
 |Effective Debugging: 66 Specific Ways to Debug Software and Systems|Diomidis Spinellis|2016|Addison-Wesley Professional|
+|Bioinformatics Data Skills|Vince Buffalo|2015|O'Reilly Media|
 
 ## Programming languages
 
@@ -42,10 +43,10 @@
 |Learn You a Haskell for Great Good!: A Beginner's Guide|Miran Lipovača|2011|No Starch Press|
 |R for Marketing Research and Analytics|Christopher N. Chapman and Elea McDonnell Feit|2015|Springer|
 |R for Everyone: Advanced Analytics and Graphics, 2nd Edition|Jared P. Lander|2017|Addison-Wesley Professional|
-|R Cookbook 2nd Edition|James (JD) Long and Paul Teetor|2019/09|https://rc2e.com/|
-|R for Data Science|Garrett Grolemund and Hadley Wickham|2017/01|https://r4ds.had.co.nz/|
-|Advanced R|Hadley Wickham|2019/05|https://adv-r.hadley.nz/|
-|R packages|Hadley Wickham|2015/04|http://r-pkgs.had.co.nz/|
+|R Cookbook 2nd Edition|James (JD) Long and Paul Teetor|2019|https://rc2e.com/|
+|R for Data Science|Garrett Grolemund and Hadley Wickham|2017|https://r4ds.had.co.nz/|
+|Advanced R|Hadley Wickham|2019|https://adv-r.hadley.nz/|
+|R packages|Hadley Wickham|2015|http://r-pkgs.had.co.nz/|
 
 ## Software development
 
