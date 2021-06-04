@@ -47,6 +47,7 @@
 |R for Data Science|Garrett Grolemund and Hadley Wickham|2017|https://r4ds.had.co.nz/|
 |Advanced R|Hadley Wickham|2019|https://adv-r.hadley.nz/|
 |R packages|Hadley Wickham|2015|http://r-pkgs.had.co.nz/|
+|Mastering Shiny|Hadley Wickham|2020|https://mastering-shiny.org/|
 
 ## Software development
 
