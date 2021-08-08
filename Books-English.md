@@ -48,19 +48,21 @@
 |Advanced R|Hadley Wickham|2019|https://adv-r.hadley.nz/|
 |R packages|Hadley Wickham|2015|http://r-pkgs.had.co.nz/|
 |Mastering Shiny|Hadley Wickham|2020|https://mastering-shiny.org/|
-|Engineering Production-Grade Shiny Apps|Colin Fay, Sébastien Rochette, Vincent Guyader and Cervan Girard|2021|https://engineering-shiny.org/|
+|Engineering Production-Grade Shiny Apps|Colin Fay, Sébastien Rochette, Vincent Guyader, and Cervan Girard|2021|https://engineering-shiny.org/|
+|Effective SQL: 61 Specific Ways to Write Better SQL|John L. Viescas, Douglas J. Steele, and Ben G. Clothier|2017|Addison-Wesley Professional|
+|SQL Antipatterns: Avoiding the Pitfalls of Database Programming|Bill Karwin|2010|Pragmatic Bookshelf|
 
 ## Software development
 
 |Title|Author(s)|Year|Publisher|
 |:---|:---|:---|:---|
 |Learning UML 2.0: A Pragmatic Introduction to UML|Russ Miles and Kim Hamilton|2006|O'Reilly Media|
-|Design Patterns: Elements of Reusable Object-Oriented Software|Erich Gamma, Ralph Johnson, Richard Helm and John Vlissides|1994|Addison-Wesley Professional|
+|Design Patterns: Elements of Reusable Object-Oriented Software|Erich Gamma, Ralph Johnson, Richard Helm, and John Vlissides|1994|Addison-Wesley Professional|
 |The Pragmatic Programmer: From Journeyman to Master|Andrew Hunt and David Thomas|1999|Addison-Wesley Professional|
 |Code Complete: A Practical Handbook of Software Construction 2nd Edition|Steve McConnell|2004|Microsoft Press|
 |Secure Coding in C and C++ 2nd Edition|Robert C. Seacord|2012|Addison-Wesley Professional|
 |Test Driven Development for Embedded C|James W. Grenning|2011|Pragmatic Bookshelf|
-|Testing Computer Software 2nd Edition|Cem Kaner, Hung Quoc Nguyen and Jack Falk|1993|Coriolis Group|
+|Testing Computer Software 2nd Edition|Cem Kaner, Hung Quoc Nguyen, and Jack Falk|1993|Coriolis Group|
 |Software Testing Techniques|Boris Beizer|1990|Van Nostrand Reinhold|
 |Refactoring: Improving the Design of Existing Code|Martin Fowler|1999|Addison-Wesley Professional|
 |Working Effectively with Legacy Code|Michael C. Feathers|2004|Prentice Hall|
@@ -77,7 +79,7 @@
 |More Joel on Software|Joel Spolsky|2008|Apress|
 |Slack: Getting Past Burnout, Busywork, and the Myth of Total Efficiency|Tom Demarco|2001|Broadway|
 |Death March 2nd Edition|Edward Yourdon|2003|Prentice Hall|
-|Adrenaline Junkies and Template Zombies: Understanding Patterns of Project Behavior|Tom DeMarco, Peter Hruschka, Tim Lister, Steve McMenamin, James Robertson and Suzanne Robertson|2008|Dorset House|
+|Adrenaline Junkies and Template Zombies: Understanding Patterns of Project Behavior|Tom DeMarco, Peter Hruschka, Tim Lister, Steve McMenamin, James Robertson, and Suzanne Robertson|2008|Dorset House|
 |The Mythical Man-Month: Essays on Software Engineering  Anniversary Edition|Frederick P. Brooks Jr.|1995|Addison-Wesley Professional|
-|AntiPatterns: Refactoring Software, Architectures, and Projects in Crisis|William J. Brown, Raphael C. Malveau, Hays W. "Skip" McCormick III and Thomas J. Mowbray|1998|Wiley|
+|AntiPatterns: Refactoring Software, Architectures, and Projects in Crisis|William J. Brown, Raphael C. Malveau, Hays W. "Skip" McCormick III, and Thomas J. Mowbray|1998|Wiley|
 |Showstopper!: The Breakneck Race to Create Windows NT and the Next Generation at Microsoft|G. Pascal Zachary|2014|Open Road Media|
