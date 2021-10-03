@@ -41,6 +41,7 @@
 |入門 Python 3|Bill Lubanovic 著/斎藤康毅 監訳, 長尾高弘 訳|2015/12|オライリー・ジャパン|
 |Effective Python Pythonプログラムを改良する59項目|Brett Slatkin 著/黒川利明 訳, 石本敦夫 監修|2016/01|オライリー・ジャパン|
 |Fluent Python Pythonicな思考とコーディング手法|Luciano Ramalho 著/梶原玲子 訳, 豊沢聡, 桑井博之 監訳|2017/10|オライリー・ジャパン|
+|エキスパートPythonプログラミング 改訂3版|Michał Jaworski, Tarek Ziadé 著/稲田直哉, 芝田将, 渋川よしき, 清水川貴之, 森本哲也 訳|2021/07|KADOKAWA|
 |プログラミング言語 Ruby|まつもとゆきひろ, David Flanagan 著/卜部昌平 監訳/長尾高弘 訳|2009/01|オライリー・ジャパン|
 |Effective Ruby|PeterJ.Jones 著/arton 監修/長尾高弘 訳|2015/01|翔泳社|
 |メタプログラミングRuby 第2版|Paolo Perrotta 著/角征典 訳|2015/10|オライリー・ジャパン|
