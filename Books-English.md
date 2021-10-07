@@ -7,6 +7,7 @@
 |The Art of Readable Code: Simple and Practical Techniques for Writing Better Code|Dustin Boswell and Trevor Foucher|2011|O'Reilly Media|
 |The Practice of Programming|Brian W.Kernighan and Rob Pike|1999|Addison-Wesley|
 |Programming Pearls 2nd Edition|Jon Bentley|1999|Addison-Wesley Professional|
+|The UNIX Philosophy|Mike Gancarz|1994|Digital Press|
 |Hacker's Delight 2nd Edition|Henry S. Warren Jr.|2012|Addison-Wesley Professional|
 |Hacking: The Art of Exploitation 2nd Edition|Jon Erickson|2008|No Starch Press|
 |Puzzles for Programmers and Pros|Dennis E. Shasha|2007|Wrox|
