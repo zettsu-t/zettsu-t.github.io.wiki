@@ -48,7 +48,7 @@
 |R Cookbook 2nd Edition|James (JD) Long and Paul Teetor|2019|https://rc2e.com/|
 |R for Data Science|Garrett Grolemund and Hadley Wickham|2017|https://r4ds.had.co.nz/|
 |Advanced R|Hadley Wickham|2019|https://adv-r.hadley.nz/|
-|R packages|Hadley Wickham|2015|http://r-pkgs.had.co.nz/|
+|R Packages|Hadley Wickham|2015|http://r-pkgs.had.co.nz/|
 |Mastering Shiny|Hadley Wickham|2020|https://mastering-shiny.org/|
 |Engineering Production-Grade Shiny Apps|Colin Fay, Sébastien Rochette, Vincent Guyader, and Cervan Girard|2021|https://engineering-shiny.org/|
 |Effective SQL: 61 Specific Ways to Write Better SQL|John L. Viescas, Douglas J. Steele, and Ben G. Clothier|2017|Addison-Wesley Professional|
