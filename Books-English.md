@@ -53,6 +53,7 @@
 |Engineering Production-Grade Shiny Apps|Colin Fay, Sébastien Rochette, Vincent Guyader, and Cervan Girard|2021|https://engineering-shiny.org/|
 |Effective SQL: 61 Specific Ways to Write Better SQL|John L. Viescas, Douglas J. Steele, and Ben G. Clothier|2017|Addison-Wesley Professional|
 |SQL Antipatterns: Avoiding the Pitfalls of Database Programming|Bill Karwin|2010|Pragmatic Bookshelf|
+|Julia 1.0 Programming Cookbook|Bogumił Kamiński and Przemysław Szufel|2018|Packt|
 
 ## Software development
 
