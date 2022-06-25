@@ -26,7 +26,8 @@
 |:---|:---|:---|:---|
 |基礎から学ぶ 楽しい疫学 第4版|中村好一 著|2020|医学書院|
 |政策評価のための因果関係の見つけ方 ランダム化比較試験入門|Esther Duflo, Rachel Glennerster, Michael Kremer 著/小林庸平 監訳・解説/石川貴之 井上領介 名取淳 訳|2019|日本評論社|
-|R for Marketing Research and Analytics|Christopher N. Chapman and Elea McDonnell Feit|2015|Springer|
+|R for Marketing Research and Analytics|Christopher N. Chapman and Elea McDonnell Feit 著|2015|Springer|
+|RとStanではじめる 心理学のための時系列分析入門|小森政嗣 著|2022|講談社|
 
 Rで統計処理を行ってきれいなレポートを書こうという方は、まず以下の順に読むとよいでしょう。「再現可能性のすゝめ」に従ってレポートを書き、「バイオインフォマティクスデータスキル」でコマンドラインとGitに慣れるとよいです。その後のプログラミングの話題は [こちら](Books) へ。
 
