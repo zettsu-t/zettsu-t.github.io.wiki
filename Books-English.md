@@ -35,6 +35,7 @@
 |API Design for C++|Martin Reddy|2011|Morgan Kaufmann|
 |C++ Templates: The Complete Guide 2nd Edition|David Vandevoorde, Nicolai M. Josuttis, and Douglas Gregor|2017|Addison-Wesley Professional|
 |Programming Rust: Fast, Safe Systems Development|Jim Blandy and Jason Orendorff|2017|O'Reilly Media|
+|Rust in Action|Tim McNamara|2021|Manning|
 |Introducing Python|Bill Lubanovic|2014|Oreilly & Associates|
 |Effective Python: 59 Specific Ways to Write Better Python|Brett Slatkin|2015|Addison-Wesley Professional|
 |Fluent Python Clear, Concise, and Effective Programming|Luciano Ramalho|2015|O'Reilly Media|
