@@ -38,7 +38,7 @@
 |Exceptional C++ Style 40のクイズ形式によるプログラム問題と解法=スタイル編|Herb Sutter 著/浜田光之 監修/浜田真理 訳|2006/09|ピアソンエデュケーション|
 |More Exceptional C++ さらに40のクイズ形式によるプログラム問題と解法|Herb Sutter 著/浜田光之 監修/浜田真理 訳|2008/11|ピアソンエデュケーション|
 |C++のためのAPIデザイン|Martin Reddy 著/三宅 陽一郎 監修/ホジソンますみ 訳|2012/10|ソフトバンククリエイティブ|
-|プログラミングRust|Jim Blandy, Jason Orendorff 著/中田秀基 訳|2018/08|オライリー・ジャパン|
+|プログラミングRust 第2版|Jim Blandy, Jason Orendorff, Leonora F. S. Tindall 著/中田秀基 訳|2022/01|オライリー・ジャパン|
 |詳解Rustプログラミング|Tim McNamara 著/吉川邦夫 訳|2021/11|翔泳社|
 |入門 Python 3|Bill Lubanovic 著/斎藤康毅 監訳, 長尾高弘 訳|2015/12|オライリー・ジャパン|
 |Effective Python Pythonプログラムを改良する59項目|Brett Slatkin 著/黒川利明 訳, 石本敦夫 監修|2016/01|オライリー・ジャパン|
