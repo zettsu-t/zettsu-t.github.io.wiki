@@ -55,6 +55,7 @@
 |Effective SQL: 61 Specific Ways to Write Better SQL|John L. Viescas, Douglas J. Steele, and Ben G. Clothier|2017|Addison-Wesley Professional|
 |SQL Antipatterns: Avoiding the Pitfalls of Database Programming|Bill Karwin|2010|Pragmatic Bookshelf|
 |Julia 1.0 Programming Cookbook|Bogumił Kamiński and Przemysław Szufel|2018|Packt|
+|Programming in Scala 5th Edition|Martin Odersky, Lex Spoon, Bill Venners, and Frank Sommers|2021|Artima|
 
 ## Software development
 
