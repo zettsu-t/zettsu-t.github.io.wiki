@@ -53,6 +53,9 @@
 |R Packages (2e)|Hadley Wickham and Jenny Bryan|(work-in-progress)|https://r-pkgs.org/|
 |Mastering Shiny|Hadley Wickham|2020|https://mastering-shiny.org/|
 |Engineering Production-Grade Shiny Apps|Colin Fay, Sébastien Rochette, Vincent Guyader, and Cervan Girard|2021|https://engineering-shiny.org/|
+|Mastering Spark with R|Javier Luraschi, Kevin Kuo, and Edgar Ruiz|2019|https://therinspark.com/|
+|Learning Spark: Lightning-Fast Big Data Analysis|Holden Karau, Andy Konwinski, Patrick Wendell, and Matei Zaharia|2015|O'Reilly Media|
+|Advanced Analytics with Spark: Patterns for Learning from Data at Scale|Sandy Ryza, Uri Laserson, Sean Owen, and Josh Wills|2017|O'Reilly Media|
 |Effective SQL: 61 Specific Ways to Write Better SQL|John L. Viescas, Douglas J. Steele, and Ben G. Clothier|2017|Addison-Wesley Professional|
 |SQL Antipatterns: Avoiding the Pitfalls of Database Programming|Bill Karwin|2010|Pragmatic Bookshelf|
 |Julia 1.0 Programming Cookbook|Bogumił Kamiński and Przemysław Szufel|2018|Packt|
