@@ -11,6 +11,7 @@
 |Hacker's Delight 2nd Edition|Henry S. Warren Jr.|2012|Addison-Wesley Professional|
 |Hacking: The Art of Exploitation 2nd Edition|Jon Erickson|2008|No Starch Press|
 |Puzzles for Programmers and Pros|Dennis E. Shasha|2007|Wrox|
+|Competitive Programmer's Handbook|Antti Laaksonen|2018|https://cses.fi/book/book.pdf|
 |Cracking the Coding Interview: 189 Programming Questions and Solutions 6th Edition|Gayle Laakmann McDowell|2015|CareerCup|
 |Algorithm Design|Jon Kleinberg and Eva Tardos|2013|Pearson Education|
 |The Garbage Collection Handbook: The Art of Automatic Memory Management|Richard Jones, Antony Hosking, and Eliot Moss|2011| Chapman and Hall/CRC|
