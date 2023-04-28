@@ -16,9 +16,9 @@ ABC 6,8問体制(126..最新)のD問題をだいたい解いたので、そこ�
 
 コンテナに有効な要素があるかどうか調べる、イテレータ `iter != arr.end()` は煩雑で忘れやすいので書かないように工夫する。
 
-`std::vector<T> arr` の `arr[i]` は、要素がなければデフォルトコンストラクタが呼ばれる。よって to頂点を追加するときにfrom頂点が既にあるかどうかを `!= arr.end()` で確認する必要はない。To頂点を読み出したとき、要素がなければ空の集合なり0なりが返る。
+`std::vector<T> arr` の `arr[i]` は、要素がなければデフォルトコンストラクタが呼ばれる。よって to頂点を追加するときにfrom頂点が既にあるかどうかを `!= arr.end()` で確認する必要はない。To頂点を読み出したとき、要素がなければ空集合なり0なりが返る。
 
-### 木の頂点をBFSで網羅する (幅優先探索)
+### 木の頂点をBFSで網羅する
 
 頂点の数=辺の数+1かつ全部の頂点が連結なら、問題に明示されていなくても木である。
 
@@ -29,7 +29,34 @@ ABC 6,8問体制(126..最新)のD問題をだいたい解いたので、そこ�
 - 訪問先に隣接する頂点をキューの末尾に追加する。そうすることで根から近い頂点から順番に訪問する。
 - 入力が木なら、その定義上ループはありえないのでループ検出は要らない。
 
-追加情報に何を載せるかで、色々な問題が解ける。例えば根から各頂点までの距離を得たいなら、根は0、それ以外は訪問元の距離+1とする。
+追加情報に何を載せるかで、色々な問題が解ける。例えば根から各頂点までの距離を得たいなら、根は0、それ以外は訪問元の距離+1とする。以下は ABC 126-Dのコード片である。
+
+```cpp
+std::vector<Num> colors(n+1, 0);
+std::queue<Candidate> candidates;
+candidates.push(Candidate{-1, 1, 0});
+
+while(!candidates.empty()) {
+    // popするので参照ではなく値で受け取る
+    const auto e = candidates.front();
+    candidates.pop();
+    const auto current = e.to;
+
+    // 次の辺がなければ空集合
+    for(const auto& node : edges[current]) {
+        const auto& next = node.id;
+        // 来た辺をすぐ戻らない
+        if (next == e.from) {
+            continue;
+        }
+
+        // この味付け次第で様々な問題が解ける
+        const auto color = (node.weight + e.color) & 1;
+        colors.at(next) = color;
+        candidates.push(Candidate{current, next, color});
+    }
+}
+```
 
 ## 問題別
 
