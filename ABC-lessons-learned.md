@@ -4,6 +4,41 @@ ABC 6,8問体制(126..最新)のD問題をだいたい解いたので、そこ�
 
 ## データ構造とアルゴリズム別
 
+### 多次元配列
+
+標準C++
+
+```cpp
+template <typename T, size_t H, size_t W>
+void fill_2darray(std::array<std::array<T, W>, H>& arr, const T& v) {
+    static_assert(std::is_same_v<size_t, typename std::array<std::array<T, W>, H>::size_type>);
+    static_assert(std::is_same_v<size_t, typename std::array<T, W>::size_type>);
+    for(size_t y{0}; y<H; ++y) {
+        for(size_t x{0}; x<W; ++x) {
+            arr[y][x] = v;
+        }
+    }
+}
+
+constexpr size_t height = 3;
+constexpr size_t width = 2;
+std::array<std::array<int, width>, height> arr;
+fill_2darray(arr, v);
+```
+
+Boost C++ Libraries
+
+```cpp
+using Matrix = boost::multi_array<int, 2>;
+using MatrixShape = boost::array<Matrix::index, 2>;
+constexpr size_t height = 3;
+constexpr size_t width = 2;
+MatrixShape shape {{height, width}};
+Matrix arr(shape);
+
+std::fill_n(arr.data(), arr.num_elements(), v);
+```
+
 ### 配列を空白区切りで出力する
 
 ```cpp
@@ -285,7 +320,7 @@ RRRRRRRLL
 std::priority_queue<Num, std::vector<Num>, std::greater<Num>> q;
 ```
 
-割引券を0枚以上使った後で、最も値段の高い品物に割引券を使うと割引き額が多い。つまり貪欲法で解けばよく、割引後の値段を優先度キューで表現すればよい。
+割引券を0枚以上使った後で、最も値段の高い品物に割引券を使うと、最も割引き額が多い。つまり貪欲法で解けばよく、割引後の値段を優先度キューで表現すればよい。
 
 ### ABC 142-D
 
@@ -344,7 +379,7 @@ const auto d = std::max(0LL, static_cast<Num>(
 
 $min(X,Y)$ に移動する方法は、1移動するか2移動するかの順列の組み合わせである。
 - 移動する回数は $n = (X+Y) / 3$
-- 毎回1移動するので、2移動する回数は追加分 $min(X,Y) - (X+Y) / 3$
+- 毎回1移動するので、2移動する回数は追加分 $k = min(X,Y) - (X+Y) / 3$
 - よって移動する方法は ${}_n \mathrm{C}_k$
 
 ### ABC 146-D
@@ -357,6 +392,27 @@ $min(X,Y)$ に移動する方法は、1移動するか2移動するかの順列�
 - 辺を塗るために、辺の始終点から辺の番号への連想配列を作る。キーは `from + to * (n+1)` にする。
 - 頂点の次数(つながっている辺の数)を記録する。最大の次数が必要なの色数である。
 - 次数が最大の頂点からBFSする。親頂点とつながっている辺(根を除く)以外の色を、子頂点との辺に塗る。
+
+### ABC 147-D
+
+コードは[こちら](https://atcoder.jp/contests/abc147/submissions/40959268)
+
+Nim数の発想は、2進数で桁が異なるものを独立に扱うことであった。
+
+$A_{1..N}$ について、ビット $pos$ が立っているかどうか調べる。
+
+- $A_i$ のビット $pos$ が立っているかどうかを、二次元配列 $board[i][pos]$ に入れる
+- $A_{1..N}$ のビット $pos$ が立っている個数の合計を、一次元配列 ${nbits}[pos]$ に入れる
+
+こうすれば $i=1..N$ について、
+
+- $A_i$ のビット $pos$ が0なら、 $A_{i+1..N}$ のビット $pos$ が、1である個数
+- $A_i$ のビット $pos$ が1なら、 $A_{i+1..N}$ のビット $pos$ が、0である個数
+- 2進数で桁に対応する係数 $2^{pos}$
+
+の個数と係数を掛けたものを足すと答えが求まる。 $board[i][pos]$ は $i$ を更新するごとに減らす。
+
+二次元配列としては様々な実装があり、添え字検査が必要なら `boost::multi_array` がよい。要素を一括設定できる。
 
 ## コーディングスタイル
 
