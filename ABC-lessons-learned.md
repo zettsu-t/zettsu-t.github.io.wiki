@@ -4,6 +4,46 @@ ABC 6,8問体制(126..最新)のD問題をだいたい解いたので、そこ�
 
 ## データ構造とアルゴリズム別
 
+### 配列を空白区切りで出力する
+
+```cpp
+for(Num i{1}; i<=n; ++i) {
+    os << answer.at(i);
+    if (i == n) {
+        os << "\n";
+    } else {
+        os << " ";
+    }
+}
+```
+
+### 組み合わせ
+
+n個からk個を選ぶ組み合わせ(n choose k)は、以下の通り計算する。なお 0 choose 0 は1である。
+
+```cpp
+#include <atcoder/all>
+using Num = long long int;
+using ModInt = atcoder::modint1000000007;
+
+ModInt calc_combi(Num n, Num k) {
+    if (n < k) {
+        return 0;
+    }
+
+    ModInt n_combi = 1;
+    for(Num i{1}; i<=k; ++i) {
+        n_combi *= (n + 1 - i);
+    }
+
+    for(Num i{1}; i<=k; ++i) {
+        n_combi /= i;
+    }
+
+    return n_combi;
+}
+```
+
 ### グラフ
 
 隣接行列ではなく辺の集合で、疎なグラフを表現する。
@@ -58,7 +98,7 @@ while(!candidates.empty()) {
 
 ### ABC 126-D
 
-コードは[こちら](https://atcoder.jp/contests/abc126/submissions/41007241)。
+コードは[こちら](https://atcoder.jp/contests/abc126/submissions/41007241)
 
 - 入力が木なので、幅優先探索(BFS)を使えば頂点数の線形時間で解ける。根である頂点からBFSすれば、各頂点を根に近い順に訪問できる。ダイクストラ法は $log(N)$ 倍だけ時間が掛かるので使わない。
 - 木の頂点をキューに載せるとき、訪問元の色を追加情報に載せる。 (辺の重さ+訪問元の色) の偶奇(and 1)を、訪問先の色にする。
@@ -66,7 +106,7 @@ while(!candidates.empty()) {
 
 ### ABC 127-D
 
-コードは[こちら](https://atcoder.jp/contests/abc127/submissions/41007732)。
+コードは[こちら](https://atcoder.jp/contests/abc127/submissions/41007732)
 
 - すべての操作終了後の結果だけ解答すればよいので、操作ごとに状態を更新をする必要はない。いわゆるクエリ先読みと同じ。
 - カードを削除したり置き換えたりするコストが高そうなので、これらの操作を無くしたい
@@ -76,7 +116,7 @@ while(!candidates.empty()) {
 
 ### ABC 129-D
 
-コードは[こちら](https://atcoder.jp/contests/abc129/submissions/41008266)。
+コードは[こちら](https://atcoder.jp/contests/abc129/submissions/41008266)
 
 - 4,000,000マスなので、一マス $O(log(max(H,W)))$ の探索コストならTLEしない
 - あるマスの光線が障害物に当たるかどうかは、 `std::upper_bound` で分かる
@@ -84,7 +124,7 @@ while(!candidates.empty()) {
 
 ### ABC 130-D
 
-コードは[こちら](https://atcoder.jp/contests/abc130/submissions/41008913)。
+コードは[こちら](https://atcoder.jp/contests/abc130/submissions/41008913)
 
 - まず累積和 cumsum を取る、と勘づく
 - $cumsum(a_2 ... a_i)$ = $cumsum(a_1 ... a_i) - a_1$ なので、部分列の開始点をずらしていけば部分列の cumsum を更新できる。なので部分列の総当たりは避けられる。
@@ -103,14 +143,14 @@ for(decltype(n) i{0}; i<n; ++i) {
 尺取り法を使えば、kの探索回数を $O(N\*log(N))$ から合計 $O(N)$ にできる。
 
 ```cpp
-    Num answer {0};
-    Num right {1};
-    for(Num left{1}; left<=n; ++left) {
-        while((right <= n) && ((cumsum.at(left-1) + k) > cumsum.at(right))) {
-            ++right;
-        }
-        answer += n + 1 - right;
+Num answer {0};
+Num right {1};
+for(Num left{1}; left<=n; ++left) {
+    while((right <= n) && ((cumsum.at(left-1) + k) > cumsum.at(right))) {
+        ++right;
     }
+    answer += n + 1 - right;
+}
 ```
 
 ### ABC 131-D
@@ -120,6 +160,31 @@ for(decltype(n) i{0}; i<n; ++i) {
 鉄則本の「6.4 一手先を考える」問題 A39とほぼ同じである。ここまでに仕事を始めないと間に合わない締め切り (b-a) を現在時刻が超過しないかどうか調べて、超過したら即 "No" と出力する。
 
 仕事を表現する構造体は、締め切り、終点、掛かる時間から成る。ソートするのに必要なのは終点だけなので、構造体ではなく `std::tuple` で作れば比較演算子は実装しなくてもついてくる。
+
+### ABC 132-D
+
+コードは[こちら](https://atcoder.jp/contests/abc132/submissions/41011930)
+
+けんちょん氏の[解説](https://drken1215.hatenablog.com/entry/2019/06/30/183400)にある通り、重複組み合わせに関する理解が問われる。
+
+階乗を求めるコードは頻出なのであらかじめ用意してテストしておく。GMP (GNU Multi-Precision Library)を使えば、任意精度整数を使って組み合わせを求められるし mod 1000000007 も求まるので検算に使える。Rなら `gmp` パッケージから利用できる。
+
+### ABC 133-D
+
+コードは[こちら](https://atcoder.jp/contests/abc133/submissions/40987666)
+
+- 変数の和が二つあるとき、それらから特定の変数を除くには、差の差を取ればキャンセルできることを思いつく。統計学では difference in differences (DID) という手法がある。
+- 山 $i$ に降った雨の量を $a_i*2$ とする。雨量は偶数なのでこう表現できる。山 $i$ に降った雨の量は $a_i+a_{i+1}$ である。
+- $B_2 = A_2 - A_1$, $B_3 = A_3 - B_2$, ... と置く。下記より $B_n = a_1 + a_1$ である。ここから $a_1=B_n / 2$ が求まる。
+- あとは $A_{2..n}$ から芋づる式に $a_2..a_n$ が求まる。この値を2倍して出力する。
+
+```
+A1=a1+a2, A2=a2+a3, A3=a3+a4, A4=a4+a5, A5=a5+a1
+    B2=A2-A1=a3-a1,
+              B3=A3-B2=a4+a1,
+                        B4=A4-B3=a5-a1,
+                                   B5=A5-B4=a1+a1
+```
 
 ## コーディングスタイル
 
