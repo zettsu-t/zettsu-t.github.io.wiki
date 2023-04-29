@@ -4,9 +4,12 @@ ABC 6,8問体制(126..最新)のD問題をだいたい解いたので、そこ�
 
 ## データ構造とアルゴリズム別
 
-### 多次元配列
+### 二次元配列
 
-標準C++
+添え字の実行時
+三次元以上も同様である。
+
+C++17標準ライブラリ
 
 ```cpp
 template <typename T, size_t H, size_t W>
@@ -15,7 +18,7 @@ void fill_2darray(std::array<std::array<T, W>, H>& arr, const T& v) {
     static_assert(std::is_same_v<size_t, typename std::array<T, W>::size_type>);
     for(size_t y{0}; y<H; ++y) {
         for(size_t x{0}; x<W; ++x) {
-            arr[y][x] = v;
+            arr.at(y).at(x) = v;
         }
     }
 }
@@ -35,7 +38,6 @@ constexpr size_t height = 3;
 constexpr size_t width = 2;
 MatrixShape shape {{height, width}};
 Matrix arr(shape);
-
 std::fill_n(arr.data(), arr.num_elements(), v);
 ```
 
@@ -136,6 +138,12 @@ FactorMap prime_factorize(Num x) {
 追加情報に何を載せるかで、色々な問題が解ける。例えば根から各頂点までの距離を得たいなら、根は0、それ以外は訪問元の距離+1とする。以下は ABC 126-Dのコード片である。
 
 ```cpp
+struct Candidate {
+     Num from {0};
+     Num to {0};
+     Num color {0};
+};
+
 std::vector<Num> colors(n+1, 0);
 std::queue<Candidate> candidates;
 candidates.push(Candidate{-1, 1, 0});
@@ -158,6 +166,45 @@ while(!candidates.empty()) {
         const auto color = (node.weight + e.color) & 1;
         colors.at(next) = color;
         candidates.push(Candidate{current, next, color});
+    }
+}
+```
+
+### 頂点間の距離が固定のとき最短距離を求める
+
+頂点間の距離が固定なら、ダイクストラ法ではなくBFSで解ける。ダイクストラ法よりBFSの方が計算量が小さい。既知の最短距離より長い経路を早めに刈る。
+
+```cpp
+struct Candidate {
+    Num from {0};
+    Num to {0};
+    Num distance {0};
+};
+
+Num max_distance {0};
+std::vector<Num> distances(size, inf);
+std::queue<Candidate> candidates;
+candidates.push(Candidate{-1, i, 0});
+
+while(!candidates.empty()) {
+    const auto e = candidates.front();
+    candidates.pop();
+    const auto current = e.to;
+    // 最短距離ではない
+    if (distances.at(current) <= e.distance) {
+        continue;
+    }
+
+    const auto min_dist = std::min(distances.at(current), e.distance);
+    distances.at(current) = min_dist;
+    max_distance = std::max(max_distance, min_dist);
+
+    const auto next_dist = e.distance + 1;
+    for(const auto& next : edges.at(current)) {
+        if ((next == e.from) || (distances.at(next) <= next_dist)) {
+            continue;
+        }
+        candidates.push(Candidate{current, next, next_dist});
     }
 }
 ```
@@ -289,7 +336,7 @@ A1=a1+a2, A2=a2+a3, A3=a3+a4, A4=a4+a5, A5=a5+a1
 
 整数を整数Nで割ったときの余りは最大N-1である。ならば数列を回転させれば、一つを除いて割った余りを最大にできる。
 
-$1..N$ の和は $(n+1)\*n/2$ 、$1..(N-1)$ の和は $(n-1)\*n/2$ であることは暗記してすぐ書けるようにする。
+$1..N$ の和は $(n+1)\*n/2$ 、 $1..(N-1)$ の和は $(n-1)\*n/2$ であることは暗記してすぐ書けるようにする。
 
 ### ABC 140-D
 
@@ -413,6 +460,65 @@ $A_{1..N}$ について、ビット $pos$ が立っているかどうか調べ�
 の個数と係数を掛けたものを足すと答えが求まる。 $board[i][pos]$ は $i$ を更新するごとに減らす。
 
 二次元配列としては様々な実装があり、添え字検査が必要なら `boost::multi_array` がよい。要素を一括設定できる。
+
+### ABC 148-D
+
+コードは[こちら](https://atcoder.jp/contests/abc148/submissions/40968012)
+
+先頭から見て最初に見つけた1を残し、次に見つけた2を残し... を繰り返す貪欲法で解ける。なぜなら最左の1を残した方が、それより後に出る1を残すより、次の2を残せる余地が高まるからだ。
+
+### ABC 149-D
+
+コードは[こちら](https://atcoder.jp/contests/abc149/submissions/40967988)
+
+一次元DP(動的計画法)を、複数のスロットを用意して更新する。鉄則本の力試し問題 C09: Taro's Vacation と同様である。
+
+ここでは直前にグー、チョキ、パーを出した時の得点を用意する。グー、チョキ、パーそれぞれについて、K回前とは異なる手は2通りあるので、どちらか得点が高い方を選んで、今回の手で得た得点を足す。前述のC09で、前日に勉強したら今日は勉強しない、と同じことをしている。
+
+実装上は以下の点に注意する。
+
+- i回目のジャンケンで、i<Kなら前の手は無いので何を出してもいい
+- i mod K回目が同じK通りについて動的計画法を解いて、K通りの得点を足す。なぜならi mod K回目が異なるジャンケンは、出す手が互いに影響しないからである。
+
+### ABC 150-D
+
+コードは[こちら](https://atcoder.jp/contests/abc150/submissions/41061367)
+
+整数を因数分解するときは、因数分解が可能である(整数の積で表現できる)ことだけでなく、因数分解の式が条件を満たすことを確認する。 $a=b\*d$ を $a/d=b$ に変形できるのは $d \ne 0$ が条件という話である。
+
+最小公倍数(LCM)は推移則 $lcm(a,b,c) = lcm(a,lcm(b,c))$ が成り立つ。C++には `std::lcm` と `std::gcd` が用意されているので自作する必要はない。
+
+ここまでくれば $X$ は $lcm(a_{1..k})$ の最小公倍数の、奇数倍であると分かる。Xが何個あるからは、 $\lfloor a_{i}/lcm(a_{1..k}) \rfloor$ である。ここで $X$ が $a_{1..n}$ の奇数倍であることを __確認し忘れるとWAする。__
+
+### ABC 151-D
+
+コードは[こちら](https://atcoder.jp/contests/abc151/submissions/40955856)
+
+マスを頂点をみなして、あるマスから他のマスへの最短距離を求める。126-Dと同様にBFSで求まる。木ではないので、既知の最短距離ではないマスは移動しない(移動すると無限ループになる)。
+
+### ABC 152-D
+
+コードは[こちら](https://atcoder.jp/contests/abc152/submissions/40956483)
+
+Nが200000と読んで、いろいろ探索するより数え上げた方が早く実装できる、と勘づく。
+
+先頭と末尾の組は9x9=81通りしかないので、 $1..N$ を81通りに分類すればよい。K進数の最上位の桁は、Kで繰り返し割ってK未満になったときの数である。
+
+### ABC 153-D
+
+コードは[こちら](https://atcoder.jp/contests/abc153/submissions/40955029)
+
+上手く状態遷移をまとめれば、状態数が指数になるのを防げる。
+
+モンスターをどういう順番で攻撃しても、体力が0になるまでの体力の減り方は同じ、ということが重要である。よって体力の減り方の経路は一通りだけ(2で繰り返し割る)で、ある体力のモンスターが何体あるかだけ数えれば攻撃回数になる。
+
+### ABC 154-D
+
+コードは[こちら](https://atcoder.jp/contests/abc154/submissions/40954959)
+
+期待値の加法性を使う。
+
+隣接するK個のサイコロとあるので、サイコロK個の期待値は、サイコロを1個加えてK+1個になったら、最後に加えたサイコロの期待値を減らす。期待値の加法性からこれが成り立つ。移動平均の求め方と一緒である。
 
 ## コーディングスタイル
 
