@@ -74,6 +74,45 @@ while(!candidates.empty()) {
 - ただしBが大きいので、CをB枚Aに追加する操作をM回やると、TLEかMLEするかもしれない。よって $C_j$ の降順にN枚以上までAに追加する。Cを余分にAに追加してもどのみち小さいカードは選ばれないので、ざっくり実装して構わない。
 - CをB枚というのは、きちんとしたコードなら構造体とメンバと比較演算子を定義すべきである。しかし比較演算子を定義する時間がもったいない早解きなら、 `std::tuple` を使うと辞書順の比較演算子がついてくる。
 
+### ABC 129-D
+
+コードは[こちら](https://atcoder.jp/contests/abc129/submissions/41008266)。
+
+- 4,000,000マスなので、一マス $O(log(max(H,W)))$ の探索コストならTLEしない
+- あるマスの光線が障害物に当たるかどうかは、 `std::upper_bound` で分かる
+- 障害物に当たらずグリッドを突き抜けてしまうと、イテレータを `begin()` , `end()` と比較するのがめんどくさい。なので番兵としてグリッドの外周を障害物で囲っておく。番兵を使うことを覚えておきたい。
+
+### ABC 130-D
+
+コードは[こちら](https://atcoder.jp/contests/abc130/submissions/41008913)。
+
+- まず累積和 cumsum を取る、と勘づく
+- $cumsum(a_2 ... a_i)$ = $cumsum(a_1 ... a_i) - a_1$ なので、部分列の開始点をずらしていけば部分列の cumsum を更新できる。なので部分列の総当たりは避けられる。
+- 実際には cumsum を更新する代わりに、部分和を取る区間より左も含めた cumsum + k 以上になる a の位置を探す。累積和は部分列を長くすれば増えるので二分探索か尺取り法が使える。
+
+```cpp
+Num answer {0};
+for(decltype(n) i{0}; i<n; ++i) {
+    const Num d = k + cumsum.at(i);
+    auto it = std::lower_bound(cumsum.begin() + i, cumsum.end(), d);
+    const auto count = cumsum.end() - it;
+    answer += count;
+}
+```
+
+尺取り法を使えば、kの探索を $O(N\*log(N))$ から合計 $O(N)$ にできる。
+
+```cpp
+    Num answer {0};
+    Num right {1};
+    for(Num left{1}; left<=n; ++left) {
+        while((right <= n) && ((cumsum.at(left-1) + k) > cumsum.at(right))) {
+            ++right;
+        }
+        answer += n + 1 - right;
+    }
+```
+
 ## コーディングスタイル
 
 ### インクルード文
