@@ -195,6 +195,38 @@ ModInt two_to_the_n_power(Num n) {
 }
 ```
 
+### 固定小数
+
+`std::round` でも大丈夫かもしれませんが、念のため。
+
+```cpp
+std::pair<long long int, long long int>
+str_to_fixed_point(const std::string& s, size_t n_frac_digits) {
+    using Int = long long int;
+    const auto pos = s.find('.');
+    if (pos == std::string::npos) {
+        std::pair<Int, Int> num {std::atoll(s.c_str()), 0};
+        return num;
+    }
+
+    const auto int_part_str = s.substr(0, pos);
+    const Int int_part = std::atoll(int_part_str.c_str());
+
+    const auto len = std::min(s.size() - pos - 1, n_frac_digits);
+    const auto frac_part_str = s.substr(pos + 1, len);
+    Int frac_part = std::atoll(frac_part_str.c_str());
+
+    for(size_t i = frac_part_str.size(); i < n_frac_digits; ++i) {
+        frac_part *= 10;
+    }
+
+    std::pair<Int, Int> num {int_part, frac_part};
+    return num;
+}
+
+const auto [int_part, frac_part] = str_to_fixed_point("65.4321", 4);
+```
+
 ### ランレングス符号化
 
 先頭の位置を0とする。
@@ -239,6 +271,27 @@ struct RunLength {
         }
     }
 };
+
+using Rle = RunLength<Num>;
+const std::vector<Num> input {3,3,3,3,3};
+const auto rle = Rle(input);
+```
+
+### 二分探索
+
+整数の二分探索は、 $left$ が条件を満たす最大値、 $right$ が条件を満たさない最小値、が最終状態になるよう実装する。以下の方法なら $(right + left) / 2 = left$ でも正しく動く。これを誤ると区間が1または2から小さくならず無限ループに陥る。詳しくは[解説](https://atcoder.jp/contests/abc192/editorial/782)を参照すること。
+
+```cpp
+Num left = 0;
+Num right = m;
+while((right - left) > 1) {
+    Num base = (left + right) / 2;
+    if (eval(base)) {
+        left = base;
+    } else {
+        right = base;
+    }
+}
 ```
 
 ### グラフ
@@ -1033,3 +1086,27 @@ $S_i$ がANDなら $x_i$ はTrueしか選択肢が無いので、ORの並びだ�
 等差数列の公式を因数分解する。
 
 等差数列の公式 $N=(n+1)\*n/2$ を逆に利用して $2\*N=(n+1)\*n$ とし、 $N$ の約数から $n$ を列挙する。 $n$ を重複して数えないように注意する。約数の数はそれほど多くないので ($log2(N)$ を超えることは無い)、重複が心配なら `std::set` で集計する。
+
+### ABC 191-D
+
+コードは[こちら](https://atcoder.jp/contests/abc191/submissions/41082551)
+
+浮動小数で簡単に解けると思ったら、精度に注意する。
+
+X座標が求まればY座標は三角関数から求まるので、Y座標の上下限を引いて(両端が整数の場合に注意する)数える。のだが、浮動小数で実装すると丸め誤差が下でWAする。問題文をよく読み返すと、
+
+- $|X|,|Y|,|R| \leq 10^5$
+- X,Y,R は高々小数第4位まで与えられる
+
+なので、1+52ビット精度の浮動小数では精度が足りない。しかし64-bitではギリギリ精度が足りる。そのため浮動小数を固定小数(整数部x10000+浮動小数部)として扱う。これで10進数18桁(9桁の二乗)を誤差なく扱うことができる。
+
+### ABC 192-D
+
+コードは[こちら](https://atcoder.jp/contests/abc192/submissions/40827469)
+
+答えが整数 $n$ ちょうどであることを確認するのは大変だが、答えが $n$ 以上または以下であることを確認するのは容易、という問題がある。そのときは二分探索すると求まる。
+
+$n$ 進数と決め打ちして $M$ を表記可能かどうかは、実際に $n$ 進数で表記すればよい。 $n$ には単調性がある( $n$ を増やすと小さな数を表現できなくなる)ので、ある $n$ ではMを表記可能、 $n+1$ では表記不可能と解る。下限は d+1 なので、答えは $n-(d+1)$ である。
+
+整数の二分探索は、素朴に実装すると区間が2以下のときに無限ループに陥りやすいので、パターンを確立する。
+
