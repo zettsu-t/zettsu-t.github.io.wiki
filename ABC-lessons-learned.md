@@ -112,6 +112,61 @@ FactorMap prime_factorize(Num x) {
 }
 ```
 
+### 2のべき乗のべき乗
+
+2のべき乗の、2のべき乗のべき乗 2, 4, 16, 256,... を求める。まずRとgmpパッケージで求める。
+
+```r
+nums <- purrr::map_dbl(1:128, ~ gmp::asNumeric(gmp::pow.bigz(2, .x) %% 1000000007))
+
+purrr::reduce(.x=2:32, .init=list(gmp::as.bigz(2)), .f=function(acc, i) {
+   v <- acc[[NROW(acc)]]
+   v <- v * v
+   v <- v %% 1000000007
+   c(acc, list(v))
+}) %>%
+  purrr::map_dbl(gmp::asNumeric)
+```
+
+C++ではこう実装する。Rの結果でユニットテストする。
+
+```cpp
+#include <vector>
+#include <atcoder/modint.hpp>
+
+namespace {
+    using Num = int;
+    using ModInt = atcoder::modint1000000007;
+}
+
+std::vector<ModInt> two_to_the_power_of_two(void) {
+    std::vector<ModInt> powered(32);
+    powered.at(0) = 2;
+    for(Num i{1}; i<32; ++i) {
+        powered.at(i) = powered.at(i-1) * powered.at(i-1);
+    }
+
+    return powered;
+}
+
+ModInt two_to_the_n_power(Num n) {
+    const auto powered = two_to_the_power_of_two();
+
+    ModInt answer = 1;
+    Num index = 0;
+    Num r = n;
+    while(r > 0) {
+        if ((r & 1) > 0) {
+            answer *= powered.at(index);
+        }
+        r >>= 1;
+        ++index;
+    }
+
+    return answer;
+}
+```
+
 ### 素数判定
 
 ### グラフ
@@ -519,6 +574,18 @@ Nが200000と読んで、いろいろ探索するより数え上げた方が早�
 期待値の加法性を使う。
 
 隣接するK個のサイコロとあるので、サイコロK個の期待値は、サイコロを1個加えてK+1個になったら、最後に加えたサイコロの期待値を減らす。期待値の加法性からこれが成り立つ。移動平均の求め方と一緒である。
+
+### ABC 156-D
+
+コードは[こちら](https://atcoder.jp/contests/abc156/submissions/41062355)
+
+二項定理に対する基本的な知識が問われる。それとダブリングの使いどころである。
+
+Nから0..N通り選ぶ組み合わせの総和は $2^N-1$ 通りである。なぜなら $1..N$ 番目の要素を選ぶか選ばないかを、全要素について独立に数え上げることと同じだからである。1引くのは何も選ばないケースを除くためだ。
+
+nが $10^9$ と大きいので $2^n$ を繰り返し求めると終わらない。 $2^{i+j} = 2^i \* 2^j$ なので $i$ と $j$ を2のべき乗について求めると巨大なnでも $2^n \quad mod \quad 1000000007$ が求まる。 $2^{0..32} \quad mod \quad 1000000007$ はダブリングで求める。コードスニペットを書いてテストしておくとよいだろう。
+
+ここまできたら $2^n - {}_n C_a - {}_n C_b$ が答えである。
 
 ## コーディングスタイル
 
