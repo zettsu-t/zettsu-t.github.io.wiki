@@ -195,6 +195,52 @@ ModInt two_to_the_n_power(Num n) {
 }
 ```
 
+### ランレングス符号化
+
+先頭の位置を0とする。
+
+```cpp
+template <typename T>
+struct RunLength {
+    struct Run {
+        Num pos {0};
+        Num len {0};
+        T value {0};
+        bool operator==(const Run& rhs) const {
+            return std::tie(pos, len, value) == std::tie(rhs.pos, rhs.len, rhs.value);
+        }
+    };
+
+    using Runs = std::vector<Run>;
+    Runs runs;
+
+    RunLength(const std::vector<T>& seq) {
+        std::optional<Run> current;
+
+        Num pos {0};
+        for(const auto& value : seq) {
+            const Run run {pos, 1, value};
+
+            if (!current.has_value()) {
+                current = run;
+            } else {
+                if (current.value().value != value) {
+                    runs.push_back(current.value());
+                    current = run;
+                } else {
+                    current.value().len += 1;
+                }
+            }
+            ++pos;
+        }
+
+        if (current.has_value()) {
+            runs.push_back(current.value());
+        }
+    }
+};
+```
+
 ### グラフ
 
 隣接行列ではなく辺の集合で、疎なグラフを表現する。
@@ -288,6 +334,69 @@ while(!candidates.empty()) {
         candidates.push(Candidate{current, next, next_dist});
     }
 }
+```
+
+## コーディングスタイル
+
+### インクルード文
+
+あれこれ悩むくらいなら全部入りにする。一般的なC++のコーディングスタイルとしては歓迎されないが、一秒でも速く解くことが目的ならいいだろう。使わない定義があると警告が出たら余計なインクルード文を除く。
+
+```cpp
+#include <bits/stdc++.h>
+#include <boost/multi_array.hpp>
+#include <atcoder/all>
+```
+
+### 型
+
+- 整数は `long long int` にして、別名をつける。32-bitでは表現できない整数があるので、ライブラリなどが `int` を要求するとき以外は  `long long int` (最低64-bit)にすると間違いが起きない。よく `ll` と略されるが、個人的には `Num` のようにユーザ定義型は大文字始まりの CamelCase にしたい(これは個人の好み)。
+- 素数で割った値 (mod M) を格納する整数は `atcoder::modint1000000007` を使う。元となる素数は出題に従い、元を指定して型を定義するには `static_modint<1000000007>` と書く。非負の `int` と演算できる。
+- `std::` を省略するとコンパイルエラーで悩むので、個人的には `using namespace std;` で`std::` を省略するのは好まない。タイピング量を減らすために `std::` を省略する人が多いのは確か(これも個人の好み)。
+
+```cpp
+namespace {
+    using Num = long long int;
+    using ModInt = atcoder::modint1000000007;
+}
+```
+
+### 入出力
+
+入力を `std::istream& is` から受け取り、 `std::ostream& os` に出力する。 `std::cin` から受け取り `std::cout` に出力しても問題ないが、ユニットテストを書くときに `std::istringstream` , `std::ostringstream` に差し替えられて便利である。タイピング量も減る。
+
+```cpp
+void solve(std::istream& is, std::ostream& os);
+```
+
+改行は `"\n"` にする。 `std::endl` は遅いので、出力ストリームのフラッシュが明示的に必要な時(ABC 299-Dなど)以外は使わない。
+
+### STL
+
+#### 要素があるかどうか
+
+コンテナに有効な要素があるかどうか調べるのに、イテレータが `iter != arr.end()` の検査は煩雑で忘れやすいので書かないように工夫する。
+
+`std::map<T> table` の `table[i]` は、要素がなければデフォルトコンストラクタが呼ばれる。よって to頂点を追加するときにfrom頂点が既にあるかどうかを `!= table.end()` で確認する必要はない。To頂点を読み出したとき、要素がなければ空集合のコンテナなり整数0なりが返る。
+
+#### 構造体をソートする
+
+構造体をソートするためには、比較演算子が必要である。きちんとしたコードなら構造体とメンバと比較演算子を定義すべきである。しかし比較演算子を定義する時間がもったいない早解きで、比較方法が一通りしかないなら、 `std::tuple` を使うと辞書順の比較演算子がついてくる。辞書順なのでメンバの順番に気を付ける。
+
+```cpp
+struct Group {
+    Num num {0};
+    Num size {0};
+    bool operator<(const Group& rhs) const {
+        return std::tie(num, size) > std::tie(rhs.num, rhs.size);
+    }
+};
+```
+
+```cpp
+using Group = std::tuple<Num, Num>;
+std::vector<Group> groups;
+std::sort(groups.begin(), groups.end(), std::greater<Group>{});
 ```
 
 ## 問題別
@@ -760,7 +869,7 @@ $A^5-B^5 = (A-B)(A^4+A^3B+A^2B^2+AB^3+B^4)$ なので、 $X$ の約数を求め�
 
 要素が何個あるかは気にしない。
 
-なので $B_i$ が何個あるかを連想配列で管理する。クエリごとに、$B_i$ がn個あるなら、 $C_i$ をn個追加して $B_i$ をn個削除する。
+なので $B_i$ が何個あるかを連想配列で管理する。クエリごとに、 $B_i$ がn個あるなら、 $C_i$ をn個追加して $B_i$ をn個削除する。
 
 ### ABC 172-D
 
@@ -910,7 +1019,7 @@ $A_i$ を昇順にソートしても、得られる結果は等しい。なぜ�
 - ビット操作のANDは、出力をTrueにしたいなら、入力をTrueにせよ、と捉える
 - ビット操作のORは、入力がなんであれ、出力をTrueにしたいならそうできる、と捉える
 
-$S_i$ がANDなら $x_i$ はTrueしか選択肢が無いので、ORの並びだけみる。連続するORつまりrunにおいて、$pos$ 個目から $len$ 個ORが連続する場合、
+$S_i$ がANDなら $x_i$ はTrueしか選択肢が無いので、ORの並びだけみる。連続するORつまりrunにおいて、 $pos$ 個目から $len$ 個ORが連続する場合、
 
 - この run で $y_N$ をTrueにするので、それ以前の $y$ は何でもよい。組み合わせは $(2^{len-1}) \* 2^{pos}$ 通り
 - このrunではTrueにせず、それ以前の run でTrueにする。このrunについては全Falseの一通りで、組み合わせの数は以前のrunで決まる。
@@ -923,67 +1032,4 @@ $S_i$ がANDなら $x_i$ はTrueしか選択肢が無いので、ORの並びだ�
 
 等差数列の公式を因数分解する。
 
-等差数列の公式 $N=(n+1)\*n/2$ を逆に利用して $2\*N=(n+1)\*n$ とし、 $N$ の約数から $n$ を列挙する。 $n$ を重複して数えないように注意する。
-
-## コーディングスタイル
-
-### インクルード文
-
-あれこれ悩むくらいなら全部入りにする。一般的なC++のコーディングスタイルとしては歓迎されないが、一秒でも速く解くことが目的ならいいだろう。使わない定義があると警告が出たら余計なインクルード文を除く。
-
-```cpp
-#include <bits/stdc++.h>
-#include <boost/multi_array.hpp>
-#include <atcoder/all>
-```
-
-### 型
-
-- 整数は `long long int` にして、別名をつける。32-bitでは表現できない整数があるので、ライブラリなどが `int` を要求するとき以外は  `long long int` (最低64-bit)にすると間違いが起きない。よく `ll` と略されるが、個人的には `Num` のようにユーザ定義型は大文字始まりの CamelCase にしたい(これは個人の好み)。
-- 素数で割った値 (mod M) を格納する整数は `atcoder::modint1000000007` を使う。元となる素数は出題に従い、元を指定して型を定義するには `static_modint<1000000007>` と書く。非負の `int` と演算できる。
-- `std::` を省略するとコンパイルエラーで悩むので、個人的には `using namespace std;` で`std::` を省略するのは好まない。タイピング量を減らすために `std::` を省略する人が多いのは確か(これも個人の好み)。
-
-```cpp
-namespace {
-    using Num = long long int;
-    using ModInt = atcoder::modint1000000007;
-}
-```
-
-### 入出力
-
-入力を `std::istream& is` から受け取り、 `std::ostream& os` に出力する。 `std::cin` から受け取り `std::cout` に出力しても問題ないが、ユニットテストを書くときに `std::istringstream` , `std::ostringstream` に差し替えられて便利である。タイピング量も減る。
-
-```cpp
-void solve(std::istream& is, std::ostream& os);
-```
-
-改行は `"\n"` にする。 `std::endl` は遅いので、出力ストリームのフラッシュが明示的に必要な時(ABC 299-Dなど)以外は使わない。
-
-### STL
-
-#### 要素があるかどうか
-
-コンテナに有効な要素があるかどうか調べるのに、イテレータが `iter != arr.end()` の検査は煩雑で忘れやすいので書かないように工夫する。
-
-`std::map<T> table` の `table[i]` は、要素がなければデフォルトコンストラクタが呼ばれる。よって to頂点を追加するときにfrom頂点が既にあるかどうかを `!= table.end()` で確認する必要はない。To頂点を読み出したとき、要素がなければ空集合のコンテナなり整数0なりが返る。
-
-#### 構造体をソートする
-
-構造体をソートするためには、比較演算子が必要である。きちんとしたコードなら構造体とメンバと比較演算子を定義すべきである。しかし比較演算子を定義する時間がもったいない早解きで、比較方法が一通りしかないなら、 `std::tuple` を使うと辞書順の比較演算子がついてくる。辞書順なのでメンバの順番に気を付ける。
-
-```cpp
-struct Group {
-    Num num {0};
-    Num size {0};
-    bool operator<(const Group& rhs) const {
-        return std::tie(num, size) > std::tie(rhs.num, rhs.size);
-    }
-};
-```
-
-```cpp
-using Group = std::tuple<Num, Num>;
-std::vector<Group> groups;
-std::sort(groups.begin(), groups.end(), std::greater<Group>{});
-```
+等差数列の公式 $N=(n+1)\*n/2$ を逆に利用して $2\*N=(n+1)\*n$ とし、 $N$ の約数から $n$ を列挙する。 $n$ を重複して数えないように注意する。約数の数はそれほど多くないので ($log2(N)$ を超えることは無い)、重複が心配なら `std::set` で集計する。
