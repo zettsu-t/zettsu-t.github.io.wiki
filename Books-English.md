@@ -19,6 +19,7 @@
 |Structured Analysis and System Specification|Tom Demarco|1979|Prentice Hall|
 |Effective Debugging: 66 Specific Ways to Debug Software and Systems|Diomidis Spinellis|2016|Addison-Wesley Professional|
 |Bioinformatics Data Skills|Vince Buffalo|2015|O'Reilly Media|
+|System Design Interview - An insider's guide|Alex Xu|2020|Independently published|
 
 ## Programming languages
 
