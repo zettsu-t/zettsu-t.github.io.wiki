@@ -197,7 +197,7 @@ ModInt two_to_the_n_power(Num n) {
 
 ### 固定小数
 
-`std::round` でも大丈夫かもしれませんが、念のため。
+`std::round` でも大丈夫かもしれないが、念のため。 `std::atoll` は数値と解釈できない文字列に対して0を返すことを利用している。
 
 ```cpp
 std::pair<long long int, long long int>
@@ -304,6 +304,27 @@ while((right - left) > 1) {
   - 辺を後から減らしたいなら `std::map<Num, std::vector<ToNode>>` にする。あらかじめ頂点数を指定しない。
   - To頂点集合が `std::vector<ToNode>` なら後から `ToNode` をソートできる。 `vector` の代わりに `std::set<ToNode>` にすれば、辺を追加するごとに自動的にソートできる。要素にランダムアクセスするコストが $log(n)$ 倍になることに注意。
 
+### オイラーツアー
+
+頂点をいつ追加するか悩むので一度実装してテストしておく。
+
+```cpp
+using Num = long long int;
+using Edges = std::vector<std::vector<Num>>;
+using Path = std::vector<Num>;
+
+void eular_tour(Num current, Num prev, const Edges& edges, Path& path) {
+    path.push_back(current);
+
+    for(const auto& next : edges[current]) {
+        if (next != prev) {
+            eular_tour(next, current, edges, path);
+            path.push_back(current);
+        }
+    }
+}
+```
+
 ### 木の頂点をBFSで網羅する
 
 頂点の数=辺の数+1かつ全部の頂点が連結なら、問題に明示されていなくても木である。
@@ -385,6 +406,63 @@ while(!candidates.empty()) {
             continue;
         }
         candidates.push(Candidate{current, next, next_dist});
+    }
+}
+```
+
+### トポロジカルソート
+
+トポロジカルソートに一意性はないが、辞書順で最小のものを得ることはできる。
+
+```cpp
+using Num = long long int;
+using Nodes = std::vector<Num>;
+using Degrees = std::vector<Num>;
+using Graph = std::vector<Nodes>;
+
+void topological_sort(Num n, const Graph& graph, const Degrees& in_degrees, Nodes& answer) {
+    auto updated_in_degrees = in_degrees;
+    std::priority_queue<Num, std::vector<Num>, std::greater<Num>> candidates;
+
+    for(decltype(n) i{1}; i<=n; ++i) {
+        if (updated_in_degrees.at(i) == 0) {
+            candidates.push(i);
+        }
+    }
+
+    Nodes sorted_nodes;
+    while(!candidates.empty()) {
+        const auto current = candidates.top();
+        candidates.pop();
+        sorted_nodes.push_back(current);
+
+        for(const auto& next : graph[current]) {
+            updated_in_degrees.at(next) -= 1;
+            if (updated_in_degrees.at(next) <= 0) {
+                candidates.push(next);
+            }
+        }
+    }
+
+    std::swap(answer, sorted_nodes);
+}
+```
+
+### ワーシャルフロイド法
+
+```cpp
+using Num = long long int;
+using Distance = long long int;
+using Matrix = boost::multi_array<Distance, 2>;
+using MatrixShape = boost::array<Matrix::index, 2>;
+
+void floyd_warshall(Num n, Matrix& distances) {
+    for(decltype(n) i{1}; i<=n; ++i) {
+        for(decltype(n) x{1}; x<=n; ++x) {
+            for(decltype(n) y{1}; y<=n; ++y) {
+                distances[x][y] = std::min(distances[x][y], distances[x][i] + distances[i][y]);
+            }
+        }
     }
 }
 ```
@@ -1170,7 +1248,7 @@ $K_i$​ がAに含まれるなら、Aに含まれない数まで滑っていく
 
 コードは[こちら](https://atcoder.jp/contests/abc206/submissions/40765593)
 
-Union-find木は推測を表現できる。
+Union-find木は推移関係を表現できる。
 
 AをBに置き換え、BをCに置き換えれば、AはCになるという推移則が成り立つ。なのでAからB、BからCに置き換えると分かっているなら、AからCまたはCからAへの置き換えは要らない。これをunion-find木で管理する。答えはunion-find木に追加した回数である。
 
@@ -1217,3 +1295,108 @@ AをBに置き換え、BをCに置き換えれば、AはCになるという推�
 - つまり辺の先の頂点が最短経路ちょうどのとき、辺の先の頂点をキューに載せないが、その頂点に行く方法の数を足す。これがこの問題の肝である。
 
 鉄則本の力試し問題 C14の要領で解いたら、ダイクストラ法なので $O(N\*log(N))$ 解法だったために 1791 ms のTLEぎりぎりだった。ここでは辺の長さは固定なのでBFSでよく、過去問の知識を手直しせずそのまま使ってはいけない。
+
+### ABC 212-D
+
+コードは[こちら](https://atcoder.jp/contests/abc212/submissions/40607628)
+
+下駄を履かせる。
+
+変数に一斉に同じ数を足す操作は、足した値をオフセットとして持てば、それぞれの変数を更新しなくて済む。オフセットの初期値は0である。
+
+### ABC 213-D
+
+コードは[こちら](https://atcoder.jp/contests/abc213/submissions/40687688)
+
+辺の数が頂点の数-1で、すべて頂点が連結なら木である。
+
+辺を `std::vector<std::vector<Num>>` で管理すると、頂点から次にたどる頂点を並べ替えできる。あとはDFSで訪ねればいい。この方法はオイラーツアーなので、スニペットにしておく。
+
+### ABC 214-D
+
+コードは[こちら](https://atcoder.jp/contests/abc214/submissions/40621363)
+
+辺の重みの最大値に関心があるなら、その辺より重い辺を除けばいい。
+
+ということで、軽い辺から重い辺に向かって順番に辺を追加して、最終的に木になるようにする。辺 $(u,v)$ を一本追加したときに、その辺によって推移的に連結可能になる(互いに行き来できる)頂点は、 $u$ の連結成分(最低1個)と、 $v$の連結成分(最低1個)との相互間なので、両連結成分の数の積である。
+
+連結成分はunion-find木で管理する。辺が無い頂点の連結成分は1個で、 `atcoder::dsu::size` もそうなっている。
+
+### ABC 215-D
+
+コードは[こちら](https://atcoder.jp/contests/abc215/submissions/40625861)
+
+エラトステネスの篩っぽいことをする。
+
+これは公式解説通りである。 $A_i$ の素因数の倍数をすべて削除済という印をつける。同じ素因数は一度だけ行う。エラトステネスの篩はかなり計算量が小さいので、似たようなことを頑張って実装しても大変なだけである。
+
+### ABC 216-D
+
+コードは[こちら](https://atcoder.jp/contests/abc216/submissions/40624044)
+
+シミュレーションしてもいいが、しなくても済むことがある。
+
+色が $I$, $J$ 、個体が $I_1$, $I_2$, $J_1$, $J_2$ のボールがある。詰んでいる状況は以下の通りである。
+
+- 同じ筒に $I_1$, $I_2$ がある
+- $I_1$ の上に $J_2$ かつ $I_2$ の上に $J_1$ がある (1と2を入れ替えても対称なので同じ)
+
+これだけ検出すればACできた。解を示せと言われたらトポロジカルソートでできるらしい。
+
+### ABC 217-D
+
+コードは[こちら](https://atcoder.jp/contests/abc217/submissions/40606872)
+
+STLの使いこなしが問われる。
+
+切れ目 `std::set<Num> cuts` を順序付けて並べ、 `cuts.upper_bound(x)` で見つかる。「クエリを処理する時点で切られていないことが保証されます」ので `lower_bound` でよかった。
+
+### ABC 218-D
+
+コードは[こちら](https://atcoder.jp/contests/abc218/submissions/40606793)
+
+制約をよく見る。
+
+$N$ が小さいので二重ループできる。長方形の頂点は、対角線上の二点を定めれば残りも求まる(x軸とy軸に並行なので)。後は総当たりでよい。
+
+### ABC 219-D
+
+コードは[こちら](https://atcoder.jp/contests/abc219/submissions/40632819)
+
+繰り返しになるが、制約をよく見る。
+
+たこ焼きとたい焼きはそれぞれ300個しか食べないのだから、300個以上は一律300個とみなして構わない。そうすれば $A_{1..N}$ から任意の要素を取ったときの和として取りうる値は、301通りしか考えなくて済む。
+
+### ABC 220-D
+
+コードは[こちら](https://atcoder.jp/contests/abc220/submissions/40606244)
+
+悩むより手を動かすこともときには大事。
+
+問題文の通り実際に実装すると答えが求まる。 $(10^5, 10)$ 要素のテーブルを作ってもMLEしないので、省メモリを考えるのは時間の無駄である。
+
+### ABC 221-D
+
+コードは[こちら](https://atcoder.jp/contests/abc221/submissions/40586653)
+
+いもす法である。
+
+いつも通り出入りイベントを定義して、同一時刻を圧縮してから計算する。
+
+### ABC 222-D
+
+コードは[こちら](https://atcoder.jp/contests/abc222/submissions/40594939)
+
+制約をよく見ると、値域が狭い。
+
+基本は数列の $i$ 番目までみて、 $C_i=J$ なら $dp[i][j]$ 通りである。 $dp[i][j]$ を引っ張ってくる元は、最も広い区間で $dp[i-1][a_{i-1}..b_{i-1}]$ なので、jについて累積和を取らないとTLEする。
+
+### ABC 223-D
+
+コードは[こちら](https://atcoder.jp/contests/abc223/submissions/40605953)
+
+A happens before B という条件は有効グラフで表現できる。
+
+すべての条件をを満たす解があるなら、トポロジカルソートで解を得られる。トポロジカルソートに一意性はないが、優先度キューを使うとできるだけ頂点番号が最小のものから並べた解が得られる。
+
+トポロジカルソート可能と循環(サイクル)が無いことは同値である。トポロジカルソート後の頂点数が入力より少なければ、トポロジカルソートできなかった、つまりサイクルがあったと分かる。
