@@ -499,6 +499,8 @@ void topological_sort(Num n, const Graph& graph, const Degrees& in_degrees, Node
 
 ### ワーシャルフロイド法
 
+外ループから順に、経由地、出発地、到着地にする。この順番を間違えると上手くいかない。
+
 ```cpp
 using Num = long long int;
 using Distance = long long int;
@@ -1762,3 +1764,115 @@ Aを昇順に並び替えても答えは変わらないので並び替える。�
 たまには使うスマートポインタ。
 
 カードの山を `std::set<Num>` で持ち、山の一番の番号をキーとして連想配列に入れる。このとき素のコンテナではなくスマートポインタ経由にすると、山に重ねたカードが変わったとき `std::move` で移せる。山をコピーして削除だと時間が掛かるかもしれない。
+
+### ABC 261-D
+
+コードは[こちら](https://atcoder.jp/contests/abc261/submissions/40448381)
+
+二次元DP。
+
+公式解説通り、i回目までコイントスを行い、現在のカウンタがjである、というDPを作ればよい。
+
+### ABC 262-D
+
+コードは[こちら](https://atcoder.jp/contests/abc262/submissions/40396543)
+
+三次元DP。
+
+公式解説通り、先頭j項からk項選んだ総和をiで割った余りremになる、というDPを作ればよい。
+
+### ABC 263-D
+
+コードは[こちら](https://atcoder.jp/contests/abc263/submissions/41151332)
+
+一次元DP。
+
+公式解説通りだが、訓練しないと簡潔なコードを速く短く正確に描けるようにならない。
+
+### ABC 264-D
+
+コードは[こちら](https://atcoder.jp/contests/abc264/submissions/40350489)
+
+転倒数。
+
+atcoderが異なる一文字ずつからなるので、a..rの出現順序で転倒数を数えればいい。
+
+### ABC 265-D
+
+コードは[こちら](https://atcoder.jp/contests/abc265/submissions/40350152)
+
+累積和があれば部分和は求まる。
+
+あとは、`std::lower_bound` で探せばよい。
+
+### ABC 266-D
+
+コードは[こちら](https://atcoder.jp/contests/abc266/submissions/40349710)
+
+引く二次元DP。
+
+ある時刻 t に 場所 i に居るかでDPする。今 i に居るためには j 時間に居られる(出発しなけばならない)範囲が限られるので、それを基に引くDPすればよい。
+
+### ABC 267-D
+
+コードは[こちら](https://atcoder.jp/contests/abc267/submissions/40348695)
+
+等比数列の公式っぽい。
+
+等比数列の公式 $\sum_{i}^n{a^i} = a^{n+1}/(a-1)$ は、掛けてずらして引くことで得られる。この問題も足して引くことで、Bの始点 $ofs$ をずらしたときの値が求まる。
+
+$\sum_{i}^M{i \times B_{i+ofs+1}} = \sum_{i}^M{i \times B_{i+ofs}} + M \times B_{M+1} - \sum_{i}^M{B_{i+ofs}}$
+
+最後の一項は累積和から求まる。
+
+### ABC 268-D
+
+コードは[こちら](https://atcoder.jp/contests/abc268/submissions/40340607)
+
+等比数列の公式っぽい。
+
+等比数列の公式 $\sum_{i}^n{a^i} = a^{n+1}/(a-1)$ は、掛けてずらして引くことで得られる。この問題も足して引くことで、Bの始点 $ofs$ をずらしたときの値が求まる。
+
+$\sum_{i}^M{i \times B_{i+ofs+1}} = \sum_{i}^M{i \times B_{i+ofs}} + M \times B_{M+1} - \sum_{i}^M{B_{i+ofs}}$
+
+最後の一項は累積和から求まる。
+
+### ABC 269-D
+
+コードは[こちら](https://atcoder.jp/contests/abc269/submissions/40331434)
+
+連結成分といえば、union-find。
+
+ということで、マスの連結関係をunion-findに登録すればいい。
+
+### ABC 270-D
+
+コードは[こちら](https://atcoder.jp/contests/abc270/submissions/40330848)
+
+Min-max戦略である。
+
+残り $i$ 個の石について、最善手を打った時に得られる石の総数を $score(i)$ とする。残り $i$ 個の石について、選択肢 $A_i$ を考える。$i < A_i$ の手は打てず、 $i \geq A_i$ なら
+
+- 今 $i - A_i$ 個の石が手に入り、残りは $p = i - A_i$ になる
+- 相手が最善を尽くすなら、相手は次の手番で $score(p)$ 個の石を取る
+- 合わせて自分が取る石の総数は $p + score(p)$ 個である
+
+よって $score(N)$ をすべての手 $A_{1..K}$ について再帰的に求めることで答えが求まる。
+
+### ABC 271-D
+
+コードは[こちら](https://atcoder.jp/contests/abc270/submissions/40330848)
+
+部分和である。
+
+$N, a, b$ が小さいので、部分和は1万通りしかなく、したがってある部分和を作る表裏のシーケンスを全部列挙すればよい。
+
+### ABC 272-D
+
+コードは[こちら](https://atcoder.jp/contests/abc272/submissions/40279214)
+
+マスが少ないので網羅する。
+
+400x400マスしかないので、行ける場所を頂点、行く方法を辺で結んだグラフを構築して、最小距離を求めればよい。グラフと同時に最小距離を求める方がおそらく速い。
+
+
