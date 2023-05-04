@@ -81,7 +81,7 @@ ModInt calc_combi(Num n, Num k) {
 }
 ```
 
-### 素数表
+### 素数表と素数判定
 
 エラトステネスの篩で作る。0と1は素数ではない。
 
@@ -111,6 +111,25 @@ void find_primes(std::vector<Num>& primes, std::vector<bool>& are_primes, Num up
             primes.push_back(p);
         }
     }
+}
+```
+
+素数かどうかを素因数分解無しで判定する。
+
+```cpp
+bool is_prime(Num n) {
+    auto r = n;
+    for(decltype(r) p{2}; (p*p)<=n; ++p) {
+        if ((r % p) == 0) {
+            r /= p;
+        }
+
+        if (r <= 1) {
+            break;
+        }
+    }
+
+    return (r == n);
 }
 ```
 
@@ -1967,3 +1986,11 @@ mod M が連続する(Nは0にループする)ならテーブルに置けるの�
 実数関数は素直に探索すればよい。
 
 下に凸である、つまり微分が常に正であることは分かるので、三分探索で求まる。
+
+### ABC 280-D
+
+コードは[こちら](https://atcoder.jp/contests/abc280/submissions/40186305)
+
+解析的に求められるようだが、迷ったら決め打ちする。
+
+$K$ の素因数を求める。 $K$ が素因数 $p$ を $i$ 個含むとして、 $n$ を決め打ちして $n$ 以下の数を $p$ で割り切れる合計回数が $i$ になる $n$ を二分探索する。この合計回数は、ルジャンドルの定理 $ \lfloor 1/p \rfloor + \lfloor 1/p^2 \rfloor ...$ で求まる。このような $n$ の最大値が、求める $k$ である。
