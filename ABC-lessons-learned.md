@@ -85,13 +85,21 @@ ModInt calc_combi(Num n, Num k) {
 
 エラトステネスの篩で作る。0と1は素数ではない。
 
+- `upper` 素数の上限(正の整数: 入力)
+- `std::vector<Num>& primes` 素数の列(2から上限まで昇順: 出力)
+- `std::vector<bool>& are_primes` ある整数が素数かどうか(0から上限までについて: 出力)
+- `std::vector<Num>& n_primes` ある整数以下の素数の個数(0から上限までについて: 出力)
+
 ```cpp
 using Num = long long int;
 
-void find_primes(std::vector<Num>& primes, std::vector<bool>& are_primes, Num upper) {
+void find_primes(Num upper, std::vector<Num>& primes,
+                 std::vector<bool>& are_primes, std::vector<Num>& n_primes) {
     primes.clear();
     are_primes.clear();
+    n_primes.clear();
     are_primes.resize(upper + 1, true);
+    n_primes.resize(upper + 1, 0);
 
     for(Num i{0}; i<=std::min(upper, 1LL); ++i) {
         are_primes.at(i) = false;
@@ -110,6 +118,7 @@ void find_primes(std::vector<Num>& primes, std::vector<bool>& are_primes, Num up
         if (are_primes.at(p)) {
             primes.push_back(p);
         }
+        n_primes.at(p) += n_primes.at(p-1) + are_primes.at(p);
     }
 }
 ```
@@ -2090,3 +2099,88 @@ $N$ と $D$ の最小公倍数を周期として印をつける。 $K$ を $LCM(
 一次元DP。
 
 隣のカードと同じものを選ぶことがあるのかないのかだけで、表のみ、裏のみ、表裏両方のどれにするか決まる。これを基に取りうる組み合わせ数をDPで伝搬する。
+
+### ABC 292-D
+
+コードは[こちら](https://atcoder.jp/contests/abc292/submissions/40010306)
+
+Union-find木。
+
+連結成分の代表ノードが分かれば、そこに属している頂点と辺が分かる。
+
+### ABC 293-D
+
+コードは[こちら](https://atcoder.jp/contests/abc293/submissions/39999052)
+
+次数に注意する。
+
+ループかどうかはBFSで分かる。ループならすべての頂点の次数が2なので、次数1が見つかればループではない。
+
+### ABC 294-D
+
+コードは[こちら](https://atcoder.jp/contests/abc294/submissions/39921015)
+
+std::setは便利。
+
+優先度がある集合(std::priority_queue, std::set)で管理する。線形時間でも解けるらしい。
+
+### ABC 295-D
+
+コードは[こちら](https://atcoder.jp/contests/abc295/submissions/40193644)
+
+偶奇に注目する。
+
+嬉しい列=出現回数が偶数である。数字は10通り、数字の出現回数が奇数か偶数は $2^10$ 通りの状態なので、状態が一致する組み合わせを数えればいい。
+
+### ABC 296-D
+
+コードは[こちら](https://atcoder.jp/contests/abc296/submissions/40277532)
+
+割り切れなければ足せばいい。
+
+$M$ を $a$ で割った余りrについて、$M$ に $r-a$ だけ余分に足せばaの倍数になる。$a \leq b$ とおいて、 $a \leq \sqrt{M}$ について総当たりすれば求まる。
+
+### ABC 297-D
+
+コードは[こちら](https://atcoder.jp/contests/abc297/submissions/40523439)
+
+ユークリッドの互除法である。
+
+ユークリッドの互除法で何回割ったかを数える。
+
+### ABC 298-D
+
+コードは[こちら](https://atcoder.jp/contests/abc298/submissions/40686611)
+
+mod M 演算を行う。
+
+Qの大きさから、 $10^{6000001} mod 998244353$ を求めておく。
+
+- クエリ1は、 $S$ を10倍して $x$ 足してから mod
+- クエリ2は、 先頭の数字 * 10の桁数乗 を引いてから mod
+- クエリ3は、 mod で管理している $S$ を出力する
+
+### ABC 299-D
+
+コードは[こちら](https://atcoder.jp/contests/abc299/submissions/40889045)
+
+二分探索である。
+
+答えに従って解の候補を半分に絞れば、20回で解が一意になるはずである。中点についてジャッジに質問して、
+
+- ジャッジが0を返したら後半に変換点がある。前半は全部0かもしれないが、後半には0から1に変わる場所が少なくとも一か所ある。
+- ジャッジが1を返したら後半に変換点がある。後半は全部1かもしれないが、前半には0から1に変わる場所が少なくとも一か所ある。
+
+### ABC 300-D
+
+コードは[こちら](https://atcoder.jp/contests/abc300/submissions/41159188)
+
+累乗の問題は、探索範囲の絞り方が課題である。
+
+$a < b < c$ から、おおよそ $a < 10^{12/4} = 1000$ と解る。なので全探索二重ループと二分探索 $1000^2 \* log_2(1000)$ 回が計算量として容認されるだろう。素数はまばらなので、実際にはもっとループ回数は少ない。いつ探索を打ち切るかが問題である。
+
+- 素数 $a$ を $a^5 \leq N$ まで全探索する
+- 素数 $b (> a)$ を $a^2 \* b^3 \leq N$ まで全探索する
+- 素数 $c$ の下限と上限を二分探索する。下限は $b+1$ 、上限は $n / (a \* a \* b)$
+
+素数そのものを探索するより、何番目に小さい素数かインデックスを `std::upper_bound` で求める方が簡単である。 $a,b$ ではなく $a,c$ をについて全探索してもよい(解説より)。別の解説では累積和を用いて、整数 $N$ 以下の素数の数を求めている。
