@@ -327,6 +327,42 @@ while((right - left) > 1) {
 }
 ```
 
+### 三分探索
+
+下に凸または単調な関数を三分探索する。
+
+```cpp
+using Numeric = double;
+using Func = Numeric(&)(Numeric);
+
+Numeric ternary_search(Numeric lower, Numeric upper, Func func) {
+    constexpr Numeric tolerance = 1e-15;
+    Numeric left {lower};
+    Numeric right {upper};
+
+    while(std::abs(left - right) > tolerance) {
+        Numeric relative = std::max(std::abs(left), std::abs(right));
+        relative = std::abs(left - right) / std::max(relative, tolerance);
+        if (relative < tolerance) {
+            break;
+        }
+
+        Numeric midleft = (left * 2.0 + right) / 3.0;
+        Numeric midright = (left + right * 2.0) / 3.0;
+        const auto value_midleft = func(midleft);
+        const auto value_midright = func(midright);
+
+        if (value_midleft > value_midright) {
+            left = midleft;
+        } else {
+            right = midright;
+        }
+    }
+
+    return left;
+}
+```
+
 ### 尺取り法
 
 229-Dの一部である。ほぼ公式解説の実装そのままである。Rightをできるだけ伸ばし、rightが伸びきったらleftを伸ばしていく。
@@ -1926,7 +1962,7 @@ mod M が連続する(Nは0にループする)ならテーブルに置けるの�
 
 ### ABC 279-D
 
-コードは[こちら](https://atcoder.jp/contests/abc279/submissions/40194582)
+コードは[こちら](https://atcoder.jp/contests/abc279/submissions/41153208)
 
 実数関数は素直に探索すればよい。
 
