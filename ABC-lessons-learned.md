@@ -41,6 +41,53 @@ Matrix arr(shape);
 std::fill_n(arr.data(), arr.num_elements(), v);
 ```
 
+### 行列を時計回りに回転する
+
+```cpp
+using Num = long long int;
+using Matrix = std::vector<std::vector<Num>>;
+
+Matrix rotate_board(const Matrix& input) {
+    auto input_height = input.size();
+    auto input_width = input.at(0).size();
+    auto target_height = input_width;
+    auto target_width = input_height;
+
+    std::vector<std::vector<Num>> board(target_height);
+    for(decltype(target_height) y{0}; y<target_height; ++y) {
+        for(decltype(target_width) x{0}; x<target_width; ++x) {
+            board.at(y).push_back(input[input_height-1-x][y]);
+        }
+    }
+
+    return board;
+}
+```
+
+二つの行列が等しいかどうかも確認する。
+
+```cpp
+bool are_equal(const Matrix& lhs, const Matrix& rhs) {
+    if (lhs.size() != rhs.size()) {
+        return false;
+    }
+
+    auto size = lhs.size();
+    for(decltype(size) i{0}; i<size; ++i) {
+        if (lhs.at(i).size() != rhs.at(i).size()) {
+            return false;
+        }
+
+        const auto eq = std::equal(lhs.at(i).begin(), lhs.at(i).end(), rhs.at(i).begin());
+        if (!eq) {
+            return false;
+        }
+    }
+
+    return true;
+}
+```
+
 ### 配列を空白区切りで出力する
 
 ```cpp
@@ -956,6 +1003,14 @@ Nが200000と読んで、いろいろ探索するより数え上げた方が早�
 
 隣接するK個のサイコロとあるので、サイコロK個の期待値は、サイコロを1個加えてK+1個になったら、最後に加えたサイコロの期待値を減らす。期待値の加法性からこれが成り立つ。移動平均の求め方と一緒である。
 
+### ABC 155-D
+
+コードは[こちら](https://atcoder.jp/contests/abc155/submissions/41175286)
+
+困ったら二分探索。
+
+二数を書けた結果が、正、ゼロ、負の三通りに分けて、 $k$ を超える積が何個あるか尺取り法で数え上げる。緻密な実装が問われる。
+
 ### ABC 156-D
 
 コードは[こちら](https://atcoder.jp/contests/abc156/submissions/41062355)
@@ -1315,6 +1370,14 @@ $n$ 進数と決め打ちして $M$ を表記可能かどうかは、実際に $
 
 確率の加法性から明らか。
 
+### ABC 195-D
+
+コードは[こちら](https://atcoder.jp/contests/abc195/submissions/41174399)
+
+$N, M, Q$ が小さいのでgreedyでいけそう。
+
+実際価値が大きい荷物を、その荷物が入る最小の箱に収めればよい。そうでなくて、同じ価値のものをもっと大きな箱に入れるのも、同じ大きさに価値が低い荷物に入れるのも意味がない(交換すればいい)。クエリ間に依存関係はなく、 `std::multiset` で箱を管理して荷物の入った箱を取り除けばいい。
+
 ### ABC 197-D
 
 コードは[こちら](https://atcoder.jp/contests/abc197/submissions/40786695)
@@ -1327,7 +1390,7 @@ $n$ 進数と決め打ちして $M$ を表記可能かどうかは、実際に $
 
 鳩の巣原理。
 
-鳩の巣原理であっさり解ける。こういう発想も重要である。定石通りDFSと再帰で求めてもいいが、パスの保存しながらエッジケースを実装するが難しい。[コードはこちら](https://atcoder.jp/contests/abc200/submissions/41164561)。
+鳩の巣原理であっさり解ける。こういう発想も重要である。定石通りDFSと再帰で求めてもいいが、パスを保存しながらエッジケースを実装するのが難しい。[コードはこちら](https://atcoder.jp/contests/abc200/submissions/41164561)。
 
 ### ABC 202-D
 
@@ -1404,6 +1467,14 @@ AをBに置き換え、BをCに置き換えれば、AはCになるという推�
 例えばオイラーツアーは、行きを枝の重み $w$ 、帰りを $-w$ にすれば余分な経路は足し引き0にできて二点間の最短距離(共通の祖先で折り返す)が求まる。
 
 この問題では、一往復すると距離は偶数増えるので、最短距離か寄り道したかで、二点間の距離の偶奇は変わらない。なので二点間の移動は必ず根を経由することにして、根からの距離の和にしても、二点間の距離の偶奇は変わらない。距離が偶数なら街で、奇数なら道路上で出会う。
+
+### ABC 210-D
+
+コードは[こちら](https://atcoder.jp/contests/abc210/submissions/41176226)
+
+盤面を回転すれば絶対値を外せる。
+
+ということで、盤面を4回回転して、左下の駅の方が高いという仮定の下で求める。DPを上手く使う。なんとなく解るというだけでは実装できないので、よく理解する必要がある。
 
 ### ABC 211-D
 
@@ -2082,7 +2153,7 @@ $p < q$ なら $q$ が大きいので素数判定に持ち込むと言いたい�
 
 不変量に注目する。
 
-公式解説にありますが、後で自分の言葉でまとめる。
+公式解説にありますが、 $A_i, \quad i \quad mod \quad K$ に $c$ を足すと、 $i=0..{K-1}$ を一斉に $c$ 足し引きする。よって $i=0..{K-1}$ の $i$ ごとの累積和が等しければ適切な $c$ を選んで $A$ をすべて0にでき、そうでなければ0にならない成分が残る。
 
 ### ABC 289-D
 
