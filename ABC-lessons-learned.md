@@ -47,20 +47,27 @@ std::fill_n(arr.data(), arr.num_elements(), v);
 
 ### 行列を時計回りに回転する
 
+回転する。
+
 ```cpp
 using Num = long long int;
 using Matrix = std::vector<std::vector<Num>>;
 
 Matrix rotate_board(const Matrix& input) {
     auto input_height = input.size();
-    auto input_width = input.at(0).size();
+    size_t input_width = 0;
+    for(const auto& row : input) {
+        input_width = std::max(input_width, row.size());
+    }
     auto target_height = input_width;
     auto target_width = input_height;
 
     std::vector<std::vector<Num>> board(target_height);
     for(decltype(target_height) y{0}; y<target_height; ++y) {
+        board.at(y).resize(target_width, 0);
         for(decltype(target_width) x{0}; x<target_width; ++x) {
-            board.at(y).push_back(input[input_height-1-x][y]);
+            const auto& row = input.at(input_height-1-x);
+            board.at(y).at(x) = (y < row.size()) ? row.at(y) : 0;
         }
     }
 
@@ -68,7 +75,71 @@ Matrix rotate_board(const Matrix& input) {
 }
 ```
 
-二つの行列が等しいかどうかも確認する。
+回転して一致するかどうか確認するために、周辺の余白を取り除く。
+
+```cpp
+using Num = long long int;
+using Matrix = std::vector<std::vector<Num>>;
+
+Matrix shrink_board(const Matrix& input) {
+    const Matrix zero;
+    auto height = static_cast<Num>(input.size());
+    if (height == 0) {
+        return zero;
+    }
+
+    Num width = 0;
+    for(const auto& row : input) {
+        width = std::max(width, static_cast<Num>(row.size()));
+    }
+
+    Num top {height + 1LL};
+    Num bottom {-1};
+    Num left {width + 1LL};
+    Num right {-1};
+
+    Num count {0};
+    for(Num y{0}; y<height; ++y) {
+        const auto& row = input.at(y);
+        auto it_left = std::find_if(row.begin(), row.end(), [](const auto& e) { return (e > 0); });
+        if (it_left == row.end()) {
+            continue;
+        }
+
+        ++count;
+        top = std::min(top, y);
+        bottom = y;
+        const auto pos = static_cast<Num>(it_left - row.begin());
+        left = std::min(left, pos);
+
+        auto max_x = std::min(width, static_cast<Num>(row.size()));
+        for(Num x{max_x-1}; x>=left; --x) {
+            if (row.at(x) > 0) {
+                right = std::max(right, x);
+                break;
+            }
+        }
+    }
+
+    if (count == 0) {
+        return zero;
+    }
+
+    Matrix board(bottom - top + 1);
+    Num y {0};
+    for(Num i=top; i<=bottom; ++i, ++y) {
+        board.at(y).resize(right - left + 1, 0);
+        Num x {0};
+        for(Num j=left; j<=right; ++j, ++x) {
+            board.at(y).at(x) = input.at(i).at(j);
+        }
+    }
+
+    return board;
+}
+```
+
+二つの行列が等しいかどうか確認する。
 
 ```cpp
 bool are_equal(const Matrix& lhs, const Matrix& rhs) {
