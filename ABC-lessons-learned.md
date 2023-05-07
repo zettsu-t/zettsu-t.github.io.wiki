@@ -176,6 +176,20 @@ for(Num i{1}; i<=n; ++i) {
 }
 ```
 
+### 数値を文字列として出力する
+
+整数の先頭を0埋めして出力する。
+
+```cpp
+os << std::setfill('0') << std::setw(width) << value;
+```
+
+浮動小数の桁数を指定して出力する。
+
+```cpp
+os << std::setprecision(width) << value;
+```
+
 ### 組み合わせ
 
 n個からk個を選ぶ組み合わせ(n choose k)は、以下の通り計算する。なお 0 choose 0 は1である。
