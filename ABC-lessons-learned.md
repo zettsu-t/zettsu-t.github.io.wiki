@@ -660,6 +660,73 @@ while(!candidates.empty()) {
 }
 ```
 
+### ダイクストラ法
+
+頂点間の距離が固定なら、ダイクストラ法を使う。優先度キューを使って計算量を減らすことと、経路を余計にたどらないように気を付ける。BFSと同様、辺には好きな情報を追加する。
+
+```cpp
+using Num = long long int;
+constexpr Num inf = std::numeric_limits<Num>::max() / 2;
+
+struct Edge {
+    Num to {0};
+    Num distance {0};
+};
+using Edges = std::vector<std::vector<Edge>>;
+using Distances = std::vector<Num>;
+
+void dijkstra_algo(Num n_nodes, Num start, const Edges& edges, Distances& distances) {
+    Distances zeros(n_nodes+1, inf);
+    std::swap(distances, zeros);
+
+    using Node = std::pair<Num, Num>;
+    std::priority_queue<Node, std::vector<Node>, std::greater<Node>> q;
+    distances.at(start) = 0;
+    q.push(std::make_pair(0, start));
+
+    while(!q.empty()) {
+        const auto [distance, from] = q.top();
+        q.pop();
+
+        if (distances.at(from) < distance) {
+            continue;
+        }
+
+        for(const auto& edge : edges.at(from)) {
+            const auto& to = edge.to;
+            auto to_dist = distance + edge.distance;
+            if (to_dist < distances.at(to)) {
+                distances.at(to) = to_dist;
+                q.push(std::make_pair(to_dist, to));
+            }
+        }
+    }
+
+    return;
+}
+```
+
+### ワーシャルフロイド法
+
+外ループから順に、経由地、出発地、到着地にする。この順番を間違えると上手くいかない。
+
+```cpp
+using Num = long long int;
+using Distance = long long int;
+using Matrix = boost::multi_array<Distance, 2>;
+using MatrixShape = boost::array<Matrix::index, 2>;
+
+void floyd_warshall(Num n, Matrix& distances) {
+    for(decltype(n) i{1}; i<=n; ++i) {
+        for(decltype(n) x{1}; x<=n; ++x) {
+            for(decltype(n) y{1}; y<=n; ++y) {
+                distances[x][y] = std::min(distances[x][y], distances[x][i] + distances[i][y]);
+            }
+        }
+    }
+}
+```
+
 ### トポロジカルソート
 
 トポロジカルソートに一意性はないが、辞書順で最小のものを得ることはできる。
@@ -695,27 +762,6 @@ void topological_sort(Num n, const Graph& graph, const Degrees& in_degrees, Node
     }
 
     std::swap(answer, sorted_nodes);
-}
-```
-
-### ワーシャルフロイド法
-
-外ループから順に、経由地、出発地、到着地にする。この順番を間違えると上手くいかない。
-
-```cpp
-using Num = long long int;
-using Distance = long long int;
-using Matrix = boost::multi_array<Distance, 2>;
-using MatrixShape = boost::array<Matrix::index, 2>;
-
-void floyd_warshall(Num n, Matrix& distances) {
-    for(decltype(n) i{1}; i<=n; ++i) {
-        for(decltype(n) x{1}; x<=n; ++x) {
-            for(decltype(n) y{1}; y<=n; ++y) {
-                distances[x][y] = std::min(distances[x][y], distances[x][i] + distances[i][y]);
-            }
-        }
-    }
 }
 ```
 
@@ -1397,7 +1443,7 @@ $A^5-B^5 = (A-B)(A^4+A^3B+A^2B^2+AB^3+B^4)$ なので、 $X$ の約数を求め�
 
 題意から $A_1 + A_2 = 1, A_1 + A_3 = 2, ...$ と解る。これを $A_1, A_2, ...$ について数えあげると $O(N^2)$ なのでTLEするが、 $A_1$ を $A_2$ に取り換える方法がありそうである。
 
-実際できるのである。 $A_i + A_j = j-i \Leftrightarrow A_j - j = -(A_i + i)$ である。よって $A_j - j \: for \: j=1..N$ が何個あるか求めて連想配列にいれておき、$-(A_i + i) \: for \: i..N$ がいくつあるか連想配列で引いて総和を求めると答えが出る。
+実際できるのである。 $A_i + A_j = j-i \Leftrightarrow A_j - j = -(A_i + i)$ である。よって $A_j - j \: for \: j=1..N$ が何個あるか求めて連想配列にいれておき、 $-(A_i + i) \: for \: i..N$ がいくつあるか連想配列で引いて総和を求めると答えが出る。
 
 ### ABC 168-D
 
@@ -1614,6 +1660,14 @@ $A_i$ を昇順にソートしても、得られる結果は等しい。なぜ�
 
 既述の通り時刻ごとのイベントを作り、同一時刻のイベントをまとめる。後はイベントを時刻順にみて、前のイベントからの期間について、1日あたりプライム料金を最大として支払えばよい。
 
+### ABC 188-E
+
+コードは[こちら](https://atcoder.jp/contests/abc188/submissions/41305322)
+
+DAGである。
+
+ということで、in-degreeが0の頂点から順番に最安値を伝搬すればいい。トポロジカルソートを使ったが、元々入力がトポロジカルソート済なのだからもっとすっきりした線形時間の実装があった。
+
 ### ABC 189-D
 
 コードは[こちら](https://atcoder.jp/contests/abc189/submissions/40909224)
@@ -1668,6 +1722,14 @@ X座標が求まればY座標は三角関数から求まるので、Y座標の�
 $n$ 進数と決め打ちして $M$ を表記可能かどうかは、実際に $n$ 進数で表記すればよい。 $n$ には単調性がある( $n$ を増やすと小さな数を表現できなくなる)ので、ある $n$ ではMを表記可能、 $n+1$ では表記不可能と解る。下限は $d+1$ なので、答えは $n-(d+1)$ である。
 
 整数の二分探索は、素朴に実装すると区間が2以下のときに無限ループに陥りやすいので、パターンを確立する。
+
+### ABC 192-E
+
+コードは[こちら](https://atcoder.jp/contests/abc192/submissions/41305833)
+
+ダイクストラ法である。
+
+距離の定義を時刻にすれば、そのままダイクストラ法で解ける。BFSで最短距離を求めるときに優先度キューに追加情報を足すように、目的地と移動時間(いわゆる距離)の他に発車間隔をキューに載せればよい。
 
 ### ABC 193-D
 
