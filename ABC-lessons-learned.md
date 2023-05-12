@@ -1743,6 +1743,16 @@ $n$ 進数と決め打ちして $M$ を表記可能かどうかは、実際に $
 
 確率の加法性から明らか。
 
+### ABC 194-E
+
+コードは[こちら](https://atcoder.jp/contests/abc194/submissions/41323771)
+
+Binary Indexed Tree (Fenwick Tree) を使ってみた。
+
+公式解説によれば $O(N)$ 解法がある。だが $O(N\*log(N))$ は容認されるので、 $1..k$ が連続して出現する要素をBITで管理して、この $k$ を二分探索すると求まる。セグメント木を使うとTLEする。
+
+注意点として、BITに $A_i$ があるかないか(1か0か)を載せるので同じ数を何個載せたかは別途管理することと、BITに0を載せられないので(1-based indexing)、0は特別扱いする必要がある。
+
 ### ABC 195-D
 
 コードは[こちら](https://atcoder.jp/contests/abc195/submissions/41174399)
