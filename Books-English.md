@@ -19,6 +19,9 @@
 |Structured Analysis and System Specification|Tom Demarco|1979|Prentice Hall|
 |Effective Debugging: 66 Specific Ways to Debug Software and Systems|Diomidis Spinellis|2016|Addison-Wesley Professional|
 |Bioinformatics Data Skills|Vince Buffalo|2015|O'Reilly Media|
+|Designing Data-Intensive Applications|Martin Kleppmann|2017|O'Reilly Media|
+|Fundamentals of Software Architecture|Mark Richards and Neal Ford|2020|O'Reilly Media|
+|Software Architecture: The Hard Parts|Neal Ford, Mark Richards, Pramod Sadalage, and Zhamak Dehghani|2021|O'Reilly Media|
 |System Design Interview - An insider's guide|Alex Xu|2020|Independently published|
 
 ## Programming languages
