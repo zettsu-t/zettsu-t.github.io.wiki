@@ -155,6 +155,24 @@ BFSである。
 
 出発点のマスが `s` 以外なら明らかにゴールに到達不能と解る。そうでないときは幅優先探索すればよい。 `snuke` はすべての文字が異なり、無限ループする意味は無いので、幅優先探索で一度でも訪れた場所は再度訪れないように印をつける。
 
+### ABC 308-E
+
+コードは[こちら](https://atcoder.jp/contests/abc308/submissions/43653855)
+
+累積和である。
+
+$E,X$ が取りうる数字の組み合わせは9通りしかない。なので $i$ 以降の $E,X$ 9通りと、 $i$ 以降の $X$ 3通りについて、出現回数の累積和を取ればよい。以下のように表記する。
+
+- $E,X$ 9通りの組み合わせの数 $\lvert j,k \rvert \quad j \in \lbrace 0,1,2 \rbrace , k \in \lbrace 0,1,2 \rbrace$
+- $X$ 3通りの組み合わせの数 $\lvert k \lvert \quad k \in \lbrace 0,1,2 \rbrace$
+
+
+累積和は $N..1$ について順に数えれば分かる。 $S_i=M$ を満たす $i$ について
+
+$\sum_{j \in \lbrace 0,1,2 \rbrace} \sum_{k \in \lbrace 0,1,2 \rbrace} mex(A_i,j,k) * |j,k| * |k| $
+
+の和を $i=1..N$ について取ると答えが求まる。
+
 ### ABC 309-D
 
 コードは[こちら](https://atcoder.jp/contests/abc309/submissions/43483412)

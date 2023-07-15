@@ -1,4 +1,4 @@
-# AtCoder Beginner Contest lessons learned (ABC 251-最新)
+# AtCoder Beginner Contest lessons learned (ABC 251-300)
 
 ABC 6,8問体制(126..最新)のD問題をだいたい解いたので、そこから得た教訓をまとめていきます。
 
