@@ -41,6 +41,8 @@ fill_2darray(arr, v);
 
 Boost C++ Libraries
 
+`boost::multi_array` は配列長が決まっているのでSTLのように `std::swap()` できないが、スマートポインタに持たせれば `std::swap()` できる。グローバル変数に置いてDFSするときに、 `main()` 実行前に初期化したグローバル変数を後で交換する際に注意する。Assertion failedならまだよくて、セグメンテーションフォールトになったり他の変数を上書きしたりするとデバッグが厄介になる。
+
 ```cpp
 using Matrix = boost::multi_array<int, 2>;
 using MatrixShape = boost::array<Matrix::index, 2>;
@@ -166,6 +168,42 @@ bool are_equal(const Matrix& lhs, const Matrix& rhs) {
     }
 
     return true;
+}
+```
+
+### 矩形の頂点から距離が等しい点を列挙する
+
+矩形の頂点から距離が等しい矩形内の場所、言い換えればマンハッタン距離(1ノルム)が等しい場所の集合は、矩形に対して45度斜め線になる。斜線がどの辺と交わるか厄介なのであらかじめ用意しておく。
+
+`std::vector<std::pair<Num, Num>>` の出し入れをそのまま実装するとTLEすることがある。その場合はforループを直に回せばいい。
+
+```cpp
+namespace {
+    using Num = long long int;
+    using Positions = std::vector<std::pair<Num, Num>>;
+}
+
+Positions norm1_positions(Num width, Num height, Num distance) {
+    Positions ps;
+    const auto max_distance = width + height - 2;
+    if (distance > max_distance) {
+        return ps;
+    }
+
+    Num start_y = std::min(height - 1, distance);
+    Num start_x = std::max(0LL, distance - start_y);
+    Num y {start_y};
+    Num x {start_x};
+    for(;;) {
+        ps.push_back(std::make_pair(x, y));
+        ++x;
+        --y;
+        if ((x >= width) || (y < 0)) {
+            break;
+        }
+    }
+
+    return ps;
 }
 ```
 
@@ -428,6 +466,49 @@ str_to_fixed_point(const std::string& s, size_t n_frac_digits) {
 }
 
 const auto [int_part, frac_part] = str_to_fixed_point("65.4321", 4);
+```
+
+### ローリングハッシュ
+
+文字列を整数のダイジェストに圧縮する。二つの文字列がおそらく同じということを判定するために用いる。ダイジェストが32-bit整数だとハッシュ衝突が頻発するので、複数の素数でダイジェストを作る。もっと衝突が少なくて速い実装は[こちら](https://qiita.com/keymoon/items/11fac5627672a6d6a9f6)。
+
+なお left, right は実装の都合上1-based indexingで閉区間である(先頭が1文字目でleft文字目とright文字目を含む)。
+
+```cpp
+namespace {
+    using Num = long long int;
+}
+
+struct StringHash {
+    std::string s;
+    Num b {0};
+    Num mod {0};
+    std::vector<Num> digests;
+    std::vector<Num> multipliers;
+
+    StringHash(const std::string& arg_s, Num arg_b, Num arg_mod) :
+        s(arg_s), b(arg_b), mod(arg_mod) {
+        auto size = s.size();
+        Num digest = 0;
+        Num multiplier = 1;
+        digests.push_back(digest);
+        multipliers.push_back(multiplier);
+
+        for(decltype(size) i{0}; i<size; ++i) {
+            Num c = (mod + static_cast<Num>(s.at(i))) % mod;
+            digest = ((digest * b) + c) % mod;
+            digests.push_back(digest);
+            multiplier = (multiplier * b) % mod;
+            multipliers.push_back(multiplier);
+        }
+    }
+
+    Num digest(Num left, Num right) const {
+        return (mod + digests.at(right) -
+                (multipliers.at(right - left + 1) * digests.at(left - 1)) % mod)
+            % mod;
+    }
+};
 ```
 
 ### ランレングス符号化
