@@ -503,6 +503,14 @@ std::setは便利。
 
 優先度がある集合(`std::priority_queue`, `std::set`)で管理する。線形時間でも解けるらしい。
 
+### ABC 294-E
+
+コードは[こちら](https://atcoder.jp/contests/abc294/submissions/39922713)
+
+めったにないE問題茶diffである。
+
+余りにむかし解いたので忘れていた。尺取り法で解ける。
+
 ### ABC 295-D
 
 コードは[こちら](https://atcoder.jp/contests/abc295/submissions/40193644)
