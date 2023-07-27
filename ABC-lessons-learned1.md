@@ -575,6 +575,14 @@ $A_{1..N}$ について、ビット $pos$ が立っているかどうか調べ�
 
 偶数系列は5の倍数かどうかだけ調べる。10未満なら答えは0、10以上なら素因数5の数より素因数2の数が多いので素因数5の数を求める。これは $N/2$ にルジャンドルの定理を適用すれば求まる。 `N % 2` と `N & 1` はどちらかに統一して混ぜない(どのみちこの除算のコストを気にしても仕方ない)。
 
+### ABC 148-F
+
+コードは[こちら](https://atcoder.jp/contests/abc148/submissions/43991530)
+
+証明が長い。詳しくこちらの[記事](https://scrapbox.io/en30-public/ABC148_F_-_Playing_Tag_on_Tree)を参照。
+
+LCA (Lowest Common Ancestor) を使う必要はないが、294-Gで使うので用意しておくとよい。
+
 ### ABC 149-D
 
 コードは[こちら](https://atcoder.jp/contests/abc149/submissions/40967988)
