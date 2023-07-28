@@ -452,6 +452,12 @@ RWの並びはよいがWRの並びはよくないので、WRを減らせばい�
 
 なのだが、探索幅の下限を $1e-6$ にしないと、WAかTLEになる。整数演算だけで解こうしたが上手くいかなかった。だがやはり整数で解かないと解が安定しないらしい。整数解法は[こちら](https://atcoder.jp/contests/abc174/submissions/43928655)で、区間のleftではなくrightつまり `total > k` ではない最小の値を返す。二分探索はこれが常にややこしい。
 
+### ABC 174-F
+
+コードは[こちら](https://atcoder.jp/contests/abc174/submissions/43999623) だが、実質的にはある[記事](https://ei1333.hateblo.jp/entry/2017/09/11/211011) そのものである。
+
+Mo's Algorithm で解く。Mo's Algorithmを知らないとどうにもならない。
+
 ### ABC 175-D
 
 コードは[こちら](https://atcoder.jp/contests/abc175/submissions/43665707)
