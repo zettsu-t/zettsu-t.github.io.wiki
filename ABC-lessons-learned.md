@@ -4,7 +4,8 @@ ABC 6,8問体制(126..最新)のD問題をだいたい解いたので、そこ�
 
 - ABC (126..最新)の、D問題全問
 - ABC (126..最新)の、緑diff全問
-- 6問ABC (126..211)の、E問題の水diff全問
+- 6問ABC (126..211)の、水diff全問
+- 8問ABC (212..最新)の、水diffのうち解いた問題
 - その他記事からリンクされた問題
 
 [ABC 150まで](ABC-lessons-learned1)
@@ -379,6 +380,43 @@ Factors factorize(Num x) {
     auto it = std::unique(factors.begin(), factors.end());
     factors.erase(it, factors.end());
     return factors;
+}
+```
+
+### aのb乗 mod M
+
+64-bit整数の入力に対応するために、内部の整数を128-bit以上にする。 `boost::multiprecision::cpp_int` を使って任意精度整数にしてもよい。
+
+```cpp
+using Num = int64_t;
+
+template <typename T=__int128>
+Num power(Num base, Num index, Num mod) {
+    const Num x = base % mod;
+    if (x == 0) {
+        return 0;
+    }
+
+    if (x == 1) {
+        return 1;
+    }
+
+    T acc {1};
+    T doubled = x;
+    auto i = index;
+
+    while(i > 0) {
+        if ((i & 1) != 0) {
+            acc *= doubled;
+            acc %= mod;
+        }
+
+        doubled *= doubled;
+        doubled %= mod;
+        i /= 2;
+    }
+
+    return static_cast<Num>(acc);
 }
 ```
 
