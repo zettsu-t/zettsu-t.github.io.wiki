@@ -511,7 +511,7 @@ const auto [int_part, frac_part] = str_to_fixed_point("65.4321", 4);
 
 文字列を整数のダイジェストに圧縮する。二つの文字列がおそらく同じということを判定するために用いる。ダイジェストが32-bit整数だとハッシュ衝突が頻発するので、複数の素数でダイジェストを作る。もっと衝突が少なくて速い実装は[こちら](https://qiita.com/keymoon/items/11fac5627672a6d6a9f6)。
 
-なお left, right は実装の都合上1-based indexingで閉区間である(先頭が1文字目でleft文字目とright文字目を含む)。
+なお left, right は0-based indexingで、先頭が0文字目でleft文字目を含みとright文字目を含まない。こうしておかないと二つの文字列のハッシュから、結合した文字列のハッシュを計算できない。
 
 ```cpp
 namespace {
@@ -534,7 +534,7 @@ struct StringHash {
         multipliers.push_back(multiplier);
 
         for(decltype(size) i{0}; i<size; ++i) {
-            Num c = (mod + static_cast<Num>(s.at(i))) % mod;
+            const Num c = (mod + static_cast<Num>(s.at(i))) % mod;
             digest = ((digest * b) + c) % mod;
             digests.push_back(digest);
             multiplier = (multiplier * b) % mod;
@@ -544,8 +544,12 @@ struct StringHash {
 
     Num digest(Num left, Num right) const {
         return (mod + digests.at(right) -
-                (multipliers.at(right - left + 1) * digests.at(left - 1)) % mod)
+                (multipliers.at(right - left) * digests.at(left)) % mod)
             % mod;
+    }
+
+    Num merge(Num left_digest, Num right_digest, Num right_len) const {
+        return (right_digest + (left_digest * multipliers.at(right_len)) % mod) % mod;
     }
 };
 ```
