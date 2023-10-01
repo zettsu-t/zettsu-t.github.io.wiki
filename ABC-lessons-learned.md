@@ -5,6 +5,7 @@ ABC 6,8問体制(126..最新)のD問題をだいたい解いたので、そこ�
 - ABC (126..最新)の、D問題全問
 - ABC (126..最新)の、緑diff全問
 - ABC (126..最新)の、水diff全問
+- ARC (104..最新), AGC(002..最新) の灰diff
 - その他記事からリンクされた問題
 
 [ABC 150まで](ABC-lessons-learned1)
@@ -13,6 +14,7 @@ ABC 6,8問体制(126..最新)のD問題をだいたい解いたので、そこ�
 [ABC 300まで](ABC-lessons-learned4)
 [ABC 最新まで](ABC-lessons-learned5)
 [ARC](ARC-lessons-learned1)
+[AGC](AGC-lessons-learned1)
 
 ## データ構造とアルゴリズム別
 
