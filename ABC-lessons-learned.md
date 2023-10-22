@@ -1,11 +1,11 @@
 # AtCoder Beginner Contest lessons learned
 
-ABC 6,8問体制(126..最新)のD問題をだいたい解いたので、そこから得た教訓をまとめていきます。
+ABC 6,7,8問体制(126..最新)のD問題をだいたい解いたので、そこから得た教訓をまとめていきます。
 
 - ABC (126..最新)の、D問題全問
 - ABC (126..最新)の、緑diff全問
 - ABC (126..最新)の、水diff全問
-- ARC (104..最新), AGC(002..最新) の灰diff
+- ARC (104..最新), AGC(002..最新) の灰茶diff
 - その他記事からリンクされた問題
 
 [ABC 150まで](ABC-lessons-learned1)
