@@ -15,6 +15,7 @@ ABC 6,7,8問体制(126..最新)のD問題をだいたい解いたので、そこ
 [ABC 最新まで](ABC-lessons-learned5)
 [ARC](ARC-lessons-learned1)
 [AGC](AGC-lessons-learned1)
+[競プロ典型90問](Typical90-lessons-learned)
 
 ## データ構造とアルゴリズム別
 
