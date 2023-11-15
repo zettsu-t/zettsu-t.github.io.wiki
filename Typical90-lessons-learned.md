@@ -342,6 +342,12 @@ $\sum_{i=1..6} \sum_{j=1..6} (A_{i,1} A_{j,2}) = \sum_{i=1..6} A_{i,1} \times \s
 
 これが分かれば、初期状態 $N$ からループまでと、ループのどこで止まるかを求める。
 
+## 060
+
+コードは[こちら](https://atcoder.jp/contests/typical90/submissions/47574625) ★5: 27分。
+
+LIS: Longest Increasing Subsequence を左右から求める。LISの求め方は鉄則本A24のコードを用いる(ただし0-based indexingにしてある)。求める部分列は、左端から右肩上がりの $L_i$ 個、右端から左肩上がりの $R_i$ , 頂点なので $max(L_i+R_i+1)$ である。
+
 ## 061
 
 コードは[こちら](https://atcoder.jp/contests/typical90/submissions/47449976) ★2: 4分。
@@ -355,3 +361,75 @@ $\sum_{i=1..6} \sum_{j=1..6} (A_{i,1} A_{j,2}) = \sum_{i=1..6} A_{i,1} \times \s
 いもす法だが、中間結果を求められる。落ち着いて0-based indexingする。
 
 不便さが変わるのは $L_{i-1},L_{i}$ と $R_{i},R_{i+1}$ だけで他は変わらない。よってこの二か所(ただし両端を除く)の不便さだけを更新する。
+
+## 066
+
+コードは[こちら](https://atcoder.jp/contests/typical90/submissions/47594243) ★5: 20分。
+
+$a_{i=1..N}$ が $0..101$ になる期待値 $E_i[0..101]$ を求めれば、 $E_i[0..k-1] > k, L_i \leq k \leq R_i$ が転倒数の期待値である。ここでは $N$ が小さいので累積和を使わなくてもいい。
+
+## 067
+
+コードは[こちら](https://atcoder.jp/contests/typical90/submissions/47572708) ★2: 11分。
+
+0には0を出力する。8進数を文字列、9進数を `int64_t` で管理すると扱いやすい。下の桁が文字列の最初と最後のどちらなのか気を付ける。
+
+## 068
+
+コードは[こちら](https://atcoder.jp/contests/typical90/submissions/47596084) ★5: 72分。
+
+$X_i$, $Y_i$ は0-based indexingとして1引いておく。
+
+$T_i=1$ に対して、 $A_{X_{i}},A_{X_{i+1}}, ... ,A_{Y_{i}}$ までがつながっていれば、これらから求めた値と $V_i$ から $A_{Y_{i}}$ を求めることができる。なのでつながっているとはどういうことか、値をどう求めるかが課題である。
+
+$T_i=0$ で以下の操作をすればいい。
+
+- $X_i$ と $Y_i=X_i+1$ をunion-find木で連結する
+- セグメント木の $[X_i,X_i+1]$ に $V_i \times (-1)^{X_i-1}$ を設定する
+
+$T_i=1$ に対して、 セグメント木の $prod(X_i,Y_i)$ に対する値 $diff$ を使って、 $V_i$ から $A_{Y_{i}}$ を求めることができる。なぜなら $X_i < Y_i$ なら $prod(X_i,Y_i) = (X_i+X_{i+1})(-1)^{X_i} + (X_{i+1}+X_{i+2})(-1)^{X_i+1} + ... + (Y_{i-1}+Y_{i})(-1)^{Y_i-1} = X_i(-1)^{X_i} + Y_{i}(-1)^{Y_i-1}$ だからである。同様に $X_i > Y_i$ なら $prod(Y_i,X_i) = Y_i(-1)^{Y_i} + X_{i}(-1)^{X_i-1}$ である。 $X_i = Y_i$ なら $X_i = v = Y_i$ である。
+
+元のコードが条件分岐だらけで読みづらいので、 [このよう](https://atcoder.jp/contests/typical90/submissions/47596850) にまとめる。
+
+$-1^{X_i}$ または $-1^{X_i-1}$ の部分を $X_i$ の符号として整理する。
+
+- $flip = 1 \quad if \quad (X_i > Y_i) \quad else \quad 0$
+- $sign(X_i) = 1 \quad if \quad (X_i + flip) \quad is \quad even \quad else \quad -1$
+- $sign(Y_i) = 1 \quad if \quad (Y_i + flip) \quad is \quad even \quad else \quad -1$
+
+符号から以下を求める。
+
+- $X_i = Y_i$ なら $Y_i = V_i$
+- $X_i \ne Y_i$ なら $Y_{i} = (prod(X_i,Y_i) - sign(X_i)X_i) / sign(Y_i) = (prod(X_i,Y_i) - sign(X_i)V_i) / sign(Y_i)$
+
+## 069
+
+コードは[こちら](https://atcoder.jp/contests/typical90/submissions/47572835) ★3: 6分。
+
+距離が2個より離れれば何でも選べる。 $N=1$ なら $K$, $N=2$ なら $K(K-1)$ , $N > 2$ なら $K(K-1){(K-2)}^{(N-2)}$ である。
+
+## 070
+
+コードは[こちら](https://atcoder.jp/contests/typical90/submissions/47575037) ★4: 35分。
+
+X座標とY座標は独立に考えてよい。一次元座標にある点 $A..{1..N}$ からのマンハッタン距離の和を最小化する点は $median(A..{1..N})$ である。重心 $mean(A..{1..N})$ ではない。おそらく中央値だとは思ったが、実際に調べるまで分からなかった。 $N$ が偶数の場合は、中央値の左右どちらの要素を選んでもよいので、中央値として0-based indexingで $A_{\lfloor x/2 \rfloor}$ を調べる。
+
+## 075
+
+コードは[こちら](https://atcoder.jp/contests/typical90/submissions/47592423) ★3: 6分。
+
+$N$ を素因数分解し、 $K$ 個の素因数から成ることが分かる。ボールを1個叩くと個数が2倍になるので、 $\lceil log2(K) \rceil$ 回叩けばよい。 $N$ が素数なら $K=1$ であり0回になる。$log2(K)$ は `std::bit_width` で求まる。
+
+## 076
+
+コードは[こちら](https://atcoder.jp/contests/typical90/submissions/47592772) ★3: 7分。
+
+$N$ ピースの大きさの合計が10の倍数でなければ `No` である。そうでなければ、合計の1/10を $S$ とする。
+
+二周分の累積和を取り、尺取り法で $S$ になるような区間を求める。 時計回りの先頭を $right$ とし(累積和の左端でもある)、末尾(累積和の右端としては一つ前)を $left$ とする。二周あるので尺取り法の始点 $left < N$ , 幅 $right-left \leq N$ の範囲で調べる。
+
+## 078
+
+コードは[こちら](https://atcoder.jp/contests/typical90/submissions/47593172) ★2: 6分。
+
+その通り実装する。
