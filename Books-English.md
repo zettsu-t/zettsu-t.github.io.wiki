@@ -17,6 +17,7 @@
 |The Garbage Collection Handbook: The Art of Automatic Memory Management|Richard Jones, Antony Hosking, and Eliot Moss|2011| Chapman and Hall/CRC|
 |The Art of Multiprocessor Programming|Maurice Herlihy and Nir Shavit|2012|Morgan Kaufmann|
 |Structured Analysis and System Specification|Tom Demarco|1979|Prentice Hall|
+|Software Mistakes and Tradeoffs: How to make good programming decisions|Tomasz Lelek and Jon Skeet|2022|Manning|
 |Effective Debugging: 66 Specific Ways to Debug Software and Systems|Diomidis Spinellis|2016|Addison-Wesley Professional|
 |Bioinformatics Data Skills|Vince Buffalo|2015|O'Reilly Media|
 |Systems Performance, 2nd edition|Brendan Gregg|2020|Pearson|
@@ -39,6 +40,7 @@
 |Exceptional C++ Style: 40 New Engineering Puzzles, Programming Problems, and Solutions|Herb Sutter|2004|Addison-Wesley Professional|
 |More Exceptional C++: 40 New Engineering Puzzles, Programming Problems, and Solutions|Herb Sutter|2001|Addison-Wesley Professional|
 |API Design for C++|Martin Reddy|2011|Morgan Kaufmann|
+|C++ Software Design|Klaus Iglberger|2022|O'Reilly Media|
 |C++ Templates: The Complete Guide 2nd Edition|David Vandevoorde, Nicolai M. Josuttis, and Douglas Gregor|2017|Addison-Wesley Professional|
 |Programming Rust 2nd Edition: Fast, Safe Systems Development|Jim Blandy, Jason Orendorff, and Leonora F. S. Tindall|2021|O'Reilly Media|
 |Rust in Action|Tim McNamara|2021|Manning|
@@ -55,8 +57,7 @@
 |R Cookbook 2nd Edition|James (JD) Long and Paul Teetor|2019|https://rc2e.com/|
 |R for Data Science|Garrett Grolemund and Hadley Wickham|2017|https://r4ds.had.co.nz/|
 |Advanced R|Hadley Wickham|2019|https://adv-r.hadley.nz/|
-|R Packages|Hadley Wickham|2015|http://r-pkgs.had.co.nz/|
-|R Packages (2e)|Hadley Wickham and Jenny Bryan|(work-in-progress)|https://r-pkgs.org/|
+|R Packages 2nd Edition|Hadley Wickham and Jenny Bryan|2023|https://r-pkgs.org/|
 |Mastering Shiny|Hadley Wickham|2020|https://mastering-shiny.org/|
 |Engineering Production-Grade Shiny Apps|Colin Fay, Sébastien Rochette, Vincent Guyader, and Cervan Girard|2021|https://engineering-shiny.org/|
 |Mastering Spark with R|Javier Luraschi, Kevin Kuo, and Edgar Ruiz|2019|https://therinspark.com/|
