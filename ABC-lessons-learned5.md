@@ -1306,9 +1306,9 @@ A問題は最後の文字の後に空白を出力しないよう気を付ける�
 
 ### ABC 330-A
 
-コードは[こちら](https://atcoder.jp/contests/abc330/submissions/47891962)
-
 コンテスト6回目である。A,B,C,Dはコンテストで解いた。Eは締め切り10分遅れ、F,Gは問題を見ていない。
+
+コードは[こちら](https://atcoder.jp/contests/abc330/submissions/47891962)
 
 素直に $A \leq L$ の要素数を数える。
 
@@ -1326,17 +1326,49 @@ $L \leq A_i \leq R$ なら $X_i = A_i$ にできる。よって答えは $A_i$ �
 
 コードは[こちら](https://atcoder.jp/contests/abc330/submissions/47920462)
 
-これも異常に手こずってしまった。
+この問題も異常に手こずってしまった。
 
-まず非負整数の二乗つまり平方数を $i=0..sqrt(2 \times 10^{12})$ を求める。 $i=0..sqrt(2 \times 10^{12})$ について、 $abs(i*i-d)$ に近い平方数を二分探索する。見つかった平方数 $s$ とその前後について $abs(i*i - d + s)$ を求め、その最小値が答えである。
+まず非負整数の二乗つまり平方数を $i=0..sqrt(2 \times 10^{12})$ を求める。 $i=0..sqrt(2 \times 10^{12})$ について、 $abs(i^2-d)$ に近い平方数を二分探索する。見つかった平方数 $s$ とその前後について $abs(i^2 - d + s)$ を求め、その最小値が答えである。
 
-何を思ったか $abs(i*i - d - s)$ とコーディングしてしまい時間を溶かした。公式解説をみて思ったのだが、そもそもなぜ私は二分探索をしたのだろう。公式解説通りの $O(N)$ 解法は [こちら](https://atcoder.jp/contests/abc330/submissions/47953307) 。
+何を思ったか $abs(i^2 - d - s)$ とコーディングしてしまい時間を溶かした。絶対値を展開するのに焦った。公式解説をみて思ったのだが、そもそもなぜ私は二分探索をしたのだろう。公式解説通りの $O(N)$ 解法は [こちら](https://atcoder.jp/contests/abc330/submissions/47953307) 。
+
+実は三分探索でも解けるらしい。三分探索ではなく差分を二分探索、つまり目的の式 $f(x,y) = |x^2+y^2-D|$ について $x$ を固定して上で $f(x,y+1,D)-f(x,y,D)$ が非負になる(負から非負に転換する)最小の $y$ を求めればいい。下記に丸ごと [コード](https://atcoder.jp/contests/abc330/submissions/47956567) を載せた方が説明しやすい。 $log(N)$ 倍計算コストが多くなるが、絶対値の扱いで悩むことは無くなる。
+
+```cpp
+void solve(std::istream& is, std::ostream& os) {
+    Num d {0};
+    is >> d;
+
+    constexpr Num Upper = 1500000;
+    Num answer = 1000000000000000000LL;
+    for(Num x{0}; x<Upper; ++x) {
+        auto func = [&](const Num y) {
+            return std::abs(x * x + y * y - d);
+        };
+
+        Num left = 0;
+        Num right = Upper;
+        while((right - left) > 1) {
+            Num base = (left + right) / 2;
+            if ((func(base+1) - func(base)) < 0) {
+                left = base;
+            } else {
+                right = base;
+            }
+        }
+
+        answer = std::min(answer, func(right));
+    }
+
+    os << answer << "\n";
+}
+```
 
 ### ABC 330-D
 
 コードは[こちら](https://atcoder.jp/contests/abc330/submissions/47929979)
 
-これも異常に手こずってしまった。
+この問題も異常に手こずってしまった。
 
 各行各列に `o` が何個あるか数えておく。 `o` があるマスを全探索し、そのマスの同行に $r$ 個(そのマス自身を含む)、そのマスの同列に $c$ 個(そのマス自身を含む)あったら、組は $(r-1)(c-1)$ 通りある。この和が答えである。重複して組を数えることは無い。
 
@@ -1370,6 +1402,6 @@ B,C,D問題で時間を使いすぎて時間切れし、締め切りの10分後�
 - $x_k \leq N$ なら $count[x_k]$ を1増やし、 $blank$ から $x_k$ を除く。すでに除いてあれば何もしない。 $old = x_k$ でも問題ない。
 - この時点では $mex$ は $blank$ の最小要素 `blank.begin()` が指す値である
 
-今使っていない数ではなく、今使っている数を管理して、コンテスト中はTLEしてしまった。
+今使っていない数ではなく、今使っている数を管理してコンテスト中はTLEしてしまった。最初からここに気づけば35分で解いて、ぎりぎりコンテストでは提出が間に合った可能性があるのだが、これが時間無制限で解く練習と期限内に解くコンテストの差である。
 
-セグメント木を使うと、要素数と要素が空かどうかを同時に管理できる。参考したコードは [こちら](https://atcoder.jp/contests/abc330/submissions/47907531) で、私の実装は [こちら](https://atcoder.jp/contests/abc330/submissions/47953869) 。
+セグメント木を使うと、要素数と要素が空かどうかを同時に管理できる。参考にしたコードは [こちら](https://atcoder.jp/contests/abc330/submissions/47907531) で、私の実装は [こちら](https://atcoder.jp/contests/abc330/submissions/47953869) である。
