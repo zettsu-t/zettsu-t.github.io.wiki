@@ -10,9 +10,11 @@ ABC 6,8問体制(126..最新)のD問題をだいたい解いたので、ARCを�
 
 ある豆腐のX軸について、ハバネロの位置の最小値が $xmin$ なら最大 $xmin$ 回豆腐を刻んで食べることができる。同様にハバネロの位置の最大値が $xmax$ なら最大 $X_i - 1 - xmax$ 回豆腐を刻んで食べることができる。同様のことがY軸とZ軸について言える。
 
-何回刻むかについて互いに最善を尽くした場合、残りが偶数回ならGrundy数は0 (0回つまりどう刻んでもハバネロを食べざるを得ない場合を含むので)、残りが奇数回ならGrundy数は1である。
+何回刻むかについて互いに最善を尽くした場合、残りが偶数回ならGrundy数は0 (0回つまりどう刻んでもハバネロを食べざるを得ない場合を含むので)、残りが奇数回ならGrundy数は1である。公式解説によるとNimである。
 
-よってある豆腐についてのGrundy数は $G_i = (min(x_i)  \oplus (X_i - 1 - max(x_i))  \oplus min(y_i) \oplus (Y_i - 1 - max(y_i)) \oplus min(z_i) \oplus (Z_i - 1 - max(z_i)) and 1$ である。 $and 1$ とは1との論理和(二進数の最下桁)を意味する。ゲーム全体のGrundy数は $(G_1 \oplus ... \oplus G_N) and 1$ である。ゲーム全体のGrundy数が0なら後手必勝 `LOSE` 、そうでなければ先手必勝 `WIN` である。
+よってある豆腐についてのGrundy数は $G_i = (min(x_i)  \oplus (X_i - 1 - max(x_i))  \oplus min(y_i) \oplus (Y_i - 1 - max(y_i)) \oplus min(z_i) \oplus (Z_i - 1 - max(z_i))$ である。ゲーム全体のGrundy数は $(G_1 \oplus ... \oplus G_N)$ である。
+
+ゲーム全体のGrundy数が0なら後手必勝 `LOSE` 、そうでなければ先手必勝 `WIN` である。
 
 ### ARC 038-B
 
