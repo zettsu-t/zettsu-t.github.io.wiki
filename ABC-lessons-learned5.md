@@ -1422,6 +1422,8 @@ MEXは $0$ 以上 $N$ 以下にしかならない。よって $N$ より大き�
 
 時間を使い過ぎた。 $N \leq 100$ なのだからS,M,Lを0..100パックずつ買っても100万通り総当たりすればいい。
 
+配るDPでも [解ける](https://atcoder.jp/contests/abc331/submissions/48169780)
+
 ### ABC 331-C
 
 コードは[こちら](https://atcoder.jp/contests/abc331/submissions/48118806)
@@ -1464,4 +1466,4 @@ $L \leq min(10^5, NM-1)$ の制約が厳しいので、探索を上手く打ち�
 
 `std::vector<std::pair<Num, Num>>` に値段、主菜とID $0..(N-1)$ を組にして入れて、降順にソートする。値段の降順が得られ、IDの順序は気にしなくていい。副菜も同様である。後は主菜の値段が高い順に(外ループ)、副菜の値段が高い順に見て行って(内ループ)食べ合わせが悪くないなら組み合わせて内ループを打ち切る。適切に内ループを打ち切れば探索回数は $O(N+L)$ になり、食べ合わせを連想配列で管理するコストが最初の登録時に $O(Llog(L))$ である。この方法は [こちらの公式解説](https://atcoder.jp/contests/abc331/editorial/7853) と同じである。
 
-公式解説1のように優先度キューでも組めるが、インデックス管理が大変である。実装は [こちら](https://atcoder.jp/contests/abc331/submissions/48157140)
+公式解説1のように優先度キューでも組めるが、インデックス管理が大変である。実装は [こちら](https://atcoder.jp/contests/abc331/submissions/48157140)。セグメント木でも [解ける](https://atcoder.jp/contests/abc331/submissions/48170121) 。
