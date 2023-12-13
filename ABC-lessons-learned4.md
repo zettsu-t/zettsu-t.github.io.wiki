@@ -383,6 +383,18 @@ TLEを回避するには、刈った頂点の隣の頂点のコストを再計�
 
 文字列の連携をDFSで再帰すれば解けるし、TLEしない。公式解説通り実装を簡潔にしたのが [こちら](https://atcoder.jp/contests/abc268/submissions/45809527)
 
+### ABC 268-F
+
+コードは[こちら](https://atcoder.jp/contests/adt_hard_20231206_1/submissions/48285358)
+
+あと一歩足りない
+
+$S_i$ に含まれる数字の和 $full(S_i)$ , $S_i$ だけのスコア $part(S_i)$ , $S_i$ に含まれる `X` の数 $cnt(S_i)$ を測る。これを $(P_1,P_2,...,P_N)$ に上手く並べ替えると、 $T$ のスコアは以下の通りになる。ここで二番目(内側)の $\sum$ は累積和としてあらかじめ求めておく。
+
+$\sum_{i=1..N} (part(S_{P_i}) + cnt(S_{P_i}) \times \sum_{j=(i+1)..N} full(S_{P_j}))$
+
+問題は $(P_1,P_2,...,P_N)$ の作り方である。公式解説にある通り、 $i < j  \Leftrightarrow full(P_i)cnt(P_j) < full(P_j)cnt(P_i)$ とする。だいたい思いついたが、整数の式で比較条件にするところまで落とし込めなかった。
+
 ### ABC 269-D
 
 コードは[こちら](https://atcoder.jp/contests/abc269/submissions/40331434)
