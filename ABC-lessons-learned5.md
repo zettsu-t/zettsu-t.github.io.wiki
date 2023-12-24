@@ -1710,6 +1710,8 @@ $R$ 以下の $M$ で割り切れる最も大きい数は以下のように求�
 
 公式解説1は、 $L-1$ および $R$ より西(除算を切り捨てる方向)にある最も近いクリスマスツリーを使っている。実装は [こちら](https://atcoder.jp/contests/abc334/submissions/48810091)。
 
+これも他の方の解法から知ったのだが、原点に移動したあとの $L,R$ に下駄を履かせて非負にする、つまり $\lceil \frac{2 \times 10^{18}}{M} \rceil M - A$ を $L,R$ に足すと、公式解説1の方法がより理解しやすくなる。このように移動した後では原点より東だけ、 $[0,R]$ に含まれるクリスマスツリーから $[0,L)$ に含まれるクリスマスツリーを引いたものが答えであり、 $\lfloor R/M \rfloor - \lfloor (L-1)/M \rfloor$ である。これが一番簡潔な [コード](https://atcoder.jp/contests/abc334/submissions/48822852) である。
+
 ### ABC 334-C
 
 コードは[こちら](https://atcoder.jp/contests/abc334/submissions/48772317)
