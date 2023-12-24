@@ -490,6 +490,105 @@ ModInt two_to_the_n_power(Num n) {
 }
 ```
 
+### long long int 除算の丸め
+
+floor(負の無限大方向に丸め)、ceil(正の無限大方向に丸め)、round(0方向に丸め)を作る。倍精度浮動小数では精度が足りない。
+
+分子(dividend)/分母(divisor)について商(quotient)と余り(remainder)の組を返し、 $dividend = quotient \times divisor + remainder$ を満たす。分子は正でも負でも0でもよいが、分母は正であることを前提とする。
+
+- 商の符号は、分母と同じか0である
+- 余りの符号は、floorは正または0、ceilは負または0、roundは分母と同じか0である
+
+```cpp
+namespace {
+    using Num = long long int;
+}
+
+std::pair<Num, Num> ifloor(Num dividend, Num divisor) {
+    Num p = dividend;
+    Num q = divisor;
+
+    Num rem_sign = 1;
+    if (divisor < 0) {
+        p = -p;
+        q = -q;
+        rem_sign = -1;
+    }
+
+    if ((p == 0) || (q == 0)) {
+        const std::pair<Num, Num> zero {0LL, 0LL};
+        return zero;
+    }
+
+    Num remainder {0};
+    Num quotient {0};
+    if (p >= 0) {
+        remainder = p % q;
+        quotient = p / q;
+    } else {
+        remainder = (q - (std::abs(p) % q)) % q;
+        quotient = (p - remainder) / q;
+    }
+
+    const std::pair<Num, Num> answer {quotient, rem_sign * remainder};
+    return answer;
+}
+
+std::pair<Num, Num> iceil(Num dividend, Num divisor) {
+    Num p = dividend;
+    Num q = divisor;
+
+    Num rem_sign = 1;
+    if (divisor < 0) {
+        p = -p;
+        q = -q;
+        rem_sign = -1;
+    }
+
+    if ((p == 0) || (q == 0)) {
+        const std::pair<Num, Num> zero {0LL, 0LL};
+        return zero;
+    }
+
+    Num remainder {0};
+    Num quotient {0};
+    if (p >= 0) {
+        remainder = (q - p % q) % q;
+        quotient = (p + remainder) / q;
+    } else {
+        remainder = std::abs(p) % q;
+        quotient = (p + remainder) / q;
+    }
+
+    const std::pair<Num, Num> answer {quotient, -rem_sign * remainder};
+    return answer;
+}
+
+std::pair<Num, Num> iround(Num dividend, Num divisor) {
+    Num p = dividend;
+    Num q = divisor;
+
+    Num rem_sign = 1;
+    if (divisor < 0) {
+        p = -p;
+        q = -q;
+        rem_sign = -1;
+    }
+
+    if ((p == 0) || (q == 0)) {
+        const std::pair<Num, Num> zero {0LL, 0LL};
+        return zero;
+    }
+
+    const Num sign = (p > 0) ? 1 : -1;
+    const Num abs_p = std::abs(p);
+    const Num quotient = sign * (abs_p / q);
+    const Num remainder = sign * (abs_p % q);
+    const std::pair<Num, Num> answer {quotient, rem_sign * remainder};
+    return answer;
+}
+```
+
 ### 固定小数
 
 `std::round` でも大丈夫かもしれないが、念のため。 `std::atoll` は数値と解釈できない文字列に対して0を返すことを利用している。
