@@ -1002,24 +1002,29 @@ for(const auto& [c, a, b] : edges) {
 
 トポロジカルソートに一意性はないが、辞書順で最小のものを得ることはできる。
 
+トポロジカルソートに一意性があるかどうかは、ソート済の隣同士の頂点に枝があるかどうかで分かる。ある隣同士の頂点に枝がなければ、それらの頂点は入れ替え可能なので、そのトポロジカルソートに一意性はない。あるいはソート中に次に選ぶ頂点が常に一意ならトポロジカルソートも一意である。
+
 ```cpp
 using Num = long long int;
 using Nodes = std::vector<Num>;
 using Degrees = std::vector<Num>;
 using Graph = std::vector<Nodes>;
 
-void topological_sort(Num n, const Graph& graph, const Degrees& in_degrees, Nodes& answer) {
+bool topological_sort(Num n, const Graph& graph, const Degrees& in_degrees, Nodes& answer) {
     auto updated_in_degrees = in_degrees;
     std::priority_queue<Num, std::vector<Num>, std::greater<Num>> candidates;
 
-    for(decltype(n) i{1}; i<=n; ++i) {
+    for(decltype(n) i{0}; i<n; ++i) {
         if (updated_in_degrees.at(i) == 0) {
             candidates.push(i);
         }
     }
 
     Nodes sorted_nodes;
+    bool unique {true};
+
     while(!candidates.empty()) {
+        unique &= (candidates.size() == 1);
         const auto current = candidates.top();
         candidates.pop();
         sorted_nodes.push_back(current);
@@ -1033,6 +1038,7 @@ void topological_sort(Num n, const Graph& graph, const Degrees& in_degrees, Node
     }
 
     std::swap(answer, sorted_nodes);
+    return unique && (static_cast<Num>(answer.size()) == n);
 }
 ```
 
