@@ -1,10 +1,11 @@
 # AtCoder Beginner Contest lessons learned
 
-ABC 6,7,8問体制(126..最新)のD問題をだいたい解いたので、そこから得た教訓をまとめていきます。
+ABC 6,7,8問体制(126..最新)のD問題をだいたい解いて、コンテストに参加したので、そこから得た教訓をまとめていきます。
 
 - ABC (126..最新)の、D問題全問
 - ABC (126..最新)の、緑diff全問
 - ABC (126..最新)の、水diff全問
+- ABCのコンテスト中に解いた問題
 - ARC (104..最新), AGC(002..最新) の灰茶diff
 - その他記事からリンクされた問題
 
@@ -16,6 +17,22 @@ ABC 6,7,8問体制(126..最新)のD問題をだいたい解いたので、そこ
 [ARC](ARC-lessons-learned1)
 [AGC](AGC-lessons-learned1)
 [競プロ典型90問](Typical90-lessons-learned)
+
+## 標準出力
+
+コンソールに入力と出力が混ざってどれが出力か分からなくなる。 `grep` で色付けすると、どれが出力か分かる。
+
+```bash
+make && ./335c | grep --color '^.*'
+```
+
+あらかじめ用意した期待値(出力例)と、コマンドの出力が一致するかどうかは、 `bash` なら以下のように調べる。
+
+`diff` の `-C` オプションは、copied contextで出力を十分長く出して、出力が何か確認しつつ期待値 `expected.txt` との差を表示する。 `--strip-trailing-cr` オプションは行末のCRを除くことで、WindowsとCygwinで改行コードがCRLFかLFの違いを無視する。
+
+```bash
+diff -C 100000 --strip-trailing-cr <(make && ./335b) expected.txt
+```
 
 ## データ構造とアルゴリズム別
 
