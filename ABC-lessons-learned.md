@@ -23,7 +23,7 @@ ABC 6,7,8問体制(126..最新)のD問題をだいたい解いて、コンテス
 コンソールに入力と出力が混ざってどれが出力か分からなくなる。 `grep` で色付けすると、どれが出力か分かる。
 
 ```bash
-make && ./335c | grep --color '^.*'
+make && ./335c 2>&1 | grep --color "^.*"
 ```
 
 あらかじめ用意した期待値(出力例)と、コマンドの出力が一致するかどうかは、 `bash` なら以下のように調べる。
@@ -31,7 +31,7 @@ make && ./335c | grep --color '^.*'
 `diff` の `-C` オプションは、copied contextで出力を十分長く出して、出力が何か確認しつつ期待値 `expected.txt` との差を表示する。 `--strip-trailing-cr` オプションは行末のCRを除くことで、WindowsとCygwinで改行コードがCRLFかLFの違いを無視する。
 
 ```bash
-diff -C 100000 --strip-trailing-cr <(make && ./335b) expected.txt
+diff -C 100000 --strip-trailing-cr <(make && ./335c 2>&1) expected.txt
 ```
 
 ## データ構造とアルゴリズム別
