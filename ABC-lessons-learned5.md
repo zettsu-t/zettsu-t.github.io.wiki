@@ -2140,4 +2140,6 @@ $mod P$ を32-bit、乗算結果を64-bitで持つ。 $2^{32}$ 未満の素数�
 
 あらかじめ $A_k : k=1..N$ について、 $P$ で割った余り $0..(P-1)$ に該当するものが何個あるか求めて置く。この値は `std::unordered_map<uint64_t, size_t>` で数える。 `std::multiset<uint64_t>::count(x)` はキー `x` の要素数に線形の時間が掛かるのでTLEする。
 
-後は $i=1..N$, $j=i..N$ について、 $(A_i mod P \times A_j mod P) mod P$ が $A_k mod P$ である要素を数えて足す。足すときに $i=j$ なら1倍( $(i,i)$ )、 $i<j$ なら2倍する ( $(i,j)$ と $(j,i)$ ) 。
+後は $i=1..N$, $j=i..N$ について、 $(A_i mod P \times A_j mod P) mod P$ が $A_k mod P$ である要素を数えて足す。足すときに $i = j$ なら1倍、 $i < j$ なら2倍する ( $(i,j)$ と $(j,i)$ ) 。
+
+実はBoost Multiprecision Libraryでも通る。上記のように探索範囲を $i \leq j$ に限定すれば、1396 msなので2秒制限に [通る](https://atcoder.jp/contests/abc339/submissions/49988628) 。A..E問題をもっと早く解いていれば、TLE覚悟で提出して通った可能性がある訳で、早解きができたらと思うと惜しい。
