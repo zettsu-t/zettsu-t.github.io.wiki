@@ -9,6 +9,7 @@
 |Programming Pearls 2nd Edition|Jon Bentley|1999|Addison-Wesley Professional|
 |The UNIX Philosophy|Mike Gancarz|1994|Digital Press|
 |Hacker's Delight 2nd Edition|Henry S. Warren Jr.|2012|Addison-Wesley Professional|
+|Efficient Linux at the Command Line|Daniel J. Barrett|2022|O'Reilly Media|
 |Hacking: The Art of Exploitation 2nd Edition|Jon Erickson|2008|No Starch Press|
 |Puzzles for Programmers and Pros|Dennis E. Shasha|2007|Wrox|
 |Competitive Programmer's Handbook|Antti Laaksonen|2018|https://cses.fi/book/book.pdf|
