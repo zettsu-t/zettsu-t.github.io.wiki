@@ -2205,6 +2205,8 @@ $D > 0$ なので、 $D$ が0だったり負だったりする設定よりは楽
 
 最後に箱にあるボールの数を $get(i) : i \in [0..N)$ で取得して出力する。上記は公式解説そのものであり、遅延セグメント木が想定解法である。
 
+双対セグメント木を使うと実行速度が速くなる。 こちらの[記事](https://hackmd.io/@tatyam-prime/DualSegmentTree) にあるコードを参考にいたしました。解答は [こちら](https://atcoder.jp/contests/abc340/submissions/50229663) 。
+
 ### ABC 340-F
 
 コードは[こちら](https://atcoder.jp/contests/abc340/submissions/50193950)
