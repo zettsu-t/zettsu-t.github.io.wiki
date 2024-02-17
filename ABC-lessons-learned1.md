@@ -2,6 +2,8 @@
 
 ABC 6,8問体制(126..最新)のD問題をだいたい解いたので、そこから得た教訓をまとめていきます。
 
+[トップページへ](ABC-lessons-learned)
+
 ## ABC 125まで
 
 ### AISing Programming Contest 2019 C

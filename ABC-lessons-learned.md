@@ -13,7 +13,8 @@ ABC 6,7,8問体制(126..最新)のD問題をだいたい解いて、コンテス
 [ABC 200まで](ABC-lessons-learned2)
 [ABC 250まで](ABC-lessons-learned3)
 [ABC 300まで](ABC-lessons-learned4)
-[ABC 最新まで](ABC-lessons-learned5)
+[ABC 324まで](ABC-lessons-learned5)
+[ABC 最新まで](ABC-lessons-learned6)
 [ARC](ARC-lessons-learned1)
 [AGC](AGC-lessons-learned1)
 [競プロ典型90問](Typical90-lessons-learned)
@@ -603,6 +604,33 @@ std::pair<Num, Num> iround(Num dividend, Num divisor) {
     const Num remainder = sign * (abs_p % q);
     const std::pair<Num, Num> answer {quotient, rem_sign * remainder};
     return answer;
+}
+```
+
+ABC 239-B の解説に従うと、もっと簡潔に書ける。ここでは10で割っているので、分母は適宜変更する。
+
+- 正の数を正の数で割ったとき、C++では絶対値が小さい方向の商と、ゼロまたは正のあまりを得る
+- 負の数を正の数で割ったとき、C++では絶対値が小さい方向の商と、ゼロまたは負のあまりを得る
+
+#### 切り上げ
+
+```cpp
+void solve(std::istream& is, std::ostream& os) {
+    Num x {0};
+    is >> x;
+    const Num div = (x / 10) + ((x % 10) > 0);
+    os << div << "\n";
+}
+```
+
+#### 切り捨て
+
+```cpp
+void solve(std::istream& is, std::ostream& os) {
+    Num x {0};
+    is >> x;
+    const Num div = (x / 10) - ((x % 10) < 0);
+    os << div << "\n";
 }
 ```
 
