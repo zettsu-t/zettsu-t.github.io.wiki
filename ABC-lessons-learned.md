@@ -453,6 +453,10 @@ Num power(Num base, Num index, Num mod) {
 }
 ```
 
+### aのb乗のc乗 mod M
+
+[こちら](https://stackoverflow.com/questions/4223313/finding-abc-mod-m) を参照。
+
 ### 2のべき乗のべき乗
 
 2のべき乗と、2のべき乗のべき乗 2, 4, 16, 256,... を求める。まずRとgmpパッケージで求める。
