@@ -464,6 +464,8 @@ Num power(Num base, Num index, Num mod) {
 
 [こちら](https://stackoverflow.com/questions/4223313/finding-abc-mod-m) を参照。
 
+ある条件の下で、 $a^{b^c} mod M = a^{b^c mod (M-1)} mod M$ になる。
+
 ### 2のべき乗のべき乗
 
 2のべき乗と、2のべき乗のべき乗 2, 4, 16, 256,... を求める。まずRとgmpパッケージで求める。
@@ -1132,6 +1134,26 @@ struct Bit {
         return total;
     }
 };
+```
+
+### Longest Increasing Subsequence (LIS)
+
+蟻本65ページ目の説明が分かりやすい。
+
+```cpp
+size_t lis(const std::vector<Num>& xs) {
+    std::vector<Num> lis;
+    for (const auto& a : xs) {
+        auto it = std::lower_bound(lis.begin(), lis.end(), a);
+        if (it == lis.end()) {
+            lis.push_back(a);
+        } else {
+            *it = a;
+        }
+    }
+
+    return lis.size();
+}
 ```
 
 ### Mo's Algorithm
