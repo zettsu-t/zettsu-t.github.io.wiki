@@ -680,6 +680,24 @@ str_to_fixed_point(const std::string& s, size_t n_frac_digits) {
 const auto [int_part, frac_part] = str_to_fixed_point("65.4321", 4);
 ```
 
+### 正規表現
+
+A,B問題で悩んだら正規表現で解く方が速い。記法で悩まないようにABC 345-A の解答を載せる。
+
+```cpp
+void solve(std::istream& is, std::ostream& os) {
+    std::string s;
+    is >> s;
+
+    std::regex re(R"(^<=+>$)");
+    if (std::regex_match(s, re)) {
+        os << "Yes\n";
+    } else {
+        os << "No\n";
+    }
+}
+```
+
 ### ローリングハッシュ
 
 文字列を整数のダイジェストに圧縮する。二つの文字列がおそらく同じということを判定するために用いる。ダイジェストが32-bit整数だとハッシュ衝突が頻発するので、複数の素数でダイジェストを作る。もっと衝突が少なくて速い実装は[こちら](https://qiita.com/keymoon/items/11fac5627672a6d6a9f6)。
