@@ -417,6 +417,14 @@ $A,B \leq 1000$ で $|E| \leq 10^9$ なので、 $E$ を絶対値1から順に�
 
 $\lfloor 0..(100+t-1) \rfloor$ のうち $0..(100+t-1)$ に出現しない数を実際に調べる。このような数が $R_0,...R_{M-1}$ の $M$ 個あれば、 答えは $\lfloor N/M \rfloor \times (100+t) + R_{N \quad mod \quad M}$ である。
 
+### ARC 118-B
+
+コードは[こちら](https://atcoder.jp/contests/arc118/submissions/51211105)
+
+ブレゼンハムのアルゴリズムっぽい貪欲法を思いついたが詰め切れなかった。残差が小さい物から増やせばよかったのであり、 $A$ の降順ではなかった。
+
+二分探索によるコードは[こちら](https://atcoder.jp/contests/arc118/submissions/51211322) 。貪欲法より却って理解が大変である。
+
 ### ARC 119-A
 
 コードは[こちら](https://atcoder.jp/contests/arc119/submissions/46028170)
