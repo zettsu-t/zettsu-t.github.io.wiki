@@ -1041,15 +1041,23 @@ void dijkstra_algo(Num n_nodes, Num start, const Edges& edges, Distances& distan
 ```cpp
 using Num = long long int;
 using Distance = long long int;
-using Matrix = boost::multi_array<Distance, 2>;
-using MatrixShape = boost::array<Matrix::index, 2>;
+constexpr Num MaxWidth = 1000;
+using Matrix = std::array<std::array<Num, MaxWidth>, MaxWidth>;
 
 void floyd_warshall(Num n, Matrix& distances) {
-    for(decltype(n) i{1}; i<=n; ++i) {
-        for(decltype(n) x{1}; x<=n; ++x) {
-            for(decltype(n) y{1}; y<=n; ++y) {
+    for(decltype(n) i{0}; i<n; ++i) {
+        for(decltype(n) x{0}; x<n; ++x) {
+            for(decltype(n) y{0}; y<n; ++y) {
                 distances[x][y] = std::min(distances[x][y], distances[x][i] + distances[i][y]);
             }
+        }
+    }
+}
+
+void init_array(Matrix& distances, Num value) {
+    for(Num i{0}; i<MaxWidth; ++i) {
+        for(Num j{0}; j<MaxWidth; ++j) {
+            distances[i][j] = value;
         }
     }
 }
