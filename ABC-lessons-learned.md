@@ -77,6 +77,51 @@ Matrix arr(shape);
 std::fill_n(arr.data(), arr.num_elements(), v);
 ```
 
+### N目並べ
+
+$N \times N$ 行列の縦横斜め $N$ 列を列挙する。 `make_lines` は直線を列挙し、 `positions_and_lines` は各頂点が属する直線を列挙する(その頂点自身を含む)。
+
+```cpp
+Num yx_to_index(Num n, Num y, Num x) {
+    return y * n + x;
+}
+
+std::vector<std::vector<Num>> make_lines(Num n) {
+    std::vector<std::vector<Num>> lines;
+
+    std::vector<Num> d_line;
+    std::vector<Num> u_line;
+    for(Num i{0}; i<n; ++i) {
+        std::vector<Num> h_line;
+        std::vector<Num> v_line;
+        for(Num j{0}; j<n; ++j) {
+            h_line.push_back(yx_to_index(n, i, j));
+            v_line.push_back(yx_to_index(n, j, i));
+        }
+        lines.push_back(h_line);
+        lines.push_back(v_line);
+        d_line.push_back(yx_to_index(n, i, i));
+        u_line.push_back(yx_to_index(n, i, n-1-i));
+    }
+
+    lines.push_back(d_line);
+    lines.push_back(u_line);
+    return lines;
+}
+
+std::vector<std::vector<std::vector<Num>>> positions_and_lines(Num n, const std::vector<std::vector<Num>>& lines) {
+    const auto grid_size = n * n;
+    std::vector<std::vector<std::vector<Num>>> line_set(grid_size);
+    for(const auto& line : lines) {
+        for(const auto& v : line) {
+            line_set.at(v).push_back(line);
+        }
+    }
+
+    return line_set;
+}
+```
+
 ### 行列を時計回りに回転する
 
 回転する。
@@ -695,6 +740,26 @@ void solve(std::istream& is, std::ostream& os) {
     } else {
         os << "No\n";
     }
+}
+```
+
+### 連続しないかもしれない部分文字列
+
+$target$ から連続しないかもしれない文字を順番を保って取り出し、 $sub$ の先頭何文字に一致するか調べる。
+
+```cpp
+size_t find_subsequence(const std::string& target, const std::string& sub) {
+    size_t n_matched {0};
+    size_t target_size = target.size();
+    size_t sub_size = sub.size();
+
+    for(size_t cursor{0}; (cursor < target_size) && (n_matched < sub_size); ++cursor) {
+        if (target.at(cursor) == sub.at(n_matched)) {
+            ++n_matched;
+        }
+    }
+
+    return n_matched;
 }
 ```
 
