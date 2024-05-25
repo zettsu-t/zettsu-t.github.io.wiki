@@ -1228,6 +1228,22 @@ struct Bit {
 };
 ```
 
+### 座標圧縮
+
+`std::set` , `std::map` をiterateして連番を振る、というのが一つの方法である。もう一つはABC 354-Fの公式解説に載っていた方法が以下である。
+
+```cpp
+void compress(Vec& v) {
+    Vec sorted = v;
+    std::ranges::sort(sorted);
+    sorted.erase(std::unique(sorted.begin(), sorted.end()), sorted.end());
+
+    for(auto&& x : v) {
+        x = std::ranges::lower_bound(sorted, x) - sorted.begin();
+    }
+}
+```
+
 ### Longest Increasing Subsequence (LIS)
 
 蟻本65ページ目の説明が分かりやすい。
