@@ -286,6 +286,16 @@ if ((size < k) || ((size == k) && (xs.find(d) != xs.end()))) {}
 
 集合は `std::map` で、キーの種類は集合の要素の種類、キーの値は要素の数である。要素の数が0になったらキーごと削除する。
 
+## 035
+
+コードは[こちら](https://atcoder.jp/contests/typical90/submissions/55402459)  。★7 解説AC
+
+Auxiliary Tree の例題と知った上で解いた。
+
+Auxiliary Tree の実装は [こちら](https://smijake3.hatenablog.com/entry/2019/09/15/200200) を参考にした。
+
+最初にセグメント木で、任意の2頂点間のLCAを求める。次にクエリにある頂点からAuxiliary Treeを構成し、それぞれの頂点から親(根を除く)までの辺の長さの和が答えである。
+
 ## 036
 
 コードは[こちら](https://atcoder.jp/contests/typical90/submissions/47439203)  。★5: 29分。
