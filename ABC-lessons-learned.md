@@ -9,16 +9,17 @@ ABC 6,7,8問体制(126..最新)のD問題をだいたい解いて、コンテス
 - ARC (104..最新), AGC(002..最新) の灰茶diff
 - その他記事からリンクされた問題
 
-[ABC 150まで](ABC-lessons-learned1)
-[ABC 200まで](ABC-lessons-learned2)
-[ABC 250まで](ABC-lessons-learned3)
-[ABC 300まで](ABC-lessons-learned4)
-[ABC 324まで](ABC-lessons-learned5)
-[ABC 参加記1](ABC-lessons-learned6)
-[ABC 参加記2](ABC-lessons-learned7)
-[ARC](ARC-lessons-learned1)
-[AGC](AGC-lessons-learned1)
-[競プロ典型90問](Typical90-lessons-learned)
+- [ABC 150まで](ABC-lessons-learned1)
+- [ABC 200まで](ABC-lessons-learned2)
+- [ABC 250まで](ABC-lessons-learned3)
+- [ABC 300まで](ABC-lessons-learned4)
+- [ABC 324まで](ABC-lessons-learned5)
+- [ABC 参加記1](ABC-lessons-learned6)
+- [ABC 参加記2](ABC-lessons-learned7)
+- [ARC 150まで](ARC-lessons-learned1)
+- [ARC 最新まで](ARC-lessons-learned2)
+- [AGC](AGC-lessons-learned1)
+- [競プロ典型90問](Typical90-lessons-learned)
 
 ## 標準出力
 
