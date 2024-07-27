@@ -726,6 +726,24 @@ str_to_fixed_point(const std::string& s, size_t n_frac_digits) {
 const auto [int_part, frac_part] = str_to_fixed_point("65.4321", 4);
 ```
 
+### 回文
+
+文字列に限らず使える。
+
+```cpp
+// あるシーケンスが回文かどうか判定する
+template <typename T>
+bool is_palindrome(const T& s) {
+    return std::equal(s.begin(), s.begin() + s.size() / 2, s.rbegin());
+};
+
+// あるシーケンスが他方を反転したものかどうか判定する
+template <typename T, typename U>
+bool are_flipped(const T& s, const U& t) {
+    return std::equal(begin(s), end(s), rbegin(t), rend(t));
+};
+```
+
 ### 正規表現
 
 A,B問題で悩んだら正規表現で解く方が速い。記法で悩まないようにABC 345-A の解答を載せる。

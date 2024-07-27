@@ -299,6 +299,12 @@ $\sum_{j \in \lbrace 0,1,2 \rbrace} \sum_{k \in \lbrace 0,1,2 \rbrace} mex(A_i,j
 
 問題の制約として、親の番号は子の番号より小さいので、単に番号順にDPするだけ解ける。実装は [こちら](https://atcoder.jp/contests/abc309/submissions/45537756) 。
 
+### ABC 309-F
+
+コードは[こちら](https://atcoder.jp/contests/abc309/submissions/55855986)
+
+公式解説2と同じことをしたつもりだったのだが、結局ACできなかった。小さい箱から順にセグメント木に入れる、というのが違いだろうか。
+
 ### ABC 310-D
 
 コードは[こちら](https://atcoder.jp/contests/abc310/submissions/43696128)
