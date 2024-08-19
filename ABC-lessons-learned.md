@@ -695,6 +695,78 @@ void solve(std::istream& is, std::ostream& os) {
 }
 ```
 
+### 平方根
+
+`double` で精度が足りないときは二分探索する。二分探索のオーバーフローを避けるため、 $\sqrt{intmax}$ ぎりぎりは扱えない。
+
+```cpp
+template<typename T>
+T isqrt(const T& x) {
+    if (x <= 0) {
+        return 0;
+    }
+
+    if (x == 1) {
+        return 1;
+    }
+
+    auto pred = [&](const auto& thr) {
+        return (thr <= x) && ((thr * thr) <= x);
+    };
+
+    T upper {1};
+    upper <<= (sizeof(T) * 4);
+    upper -= 1;
+    return *std::ranges::partition_point(std::views::iota(T{0}, upper), pred) - 1;
+}
+```
+
+N乗根は `std::pow(x, inv_n)` から補正する。
+
+```cpp
+template<typename T, typename U>
+T inverse_pow(const T& x, const U& n) {
+    if (x <= 0) {
+        return 0;
+    }
+
+    if (x == 1) {
+        return 1;
+    }
+
+    if (n == 0) {
+        return (x == 0) ? 0 : 1;
+    }
+
+    if (n == 1) {
+        return x;
+    }
+
+    if (n == 2) {
+        return isqrt(x);
+    }
+
+    auto pred = [&](const auto& thr) {
+        T prod {1};
+        for(U i{0}; i<n; ++i) {
+            prod *= thr;
+            if (prod > x) {
+                return false;
+            }
+        }
+
+        return true;
+    };
+
+    double inv_n {1};
+    inv_n /= n;
+    const T center = std::floor(std::pow(x, inv_n));
+    const T lower = std::max(T{0}, center - 2);
+    const T upper = std::max(lower, center + 3);
+    return *std::ranges::partition_point(std::views::iota(lower, upper + 1), pred) - 1;
+}
+```
+
 ### 固定小数
 
 `std::round` でも大丈夫かもしれないが、念のため。 `std::atoll` は数値と解釈できない文字列に対して0を返すことを利用している。
