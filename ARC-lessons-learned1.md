@@ -1199,6 +1199,16 @@ $i=1..N$ の途中結果を $A_i$ 、ビットマスク $m=A_i=2^{T_i}$ とし�
 
 解説はもっと単純に場合分けしている。
 
+### ARC 139-B
+
+コードは[こちら](https://atcoder.jp/contests/arc139/submissions/57156115)
+
+何日考えても分からず、青diffの厳しさを感じる。
+
+$XN, X(N mod A) + Y \lfloor N/A \rfloor, X(N mod B) + Z \lfloor N/B \rfloor$ の最小値がまず思い浮かんだ。 $A,B$ を組み合わせて拡張GCDで $R= N mod GCD(A,B)$ を作り、 $N-R$ について同様に考えれば残りを網羅できるだろう、と思ったら入力例以外すべてWAになった。
+
+正解は $X/1, Y/A, Z/B$ のお得度を使って平方分割だった。全く見当がつかなかった。
+
 ### ARC 140-A
 
 コードは[こちら](https://atcoder.jp/contests/arc140/submissions/50684863)
