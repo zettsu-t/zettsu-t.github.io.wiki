@@ -1,9 +1,10 @@
-# AtCoder Beginner Contest lessons learned (ABC 325-最新)
+# AtCoder Beginner Contest lessons learned (ABC 325-344)
 
 コンテストに参加した教訓をまとめていきます。
 
 [トップページへ](ABC-lessons-learned)
 [ABC 参加記2へ](ABC-lessons-learned7)
+[ABC 参加記3へ](ABC-lessons-learned8)
 
 ## ABC 325-334 (コンテスト1..10回目)
 
