@@ -16,6 +16,12 @@ intを使わない。
 
 解の大きさが明示されていないが、どうも 32-bit 整数に収まらないようである。よって 64-bit 整数で計算する。ACLのunion-find木は成分を `int` で扱っており、したがって `long long int` から `int` への narrowing cast が発生するが気にしない。答えがオーバフローしてWAするのは非常に分かりにくいバグなので、初めから回避する方が簡単である。
 
+### ABC 037-D
+
+コードは[こちら](https://atcoder.jp/contests/abc037/tasks/abc037_d)
+
+EDPC G問題の復習である。
+
 ### ABC 060-B
 
 コードは[こちら](https://atcoder.jp/contests/abc060/submissions/50228215)
