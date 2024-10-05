@@ -647,6 +647,20 @@ BitDPでTSP
 
 $K$ 手後にそれぞれのマスにいる確率をシミュレーションすると求まる。 $1..K$ 手でゴールした確率を足し、ゴールしたらそれ以上遷移しない。
 
+### ABC 275-F
+
+コードは[こちら](https://atcoder.jp/contests/abc275/submissions/58375597)
+
+左から考える。
+
+$a_0 = 0$ と置く。 $i = 1..N$ について、 $[a_0, ..., a_i]$ から0個以上の数を組として選んで足して、 $0 \leq S \leq M$ 以下になるかどうか確かめる。ならないなら無視し、なるならそのような組のうち、操作が最小になる組を選ぶ。これを $i=1..N$ について動的計画法で求める。
+
+- 操作数 $counts[0..M]$ , 最後の操作 $lefts[0..M]$ をDPする。 $counts[] = undef, counts[0] = 0, lefts[] = - \infty, lefts[0] = 0$ とする。
+- 前の状態 $from = 0..M$ から、和 $to = from + a_i \leq M$ に移る。ただし $counts[from] = undef$ または $to > M$ の場合は移れない。さらに、 $lefts$ の隣が $i$ なら( $lefts[from] + 1 = i$ なら)操作回数は増えず、そうでなければ操作回数が1回増える。
+- よって $counts[to] = min(counts[to], counts[from] + (lefts[from] + 1 < i))$ である。 $lefts[to]$ は $to,from$ のうち $min$ で選んだ方の添え字である。
+
+これを繰り返すと、 $counts[1..M]$ が求まる。さらに $counts[1..M]$ について、操作で右端 $[..N]$ を消去した場合、つまり $left[i] + 1 < N$ なら操作回数を1足す。
+
 ### ABC 276-D
 
 コードは[こちら](https://atcoder.jp/contests/abc276/submissions/40202341)
