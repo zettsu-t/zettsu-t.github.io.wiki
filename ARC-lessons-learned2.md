@@ -1106,3 +1106,99 @@ $|D| < M$ なら、 $L$ を要素数の昇順に並べて、両端 $L_l, L_r$ �
 こうすると偽物の硬貨は $D$ か $U$ に含まれる。 $i \in D$ について $L_1,2i$ を比較し、同種なら $2i-1$ が偽物、異種なら $2i$ が偽物である。これで $M$ 個すべての偽物を特定できる。
 
 上記の解き方は公式解説2-1に似ている。公式解説1の通り解くと [こう](https://atcoder.jp/contests/arc184/submissions/58046341) なる。この発想が無いと解答時間が2時間に収まらない。
+
+### ARC 185-A
+
+ARC rated初参加だった。A,B 2完を42:34ノーペナで、初の青パフォである。
+
+コードは[こちら](https://atcoder.jp/contests/arc185/submissions/58771254)
+
+両者の全カードの和は $S = N(N+1)$ である。最後の1ターンに注目する。それ以外は勝敗が確定した状態から後ろに考えれば同じである。
+
+- $S mod M = 0$ なら、Bobは最後の一枚を引かされるのでAliceの勝ちである
+- $S mod M > N$ なら、Aliceは最後に $1..N < M$ を出し、Bobは最後の一枚を引かされるのでAliceの勝ちである
+- それ以外 $0 < S mod M \leq N$ なら、Bobは最後に $1..N$ を出せるが、その前にカード出すAliceは場のカードの和が $M$ の倍数にならざるを得ない。よってBobの勝ちである。
+
+コンテスト中の思考の過程を追う。
+
+- Grundy数かと思ったら、このゲームは可能手がすごく多い。
+- $1..N < M$ より、場のカードの和が $M$ の倍数になる=負けるような手をほぼ確実に回避できる。公式解説を読んで再認識したが、カードはそれぞれ異なるので手札が2枚以上あれば確実に負けを回避できる。
+- 最後の1ターンは出すカードに選択肢がない時である。ここで勝敗が決まるだろう。
+- 後手が詰む一つの状況は、すべてのカードが出切ったときで、 $N(N+1) mod M = 0$ である。
+- 後手が最後に出すカードを $S \in 1..N$ とする。 $N(N+1) - S mod M = 0$ なら後手がカードを出す前に、先手は場のカードの和が $M$ の倍数にならざるを得ない。条件を言い換えると、 $N(N+1) mod M \in 1..N$ である。
+- 同様の議論から、上記でなければ、先手は負けず後手が負ける。
+
+上記をまとめると、 $1 \leq N(N+1) mod M \leq N$ なら答えは `Bob` 、そうでなければ `Alice` が [答え](https://atcoder.jp/contests/arc185/submissions/58788912) である。
+
+今回は理詰めで提出したが、ゲーム木を構築して解を推測することもできる。
+
+```cpp
+// 0 means the first player wins
+Num visit_dfs(std::vector<Set>& hands, Num turn, Num accum, Num m) {
+    const auto other = 1 - turn;
+    if (hands.at(turn).empty()) {
+        return other;
+    }
+
+    if (hands.at(turn).size() == 1) {
+        const auto s = accum + *hands.at(turn).begin();
+        return ((s % m) == 0) ? other : turn;
+    }
+
+    Vec vs;
+    for(const auto& x : hands.at(turn)) {
+        vs.push_back(x);
+    }
+
+    for(const auto& x : vs) {
+        const auto s = accum + x;
+        if ((s % m) == 0) {
+            continue;
+        }
+
+        hands.at(turn).erase(x);
+        const auto result = visit_dfs(hands, other, s, m);
+        hands.at(turn).insert(x);
+
+        if (turn == result) {
+            return turn;
+        }
+    }
+
+    return other;
+}
+
+void solve(std::istream& is, std::ostream& os) {
+    const std::vector<std::string> players {"Alice", "Bob"};
+
+    for(Num m{2}; m<=10; ++m) {
+        for(Num n{1}; n<m; ++n) {
+            std::vector<Set> hands(2);
+            Num total = n * (n+1);
+
+            for(Num i{0}; i<2; ++i) {
+                for(Num j{1}; j<=n; ++j) {
+                    hands.at(i).insert(j);
+                }
+            }
+
+            const auto r = total % m;
+            const auto r_in = (1 <= r) && (r <= n);
+            os << "m=" << m << ", n=" << n <<
+                ", mod=" << r << ":" << ", 1<=r<=n " <<
+                players.at(r_in) << " " <<
+                players.at(visit_dfs(hands, 0, 0, m)) << "\n";
+        }
+    }
+}
+```
+
+### ARC 185-B
+
+コードは[こちら](https://atcoder.jp/contests/arc185/submissions/58773548)
+
+ゼロサムなので、全要素が平均値付近にそろっている状況を作れる。つまり全要素の差を高々1にする。具体的には、 $A$ の総和が $S$ として、少なくとも $\lfloor S / N \rfloor$ 、余り $R = S mod N$ を後ろから1ずつつけるので、 $B = (A_1, .., A_{N-R} = S, A_{N-R+1} .. A_N = S + 1)$ にできる。
+
+後は操作に矛盾がないことを確かめる。 $i=1..N$ について、 $B_i - A_i$ の累積和が負になるような操作はできないので、そのような操作を見つけたら `No` 、見つからなければ `Yes` が答えである。
+
+この方法は公式解説1と同じである。ARC早解きで勝てるなら不変量だろうと思っていたら、強運が向いた。
