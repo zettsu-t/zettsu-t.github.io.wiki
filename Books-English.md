@@ -15,6 +15,7 @@
 |Competitive Programmer's Handbook|Antti Laaksonen|2018|https://cses.fi/book/book.pdf|
 |Cracking the Coding Interview: 189 Programming Questions and Solutions 6th Edition|Gayle Laakmann McDowell|2015|CareerCup|
 |Algorithm Design|Jon Kleinberg and Eva Tardos|2013|Pearson Education|
+|Algorithms and Data Structures for Massive Datasets|Dzejla Medjedovic, Emin Tahirovic, and Ines Dedovic|2022|Manning|
 |The Garbage Collection Handbook: The Art of Automatic Memory Management|Richard Jones, Antony Hosking, and Eliot Moss|2011| Chapman and Hall/CRC|
 |The Art of Multiprocessor Programming|Maurice Herlihy and Nir Shavit|2012|Morgan Kaufmann|
 |Structured Analysis and System Specification|Tom Demarco|1979|Prentice Hall|
