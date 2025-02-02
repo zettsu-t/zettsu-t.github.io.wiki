@@ -1722,7 +1722,7 @@ $A_1 / A_2 = A_i / A_{i+1}$ が $1 \leq i < N$ についてすべて成り立つ
 
 コンテスト57回目は [ARC Div. 2 191](ARC-lessons-learned4) である。A,B 2完を103:12の7ペナで、なんとか0完を逃れた。
 
-### ABC 390-A
+### ABC 391-A
 
 バチャではなく、一問ずつ解いた。
 
@@ -1730,13 +1730,19 @@ $A_1 / A_2 = A_i / A_{i+1}$ が $1 \leq i < N$ についてすべて成り立つ
 
 `NEWS` の各文字を `SWEN` の各文字に対応させる連想配列を作って、 $D$ を一文字ずつ置き換える。
 
-### ABC 390-B
+Bashからtrコマンドを呼び出しても解ける。
+
+```bash
+tr NEWS SWEN
+```
+
+### ABC 391-B
 
 コードは[こちら](https://atcoder.jp/contests/abc391/submissions/62314897)
 
 行と列の始点をそれぞれ $1..(N-M+1)$ に決め打ちして総当たりする。
 
-### ABC 390-C
+### ABC 391-C
 
 コードは[こちら](https://atcoder.jp/contests/abc391/submissions/62314939)
 
@@ -1751,7 +1757,7 @@ $A_1 / A_2 = A_i / A_{i+1}$ が $1 \leq i < N$ についてすべて成り立つ
 - $C_{next}[H] > 1$ を、 $C_{next}[H] > 1$ なら1、そうでなければ0と定義する。他も同様。
 - $A$ の差分は、 $(C_{next}[H] > 1) + (C_{next}[F] > 1) - (C_{prev}[H] > 1) - (C_{prev}[F] > 1)$ なので $A$ にこの差分を足す。特に $F = H$ なら差分は0である。
 
-### ABC 390-D
+### ABC 391-D
 
 コードは[こちら](https://atcoder.jp/contests/abc391/submissions/62315103)
 
@@ -1763,7 +1769,7 @@ $A_1 / A_2 = A_i / A_{i+1}$ が $1 \leq i < N$ についてすべて成り立つ
 
 クエリに答える。ブロックが永久に消えないなら答えは `Yes` である。そうでなければ、 $T \leq D_{S_j}$ なら `Yes` 、 $T > D_{S_j}$ なら `No` である。
 
-### ABC 390-E
+### ABC 391-E
 
 コードは[こちら](https://atcoder.jp/contests/abc391/submissions/62315302)
 
@@ -1780,7 +1786,7 @@ $A_1 / A_2 = A_i / A_{i+1}$ が $1 \leq i < N$ についてすべて成り立つ
 
 部分列は左端の添え字と、部分列の長さ $3^i$ で管理すると、 $A$ をコピーするコストを省ける。メモ化はいらない。
 
-### ABC 390-F
+### ABC 391-F
 
 コードは[こちら](https://atcoder.jp/contests/abc391/submissions/62315977)
 
