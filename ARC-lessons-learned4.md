@@ -494,6 +494,98 @@ $K = 0$ つまり $A$ の要素はすべて偶数の場合を考える。この�
 
 この解法は公式解説2とほぼ同じである。
 
+$N = 3$ の答えを見抜くのが大変である。実験するとわかるが実験はそこそこ実装量があり、コンテスト中に理詰めで考えるか実験コードを書くか悩ましい。解答は $A$ の偶奇だけで決まり、奇数なら1か3以上かは問わないという判断もいる。
+
+```cpp
+#include <bits/stdc++.h>
+
+using Num = unsigned int;
+using Vec = std::vector<Num>;
+using Stones = Vec;
+using Touched = std::bitset<32>;
+
+bool play(bool player, Stones& stones, const Touched touched) {
+    const auto another = !player;
+    const auto size = stones.size();
+
+    for(size_t i{0}; i<size; ++i) {
+        if (stones.at(i) <= 0) {
+            continue;
+        }
+
+        auto next = touched;
+        next.reset(i);
+        if (next.count() == 0) {
+            return player;
+        }
+
+        stones.at(i) -= 1;
+        const auto result = play(another, stones, next);
+        stones.at(i) += 1;
+
+        if (result == player) {
+            return player;
+        }
+    }
+
+    return another;
+}
+
+bool search(const Stones& init) {
+    Stones stones = init;
+    Touched touched ((1LL << init.size()) - 1);
+    return play(false, stones, touched);
+}
+
+void print_oneline(const Vec& vec, std::ostream& os) {
+    const std::vector<std::string> strs {".", "1"};
+    const auto size = vec.size();
+    for(size_t i{0}; i<size; ++i) {
+        os << strs.at(vec.at(i) % 2) << " ";
+    }
+}
+
+void solve(std::ostream& os) {
+    const std::vector<std::string> players {"Fennec", "Snuke "};
+
+    for(Num offset{0}; offset<2; ++offset) {
+        for(Num width{1}; width<6; ++width) {
+            Num n_patterns {1};
+            n_patterns <<= width;
+
+            for(Num pat{0}; pat<n_patterns; ++pat) {
+                Touched bits(pat);
+                const auto ones = bits.count();
+                Vec init(width);
+                for(decltype(width) j{0}; j<width; ++j) {
+                    init.at(j) = offset * 2 + (bits[j] ? 1 : 2);
+                }
+
+                print_oneline(init, os);
+                const auto actual = search(init);
+                os << players.at(actual + 0);
+
+                if (((width == 1) && (actual == false)) ||
+                    ((width == 2) && (actual == true)) ||
+                    ((width == 3) &&
+                     (((pat != 0) && (actual == false)) ||
+                      ((pat == 0) && (actual == true)))) ||
+                    ((width > 3) && (((ones % 2) == 0) == actual))) {
+                    os << " : expected\n";
+                } else {
+                    os << " : UNEXPECTED\n";
+                }
+            }
+        }
+    }
+}
+
+int main(void) {
+    solve(std::cout);
+    return 0;
+}
+```
+
 ### ARC 192-C
 
 コードは[こちら](https://atcoder.jp/contests/arc192/submissions/62631640)
