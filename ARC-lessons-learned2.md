@@ -563,6 +563,13 @@ $\lfloor 0..(100+t-1) \rfloor$ のうち $0..(100+t-1)$ に出現しない数を
 
 二分探索によるコードは[こちら](https://atcoder.jp/contests/arc118/submissions/51211322) 。貪欲法より却って理解が大変である。
 
+貪欲法っぽく実装しても [正解](https://atcoder.jp/contests/arc118/submissions/63995453) する。
+
+- $B$ の初期解を作る。 $B_i N = A_i M$ なら残差0なので $B_i = A_i M /N $ にして以後何もしない。 $b = \lfloor A_i M / N \rfloor$ とおいて、 $b$ と $b+1$ のうち、 $|b N - A_i M|$ が小さい方を $B_i$ の初期値にする。この時点の $S = \sum B$ を求める。
+- 残差 $|B_i N - A_i M|$ の降順に $i$ をソートする。以下を2ループ回す。
+  - $S < M$ なら $B_i N < A_i M$ な $i$ を先頭から $M - S$ 個について、それぞれ $B_i$ に1加えて $S$ を1加える
+  - $S > M$ なら $B_i N > A_i M$ な $i$ を先頭から $S - M$ 個について、それぞれ $B_i$ から1減らして $S$ を1減らす
+
 ### ARC 118-C
 
 コードは[こちら](https://atcoder.jp/contests/arc118/submissions/51463328)
