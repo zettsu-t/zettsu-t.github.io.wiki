@@ -29,6 +29,7 @@
 |Software Architecture: The Hard Parts|Neal Ford, Mark Richards, Pramod Sadalage, and Zhamak Dehghani|2021|O'Reilly Media|
 |System Design Interview - An insider's guide|Alex Xu|2020|Independently published|
 |Acing the System Design Interview|Zhiyong Tan|2024|Manning|
+|Site Reliability Engineering|Niall Richard Murphy, Betsy Beyer, Chris Jones, and Jennifer Petoff|2016|O'Reilly Media|
 
 ## Programming languages
 

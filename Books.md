@@ -37,6 +37,7 @@
 |ソフトウェアアーキテクチャ・ハードパーツ - 分散アーキテクチャのためのトレードオフ分析|Neal Ford, Mark Richards, Pramod Sadalage, Zhamak Dehghani 著/島田浩二 訳|2022/10|オライリー・ジャパン|
 |システム設計の面接試験|Alex Xu 著/イノウ 訳|2023/03|ソシム|
 |システム設計面接の傾向と対策|Zhiyong Tan 著/水野貴明 訳/吉岡弘隆 監訳|2025/02|秀和システム|
+|SRE サイトリライアビリティエンジニアリング Googleの信頼性を支えるエンジニアリングチーム|Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Richard Murphy 編/澤田武男, 関根達夫, 細川一茂, 矢吹大輔 監訳/Sky株式会社 玉川竜司 訳|2017/08|オライリー・ジャパン|
 
 ## プログラミング言語
 
