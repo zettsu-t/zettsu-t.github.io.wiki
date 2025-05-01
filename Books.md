@@ -107,7 +107,6 @@
 |要求工学概論|本位田真一 シリーズ監修/大西淳 監修/妻木俊彦, 白銀純子 著|2009/10|近代科学社|
 |業務改革、見える化のための業務フローの描き方|山原雅人 編著/明庭聡, 堀内健司 著|2018/04|マイナビ出版|
 |入門 UML 2.0|Russ Miles, Kim Hamilton 著/原隆文 訳|2007/02|オライリー・ジャパン|
-|システム構築の上流工程強化(要件定義・システム再構築・非機能要求グレード)関連情報|独立行政法人情報処理推進機構|-|https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/index.html|
 |オブジェクト指向における再利用のためのデザインパターン(改訂版)|Erich Gamma, Ralph Johnson, Richard Helm, John Vlissides 著/本位田真一,吉田和樹 訳|1999/10|ソフトバンククリエイティブ|
 |達人プログラマー システム開発の職人から名匠への道|Andrew Hunt, David Thomas 著/村上雅章 訳|2000/11|ピアソンエデュケーション|
 |CODE COMPLETE 第2版 完全なプログラミングを目指して (上下巻)|Steve McConnell 著/クイープ 訳|2005/03|日経BP社|
@@ -119,9 +118,13 @@
 |新装版 リファクタリング 既存のコードを安全に改善する|Martin Fowler 著/児玉公信, 友野晶夫, 平澤章, 梅澤真史 訳|2014/07|オーム社|
 |レガシーコード改善ガイド|Michael C. Feathers 著/ウルシステムズ株式会社 監訳/平澤章, 越智典子, 稲葉信之, 田村友彦, 小堀真義 訳|2009/07|翔泳社|
 |ピアレビュー|Karl E.Wiegers 著/大久保雅一 訳|2004/02|日経BP社|
-|定量的品質予測のススメ ITシステム開発における品質予測の実践的アプローチ|独立行政法人情報処理推進機構 ソフトウェア・エンジニアリング・センター 編集|2008/11|https://www.ipa.go.jp/archive/publish/qv6pgp0000000yw8-att/000005133.pdf|
 |プロジェクトマネジメント知識体系ガイド PMBOKガイド 第6版|Project Management Institute 著|2018/01|Project Management Institute|
 |Making Software エビデンスが変えるソフトウェア開発|Andy Oram, Greg Wilson 編/久野禎子, 久野靖 訳|2011/09|オライリー・ジャパン|
+
+|書名|発行|発行年|リンク|
+|:---|:---|:-----|:-----|
+|システム構築の上流工程強化(要件定義・システム再構築・非機能要求グレード)関連情報|独立行政法人情報処理推進機構|-|https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/index.html|
+|定量的品質予測のススメ ITシステム開発における品質予測の実践的アプローチ|独立行政法人情報処理推進機構 ソフトウェア・エンジニアリング・センター 編集|2008/11|https://www.ipa.go.jp/archive/publish/qv6pgp0000000yw8-att/000005133.pdf|
 
 ## 開発の現実
 
