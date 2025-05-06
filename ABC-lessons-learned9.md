@@ -1053,6 +1053,8 @@ $N$ 番目のクエリは明らかに $A[P_N] = N$ である。 $S$ から $P_N$
 
 想定解法は数字を置ける場所を Fenwick-treeに載せて二分探索だった。確かにそれでも解けるが、 Policy-Based Data Structures の方が実装は簡潔になる。
 
+セグメント木実装は[こちら](https://atcoder.jp/contests/abc392/submissions/65537400) 。初期値はすべてのノードを1にし、値の置き場所が決まったところから0にしていく。
+
 ### ABC 392-G
 
 コードは[こちら](https://atcoder.jp/contests/abc392/submissions/62659168)
