@@ -28,6 +28,7 @@
 |Designing Data-Intensive Applications|Martin Kleppmann|2017|O'Reilly Media|
 |Fundamentals of Software Architecture|Mark Richards and Neal Ford|2020|O'Reilly Media|
 |Software Architecture: The Hard Parts|Neal Ford, Mark Richards, Pramod Sadalage, and Zhamak Dehghani|2021|O'Reilly Media|
+|Strategic Monoliths and Microservices: Driving Innovation Using Purposeful Architecture|Vaughn Vernon and Tomasz Jaskuła|2021|Addison-Wesley Professional|
 |System Design Interview - An insider's guide|Alex Xu|2020|Independently published|
 |Acing the System Design Interview|Zhiyong Tan|2024|Manning|
 |Site Reliability Engineering|Niall Richard Murphy, Betsy Beyer, Chris Jones, and Jennifer Petoff|2016|O'Reilly Media|
