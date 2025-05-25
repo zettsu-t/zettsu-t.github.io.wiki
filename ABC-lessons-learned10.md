@@ -467,6 +467,12 @@ XORなので総当たりしかない。ドミノを既に置いた位置を `std
   - ドミノを縦に置く。つまり $[y,x+1],[y,x]$ にはみ出さない範囲 ($y+1 \leq H$) で置く。 $C$ を $C \oplus A_{y,x} \oplus A_{y+1,x}$ で更新する。
 - 置かないで次の位置を調べる
 
+### ABC 407-E
+
+コードは[こちら](https://atcoder.jp/contests/abc407/submissions/66154275)
+
+公式解説を読むまで全く手掛かりがつかめなかった。
+
 ### ABC 407-F
 
 コードは[こちら](https://atcoder.jp/contests/abc407/submissions/66146743)
