@@ -21,6 +21,7 @@ ABC 6,7,8問体制(126..最新)のD問題をだいたい解いて、コンテス
 - [ARC 150まで](ARC-lessons-learned2)
 - [ARC 184まで](ARC-lessons-learned3)
 - [ARC 参加記](ARC-lessons-learned4)
+- [ARC 振り返り](ARC-lessons-learned5)
 - [AGC](AGC-lessons-learned1)
 - [競プロ典型90問](Typical90-lessons-learned)
 
