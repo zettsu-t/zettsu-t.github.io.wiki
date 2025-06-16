@@ -1,7 +1,5 @@
 # AtCoder Regular Contest lessons learned 5
 
-ARC 198で緑になったのでARCはratedではなくなりました。いつか戻ってきたときのための、振り返りです。
-
 ## 棚卸し
 
 次回の ARC Div. 2に備えて過去問を分類する。
