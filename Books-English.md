@@ -13,6 +13,7 @@
 |Efficient Linux at the Command Line|Daniel J. Barrett|2022|O'Reilly Media|
 |Hacking: The Art of Exploitation 2nd Edition|Jon Erickson|2008|No Starch Press|
 |Making Sense of Cybersecurity|Thomas Kranz|2022|Manning|
+|Practical Monitoring|Mike Julian|2017|O'Reilly Media|
 |Puzzles for Programmers and Pros|Dennis E. Shasha|2007|Wrox|
 |Competitive Programmer's Handbook|Antti Laaksonen|2018|https://cses.fi/book/book.pdf|
 |Cracking the Coding Interview: 189 Programming Questions and Solutions 6th Edition|Gayle Laakmann McDowell|2015|CareerCup|
