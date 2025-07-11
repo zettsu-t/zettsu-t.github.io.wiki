@@ -928,9 +928,9 @@ TLEが返ってきたのは、最初は常に $U = 1$ で探索範囲が広す�
 
 よく問題文を読むと、Div.1にはEasyがなく、Div.2にはHardがない。これを間違えて、Div.1にwriterを問わないEasyがあり、Div.2にwriterを問わないHardがあると勘違いしていた。解けるわけがない。
 
-問題文を正しく読むとこうなる。同じwriterからDiv.1またはDiv.2に出せる問題数の上限は $min(B_i, A_i + C_i)$ 個である。よって $B_i$ を $min(B_i, A_i + C_i)$ で置き換えて構わない。
+問題文を正しく読むとこうなる。同じwriterからDiv.1またはDiv.2に出せる問題数の上限は $min(B_i, A_i + C_i)$ 個である。よって $B_i$ を $min(B_i, A_i + C_i)$ で置き換えて構わない。このあと、 $A_i$ を $min(A_i, B_i)$ で置き換え、 $C_i$ を $min(C_i, B_i)$ で置き換える。
 
-$B$ のことはいったん忘れて、Div.1に出せる問題数の上限は $\sum A$ 、Div.2に出せる問題数の上限は $\sum C$ である。その上で $B$ の制約は $\lfloor (\sum B)/2 \rfloor$ である。これらをまとめると答えは $min(\sum A, \sum C, \lfloor (\sum B)/2 \rfloor)$ である。
+$B$ のことはいったん忘れて、Div.1に出せる問題数の上限は $\sum A$ 、Div.2に出せる問題数の上限は $\sum C$ である。その上で $B$ の制約は $\lfloor (\sum B)/2 \rfloor$ である。これらをまとめると答えは、置き換え後の $min(\sum A, \sum C, \lfloor (\sum B)/2 \rfloor)$ である。
 
 ### ARC 201-C
 
