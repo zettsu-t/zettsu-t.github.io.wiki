@@ -1571,6 +1571,19 @@ Min rankを求める。
 
 組の数が答えである。
 
+### ABC 399-F
+
+コードは[こちら](https://atcoder.jp/contests/abc399/submissions/68401696)
+
+${(a + b)}^{K} = \sum_{i=0}^{K} {K \choose i} a^{i} b^{K-i} = \sum_{i=0}^{K} (K!/i!(K-i)!) \times a^{i} b^{K-i}$ を使う。 $K \leq 10$ なので ${K \choose i}$ は前計算しておく。
+
+雑な定義だが $DP[i][j]$ を $A_{..i}$ まで連続で使ったときの $j$ 乗の和とする。
+
+- $DP[1][j] = (A_1)^j$ とする
+- $DP[i][j] = (A_i)^j + \sum_{k=0}^{j} {j \choose k} {A_i}^{k} {DP[i-1][j-k]}^{j-k}$ とする。前半は $A_{1..(i-1)}$ を使わない場合、後半は使う場合に対応する。
+
+$DP[][K]$ の和が答えである。
+
 ### ABC 400-A
 
 バチャではなく、一問ずつ解いた。
