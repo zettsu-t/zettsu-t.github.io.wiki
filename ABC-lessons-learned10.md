@@ -1292,11 +1292,11 @@ C++で3370 msecもかかる。
 
 コードは[こちら](https://atcoder.jp/contests/abc419/submissions/68582838)
 
-問題を誤読し、全員の移動回数を1ノルムで求めるのかと思ったら全然違った。
+問題を誤読し、全員の移動回数の和を1ノルムで求めるのかと思ったら全然違った。中央値には違いなかったが。
 
-行について、 $A = max(R) - min(R)$ として、 $min(R) + \lfloor A/2 \rfloor$ または $min(R) + \lceil A/2 \rceil$ に集まることになる。この移動回数は $min(\lfloor A/2 \rfloor, \lceil A/2 \rceil)$ である。列についても同様であり、列移動は行移動とは独立に行うことができる。
+行について、 $D = max(R) - min(R)$ として、少なくとも $\lceil D/2 \rceil$ 寄れば一か所に集まることができる。列についても同様であり、列移動は行移動とは独立に行うことができる。
 
-よって答えは、 $min(\lfloor (max(R) - min(R) / 2) \rfloor, \lceil (max(R) - min(R)) / 2 \rceil\lfloor (max(C) - min(C)) / 2 \rfloor, \lceil (max(C) - min(C)) / 2 \rceil)$ である
+よって答えは、 $max(\lceil (max(R) - min(R)) / 2 \rceil, \lceil (max(C) - min(C)) / 2 \rceil)$ である。もっとすっきり実装すると [こう](https://atcoder.jp/contests/abc419/submissions/68583255) なる。
 
 ### ABC 419-D
 
@@ -1304,7 +1304,7 @@ C++で3370 msecもかかる。
 
 C問題よりずっと簡単だった。
 
-$M = 0$ なら答えは $S$ である。 $V[i=1..(N+1)]$ について、 $V[i] = 1$ なら、 $V$ の $i$ 文字目以降は、 $S$ ではなく $T$ を読むとする。
+$M = 0$ なら答えは $S$ である。 $V[i=1..(N+1)]$ について、 $V[i] mod 2 = 1$ なら、 $V$ の $i$ 文字目以降は、 $S$ ではなく $T$ を読むとする。
 
 $(L,R)$ についていもす法して、 $V[L]$ に1足し、 $V[R+1]$ から1引く。
 
