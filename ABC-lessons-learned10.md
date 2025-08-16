@@ -1275,3 +1275,37 @@ C++で3370 msecもかかる。
 
 - $|u| = |v|$
 - $|P_{u0}-P_{v0}| = |P_{u1}-P_{v1}| \lor |P_{u0}-P_{v1}| = |P_{u1}-P_{v0}|$
+
+### ABC 419-A
+
+コードは[こちら](https://atcoder.jp/contests/abc419/submissions/68582756)
+
+あらかじめ連想配列というか辞書を作る。
+
+### ABC 419-B
+
+コードは[こちら](https://atcoder.jp/contests/abc419/submissions/68582770)
+
+昇順の優先度キューに入れる。
+
+### ABC 419-C
+
+コードは[こちら](https://atcoder.jp/contests/abc419/submissions/68582838)
+
+問題を誤読し、全員の移動回数を1ノルムで求めるのかと思ったら全然違った。
+
+行について、 $A = max(R) - min(R)$ として、 $min(R) + \lfloor A/2 \rfloor$ または $min(R) + \lceil A/2 \rceil$ に集まることになる。この移動回数は $min(\lfloor A/2 \rfloor, \lceil A/2 \rceil)$ である。列についても同様であり、列移動は行移動とは独立に行うことができる。
+
+よって答えは、 $min(\lfloor (max(R) - min(R) / 2) \rfloor, \lceil (max(R) - min(R)) / 2 \rceil\lfloor (max(C) - min(C)) / 2 \rfloor, \lceil (max(C) - min(C)) / 2 \rceil)$ である
+
+### ABC 419-D
+
+コードは[こちら](https://atcoder.jp/contests/abc419/submissions/68582881)
+
+C問題よりずっと簡単だった。
+
+$M = 0$ なら答えは $S$ である。 $V[i=1..(N+1)]$ について、 $V[i] = 1$ なら、 $V$ の $i$ 文字目以降は、 $S$ ではなく $T$ を読むとする。
+
+$(L,R)$ についていもす法して、 $V[L]$ に1足し、 $V[R+1]$ から1引く。
+
+$V[i]$ の累積和 $C[i]$ を求める。答えの $i$ 文字目は、 $C[i] mod 2 = 0$ なら $S[i]$ であり、そうでなければ $T[i]$ である。
