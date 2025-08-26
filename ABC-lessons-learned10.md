@@ -1176,6 +1176,45 @@ $S$ の各文字 $d$ をスキャンし、 $d$ を出力し、 $d = c$ ならも
 - $j = S$ または $j = T$ なら答えは1である
 - 往復で $C = D(S,j) + D(T,j) - D(S,T)$ だけ寄り道することができる。特に $j$ が $D(S,T)$ となる最短経路上なら $C = 0$ である。寄り道上にある点は題意を満たし、寄り道の両端の点を含むので答えは $1 + C / 2$ である。
 
+### CodeQUEEN 2024 決勝-A
+
+コードは[こちら](https://atcoder.jp/contests/codequeen2024-final-N9tn8QqD/submissions/56430445)
+
+if文で判定する。
+
+### CodeQUEEN 2024 決勝-B
+
+コードは[こちら](https://atcoder.jp/contests/codequeen2024-final-N9tn8QqD/submissions/56430561)
+
+連想配列を作る。
+
+### CodeQUEEN 2024 決勝-C
+
+コードは[こちら](https://atcoder.jp/contests/codequeen2024-final-N9tn8QqD/submissions/56431004)
+
+$DP[i][j]$ を、時刻 $i$ までに $j$ 回乗ったときに濡れた量とする。初期値を $DP[][] = \infty$ ,  $DP[][0] = 0$ とする。 $DP[i=0..(N-T)][]$ を以下のように更新する。
+
+- 時刻 $i$ に乗ったときは、 $DP[i+T][j+1] = min(DP[i+T][j+1], DP[i][j] + \sum_i^{i+T-1} P_i)$ 。 $\sum$ の部分は累積和を求めておく。
+- 時刻 $i$ に乗らなかったときは、 $DP[i+T][j] = min(DP[i+T][j], DP[i][j])$
+
+答えは $min(DP[][K])$ である。
+
+### CodeQUEEN 2024 決勝-D
+
+コードは[こちら](https://atcoder.jp/contests/codequeen2024-final-N9tn8QqD/submissions/56436993)
+
+ダイクストラ法っぽいが、TLEを連発した。
+
+イベントを早い順に並べ替え、 $i$ 番目のイベントは時刻 $t_i$ に地点 $c_i$ ですると決める。便宜上、時刻0分にイベント0を地点1で開催するとする。
+
+$DP[i=0..K][j=1..N]$ を、 $i$ 番目に早いイベントが終わった時点で、地点 $j$ にいるときの時刻とする。
+
+初期値を $DP[][] = \infty$ 。あるイベント $i=0..N$ について、イベント終了直後に動き出したときの移動先を考える。 $DP[i][c_i] = t_i$ を起点としてダイクストラ法で探索すると、任意の頂点 $DP[i][]$ について最短でたどり着く時刻が分かる。
+
+すべてのイベントの組 $(from,to)$ について、イベント $from$ が終わった後にイベント $to$ を見られるか判定する。見られるのは $from = to \lor DP[from][c_{to}] \leq t_{to}$ である。見られるときは $from$ から $to$ に有効グラフ $G$ の辺を張る。
+
+$G$ について、地点1からの最長距離を求めると答えになる。ここでTLEした可能性がある。
+
 ### CodeQUEEN 2025 決勝-A
 
 コードは[こちら](https://atcoder.jp/contests/codequeen2025-final-Public/submissions/68236168)
@@ -1394,5 +1433,7 @@ $1..N$ 人目に対する得票を数え、少数派にそれぞれ1足せばよ
 - クエリ3は、 $B[L[v]]$ が正の数なら `Yes` 、0なら `No` である。
 
 ### ABC 420-G
+
+コードは[こちら](https://atcoder.jp/contests/abc420/submissions/68826175)
 
 ABC 420-Gは、両辺を二乗した後の式変形が分からず、 $\sqrt{X}$ の範囲で尺取り法したらWAの山が返ってきてお手上げだった。
