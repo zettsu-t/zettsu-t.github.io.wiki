@@ -1491,3 +1491,30 @@ $S, T$ の動きの差 $V$ についてランレングス圧縮する。ここ�
   - $r = 0$ のとき、 $C_e - C_d$ が $c$ の倍数なら、二人は1回同じ位置に居る
   - $c = 0$ のとき、 $R_e - R_d$ が $r$ の倍数なら、二人は1回同じ位置に居る
   - そうでなければ、 $C_d + c(-R_d / r) = 0$ のとき、二人は1回同じ位置に居る
+
+### ABC 421-F
+
+コードは[こちら](https://atcoder.jp/contests/abc421/submissions/68967459)
+
+遅延セグ木という言葉がちらっと見えてしまったので、純粋な自力ACかというと割引が要る。でもまあ自力AC扱いしておく。
+
+クエリを先読みする。クエリ2は削除しないことにして、クエリ1について $x$ が最終的に置かれる位置を確定する。これは `boost::multi_index_container` で `std::set` 兼 `set::list` を作ればよい。
+
+```cpp
+using SetAndList = boost::multi_index_container <
+    Num,
+    boost::multi_index::indexed_by <
+        boost::multi_index::ordered_unique <
+            boost::multi_index::tag<order>,
+            boost::multi_index::identity<Num>
+            >,
+        boost::multi_index::sequenced <boost::multi_index::tag<seq>>
+        >>;
+```
+
+リストを先頭からなぞって、最終的に $x$ は $P[x]$ に置くものとする。先読みしたクエリを再生する。遅延セグメント木 $T$ で、区間和、区間更新を行う。
+
+- クエリ1は、 $T[P[x]] = x$ とする
+- クエリ2は、 $L = P[x]$, $R = P[x]$ として、 $T[(L+1)..(R-1)]$ の区間和を出力する ($L > R$ なら $L,R$ を入れ替える)。その後、 $T[(L+1)..(R-1)]$ を0に更新する。
+
+`boost::multi_index_container` を使っても1018 msecで間に合う。
