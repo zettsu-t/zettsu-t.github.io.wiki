@@ -1518,3 +1518,36 @@ using SetAndList = boost::multi_index_container <
 - クエリ2は、 $L = P[x]$, $R = P[x]$ として、 $T[(L+1)..(R-1)]$ の区間和を出力する ($L > R$ なら $L,R$ を入れ替える)。その後、 $T[(L+1)..(R-1)]$ を0に更新する。
 
 `boost::multi_index_container` を使っても1018 msecで間に合う。
+
+### ABC 422-A
+
+コードは[こちら](https://atcoder.jp/contests/abc422/submissions/69142985)
+
+問題文通り桁繰り上がりをする。
+
+### ABC 422-B
+
+コードは[こちら](https://atcoder.jp/contests/abc422/submissions/69143121)
+
+端に注意して、問題文通り実装する。
+
+### ABC 422-C
+
+コードは[こちら](https://atcoder.jp/contests/abc422/submissions/69143402)
+
+ARC 201-Aの屈辱を思い出し、同様に解いたら間違えた。 $r = min(a,c)$ , $min(r, (a-r) + b + (c-r))$ はWAの山が返ってくる。二分探索するのが正しい。
+
+### ABC 422-D
+
+コードは[こちら](https://atcoder.jp/contests/abc422/submissions/69144414)
+
+$W = 2^N$ とする。 $B$ の成分として、少なくとも $D = \lfloor K/W \rfloor$ にして、 $R = K - DW$ を1ずつ $B$ の要素に付け加える。どこに付け加えるのが最適なのか考える。
+
+$W$ の左右に割り当て、左右の左右に割り当て、というのを繰り返すと最適である。例えば $W = 8$ なら、0-based indexing で `
+0 4 2 6 1 5 3 7` である。この配列は、マージソートの要領で作ることができる。
+
+- 初期行列を $P$ とする
+- $P$ と $P+|P|$ をzipして、新たな $P$ を作る
+- これを $N$ 回繰り返すと $W = 2^N$ になる
+
+このようにした求めた $P$ の先頭 $i=1..R$ 番目の位置 $P[i]$ について、 $B[P[i]]$ に1足す。
