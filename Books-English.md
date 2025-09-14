@@ -37,6 +37,7 @@
 |Cloud Native Architectures: Design high-availability and cost-effective applications for the cloud|Tom Laszewski, Kamal Arora, Erik Farr, Piyum Zonooz|2018|Packt|
 |Learning Domain-Driven Design|Vlad Khononov|2021|O'Reilly Media|
 |The Design of Web APIs|Arnaud Lauret|2019|Manning|
+|API Design Patterns|JJ Geewax|2021|Manning|
 
 ## Programming languages
 

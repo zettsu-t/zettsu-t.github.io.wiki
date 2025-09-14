@@ -1552,6 +1552,8 @@ $W$ の左右に割り当て、左右の左右に割り当て、というのを�
 
 このようにした求めた $P$ の先頭 $i=1..R$ 番目の位置 $P[i]$ について、 $B[P[i]]$ に1足す。
 
+上記は葉から構築したが、根から構築することも [できる](https://atcoder.jp/contests/abc422/submissions/69269943) 。区間 $[L,L+W)$ に $R$ 個の要素を置くとき、左側 $[L,L+W/2)$ に $\lceil W/2 \rceil$ 個、右側 $[L+W/2,L+W)$ に $\lfloor W/2 \rfloor$ 個置けばよい。
+
 ### ABC 422-E
 
 コードは[こちら](https://atcoder.jp/contests/abc422/submissions/69166451)
