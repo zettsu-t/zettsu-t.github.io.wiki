@@ -1,6 +1,6 @@
 # AtCoder Regular Contest lessons learned 4
 
-ARC Div.2にratedで参加しています。ARC 198,206で緑に落ちました。
+ARC Div.2にratedで参加しています。ARC 198,206で緑に落ち、ABC 410,425で水色に戻った。
 
 ## ARC 185-198
 
