@@ -1,10 +1,12 @@
-# AtCoder Beginner Contest lessons learned (最新まで)
+# AtCoder Beginner Contest lessons learned (ABC 428まで)
 
 コンテストに参加した教訓をまとめていきます。
 
 [トップページへ](ABC-lessons-learned)
 [ABC 参加記へ](ABC-lessons-learned9)
 [ARC 参加記へ](ARC-lessons-learned4)
+
+## ABC 401-410
 
 ### ABC 401-A
 
@@ -726,6 +728,8 @@ $DP[T][]$ が $M$ 以下なら、モンスター $T$ までを倒せる。そう
 
 TLE解しか思いつかなかった。 `#=1`, `.=-1` の二次元累積和をそのまま計算すると $O(H^2W^2)$ になる。
 
+## ABC 411-420
+
 ### ABC 411-A
 
 コードは[こちら](https://atcoder.jp/contests/abc411/submissions/67064266)
@@ -1437,6 +1441,8 @@ $1..N$ 人目に対する得票を数え、少数派にそれぞれ1足せばよ
 コードは[こちら](https://atcoder.jp/contests/abc420/submissions/68826175)
 
 ABC 420-Gは、両辺を二乗した後の式変形が分からず、 $\sqrt{X}$ の範囲で尺取り法したらWAの山が返ってきてお手上げだった。
+
+## ABC 421-428
 
 ### ABC 421-A
 
