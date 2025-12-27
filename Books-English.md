@@ -64,6 +64,7 @@
 |The Ruby Programming Language: Everything You Need to Know|David Flanagan and Yukihiro Matsumoto|2008|O'Reilly Media|
 |Effective Ruby: 48 Specific Ways to Write Better Ruby|PeterJ.Jones|2014|Addison-Wesley Professional|
 |Metaprogramming Ruby 2: Program Like the Ruby Pros|Paolo Perrotta|2014|Pragmatic Bookshelf|
+|JavaScript: The Definitive Guide, 7th Edition|David Flanagan|2020|O'Reilly Media|
 |Learning TypeScript|Josh Goldberg|2022|O'Reilly Media|
 |Learn You a Haskell for Great Good!: A Beginner's Guide|Miran Lipovača|2011|No Starch Press|
 |R for Marketing Research and Analytics|Christopher N. Chapman and Elea McDonnell Feit|2015|Springer|
