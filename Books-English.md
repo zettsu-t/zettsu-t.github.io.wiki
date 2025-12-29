@@ -66,6 +66,7 @@
 |Metaprogramming Ruby 2: Program Like the Ruby Pros|Paolo Perrotta|2014|Pragmatic Bookshelf|
 |JavaScript: The Definitive Guide, 7th Edition|David Flanagan|2020|O'Reilly Media|
 |Learning TypeScript|Josh Goldberg|2022|O'Reilly Media|
+|Effective TypeScript, 2nd Edition|Dan Vanderkam|2024|O'Reilly Media|
 |Learn You a Haskell for Great Good!: A Beginner's Guide|Miran Lipovača|2011|No Starch Press|
 |R for Marketing Research and Analytics|Christopher N. Chapman and Elea McDonnell Feit|2015|Springer|
 |R for Everyone: Advanced Analytics and Graphics, 2nd Edition|Jared P. Lander|2017|Addison-Wesley Professional|
