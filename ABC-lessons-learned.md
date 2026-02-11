@@ -956,6 +956,34 @@ const std::vector<Num> input {3,3,3,3,3};
 const auto rle = Rle(input);
 ```
 
+センチネルをある数と指定できるなら、このように簡潔に実装できる。
+
+```cpp
+namespace {
+    using Num = long long int;
+}
+
+std::vector<std::pair<Num,Num>> rle_func(const std::vector<Num>& vs) {
+    Num prev = std::numeric_limits<Num>::min();
+    Num len {0};
+    std::vector<std::pair<Num,Num>> runs;
+
+    for(const auto& v : vs) {
+        if (prev != v){
+            if (len > 0) {
+                runs.emplace_back(prev, len);
+            }
+            prev = v;
+            len = 0;
+        }
+        ++len;
+    }
+
+    runs.emplace_back(prev, len);
+    return runs;
+}
+```
+
 ### 二分探索
 
 整数の二分探索は、 $left$ が条件を満たす最大値、 $right$ が条件を満たさない最小値、が最終状態になるよう実装する。以下の方法なら $(right + left) / 2 = left$ でも正しく動く。これを誤ると区間が1または2から小さくならず無限ループに陥る。詳しくは[解説](https://atcoder.jp/contests/abc192/editorial/782)を参照すること。
@@ -1337,6 +1365,31 @@ void compress(Vec& v) {
     for(auto&& x : v) {
         x = std::ranges::lower_bound(sorted, x) - sorted.begin();
     }
+}
+```
+
+あるいはランレングス圧縮と同様に、一度 `std::vector` にする。
+
+```cpp
+namespace {
+    using Num = long long int;
+}
+
+std::map<Num,Num> dense_rank(std::vector<Num>& vs) {
+    std::sort(vs.begin(), vs.end());
+    std::map<Num,Num> tbl;
+    Num prev = std::numeric_limits<Num>::min();
+    Num serial {0};
+
+    for(const auto& v : vs) {
+        if (v != prev) {
+            tbl[v] = serial;
+            ++serial;
+        }
+        prev = v;
+    }
+
+    return tbl;
 }
 ```
 
