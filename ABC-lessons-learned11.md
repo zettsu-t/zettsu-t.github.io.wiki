@@ -1656,3 +1656,174 @@ $(x,y)$ を $(0..M-1,0..M-1)$ まで総当たりする。始めは値 $Z = Ax + 
 BFSの実装がどうしても合わず、公式解説通りに実装すると [こう](https://atcoder.jp/contests/abc446/submissions/73520722) なる。
 
 ダブリングで解くことも [できる](https://atcoder.jp/contests/abc446/submissions/73520862) 。
+
+### ABC 446-F
+
+コードは[こちら](https://atcoder.jp/contests/abc446/submissions/73747759)
+
+解説を見るまで全く分からなかった。
+
+### AWC 0014-E
+
+区間加算、区間和の解法が分からなかった。
+
+遅延セグメント木の場合、ノードに幅を持たせることが重要である。素の値だけあって幅が無いと上手くいかない。
+
+```cpp
+struct Node {
+    Num value {0};
+    Num width {0};
+};
+
+using Op = Num;
+
+Node func_operate(Node a, Node b) {
+    const Node c {a.value + b.value, a.width + b.width};
+    return c;
+}
+
+Node func_unit() {
+    const Node node {0, 0};
+    return node;
+}
+
+Node func_map(Op a, Node b) {
+    const Node node {b.value + a * b.width, b.width};
+    return node;
+}
+
+Op func_compose(Op a, Op b) {
+    return a + b;
+}
+
+Op func_id() {
+    const Op op {0};
+    return op;
+}
+
+atcoder::lazy_segtree<Node, func_operate, func_unit, Op, func_map, func_compose, func_id> tree(n);
+const auto nd = tree.prod(l, r);
+tree.apply(l, r, v);
+```
+
+Fenwick Tree 2本の場合、累積和を上手く分解する。0-based indexingで考える。
+
+- 素の値 $V[0..N]$ を、差分系列 $D[0..N]$ にする。 $D[0] = V[0]$ , $D[i] = V[i] - V[i-1]$ である
+- 素の値は差分から、 $V[i] = \sum_{j=0}^i D[i]$ である。これをFenwick Tree $TD$ で管理する。ここでFenwick Treeは半開区間 $TD[i] = [0, i)$ の和を返すものとする。
+- 累積和の元になるの差分系列として、 $U[i] = (i + 1) \times D[i]$ を作る。累積和の都合上、添え字が一つずれている。これをFenwick Tree $TU$ で管理する
+
+半開区間 $[0,i)$ の和 $S[i]$ は、 $\sum_{j=0}^{i-1} = \sum_{j=0}^{i-1} ((i + 1) \times U[i]) - \sum_{j=0}^{i-1} D[i] = i \times TU[i] - TD[i]$ である。累積和の都合上、添え字が一つずれている。よって半開区間 $[L,R)$ の和は、 $S[R] - S[L]$ である。
+
+半開区間 $[L,R)$ に一律 $V$ を加算する処理を、以下のように行う。いもす法である。
+
+- $TD[L]$ に $V$ を足す
+- $TD[R]$ に $-V$ を足す
+- $TU[L]$ に $LV$ を足す
+- $TU[R]$ に $-RV$ を足す
+
+```cpp
+void solve(std::istream& is, std::ostream& os) {
+    Num n, q;
+    is >> n >> q;
+
+    atcoder::fenwick_tree<Num> diffs(n+1);
+    atcoder::fenwick_tree<Num> accums(n+1);
+
+    Vec va(n);
+    for(auto&& a : va) {
+        is >> a;
+    }
+
+    diffs.add(0, va.at(0));
+    for(Num i{1}; i<n; ++i) {
+        const auto d = va.at(i) - va.at(i-1);
+        diffs.add(i, d);
+        accums.add(i, d * i);
+    }
+
+    while(q-- > 0) {
+        Num cmd;
+        is >> cmd;
+
+        if (cmd == 1) {
+            Num l, r;
+            Num v;
+            is >> l >> r >> v;
+            --l;
+            diffs.add(l, v);
+            diffs.add(r, -v);
+            accums.add(l, l * v);
+            accums.add(r, -r * v);
+        } else if (cmd == 2) {
+            Num l, r;
+            is >> l >> r;
+            --l;
+            const auto ans = (r * diffs.sum(0, r) - accums.sum(0, r)) - (l * diffs.sum(0, l) - accums.sum(0, l));
+            os << ans << "\n";
+        }
+    }
+}
+```
+
+### AWC 0015-E
+
+コードは[こちら](https://atcoder.jp/contests/awc0015/submissions/73666047)
+
+`std::set` をマージテクしてもTLEする。BITで解ける。Mo's algorithmは実装が合わない。
+
+### ABC 447-A
+
+ついに7連敗を止めた。D問題よりE問題の方が簡単だった。
+
+コードは[こちら](https://atcoder.jp/contests/abc447/submissions/73673277)
+
+題意を理解するのが大変だった。席を一つ飛ばしにするなら、最大 $\lceil N/2 \rceil$ 人座れる。
+
+### ABC 447-B
+
+コードは[こちら](https://atcoder.jp/contests/abc447/submissions/73677834)
+
+文字 $C_i$ の出現回数が $K_i$ 回ということを調べる。 $S$ の先頭から、 $K_i$ が $max(K)$ 回以外の文字 $C_i$ を連結する。
+
+### ABC 447-C
+
+コードは[こちら](https://atcoder.jp/contests/abc447/submissions/73686264)
+
+今日はC問題が順調だった。D問題は異常に時間が掛かったが。
+
+`A` を抜いた $S,T$ が一致しなければ答えは `-1` である。
+
+$S,T$ それぞれの `A` 以外の前後に `A` が何個あるかをランレングス圧縮する。これを $RS, RT$ とする。 $RS, RT$ の長さ $L$ は、 $S,T$ の `A` 以外の文字数+1である。答えはこれらの差分 $\sum_{i} |RS_i - RT_i|$ である。
+
+$S,T$ それぞれの末尾にセンチネル `?` を加えると、最後のランを見落とさない。
+
+### ABC 447-D
+
+コードは[こちら](https://atcoder.jp/contests/abc447/submissions/73704475)
+
+過去問で何度見た、ルーレットのリールを止める問題だと思って `std::vector<vector<int>>` を `std::lower_bound` で求めたら全然答えが合わず、20分以上経ってようやく嘘解法だと気が付いた。いったい何をしていたのだろう。
+
+`A,B,C` の出現位置を `std::set` に入れるこれらを $S_A, S_B, S_C$ とする。以下、操作ができなくなるまで繰り返す。
+
+- $S_A$ が空でなければ、先頭の値を $L$ とする。なければ操作を打ち切る。あれば、 $S_A$ から $L$ を取り除く。
+- $S_B$ が空でなければ、 $L$ より大きい最小の値を $M$ とする。なければ操作を打ち切る。あれば、 $S_B$ から $M$ を取り除く。
+- $S_C$ が空でなければ、 $M$ より大きい最小の値を $R$ とする。なければ操作を打ち切る。あれば、 $S_C$ から $R$ を取り除く。
+- 答えを1増やす
+
+### ABC 447-E
+
+コードは[こちら](https://atcoder.jp/contests/abc447/submissions/73709958)
+
+D問題よりずっと簡単だった。問題文を一読してクラスカル法とすぐ分かった。
+
+枝 $i$ の $U,V$ をコストの大きい順つまり $N..1$ の順に見る。可能な限り union-find木で連結し、連結できなければコストにする。
+
+- $U,V$ が同一連結成分にあれば何もしない。 $U,V$ を連結したことにして、削除コストを払わない。
+- $U,V$ が連結成分に無く、連結成分数が2より大きければ $U,V$ を連結する。削除コストを払わない。
+- $U,V$ が連結成分に無く、連結成分数が2以下なら $U,V$ を連結しない。このときは削除コスト $2^i$ を払う
+
+$2^i > \sum_{j=0}^{i-1}$ なので、枝 $i$ を削除するコストは、 $i > j$ であるすべての枝を削除するコストより高い。よって、コストの高い枝を削除せず積極的に連結するgreedyで解ける。
+
+### ABC 447-F
+
+ムカデのパーツらしい頂点をつなげて木を作り、それぞれの木の直径のうち最長のものを答える。葉の次数が3以上、葉以外の次数が4以上の頂点からなる部分木を求めればいい。この方針は公式解説通りであり、入力例は通るがWAが大量に返る。
