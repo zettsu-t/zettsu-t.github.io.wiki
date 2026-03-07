@@ -1870,11 +1870,29 @@ DFSで持つのは、これまで見た重複あり数値 `std::multiset<Num>` �
 
 `11..1` は、漸化式 $A_{i+1} = 10 A_i + c$ で求まる。
 
-$\begin{pmatrix} A_{i+1} \\ 1 \end{pmatrix} = \begin{pmatrix} 10 & c \\ 0 & 1 \end{pmatrix} \begin{pmatrix} A_i \\ 1 \end{pmatrix}$
+$$
+\begin{pmatrix}
+A_{i+1} \\
+1 \end{pmatrix}
+= \begin{pmatrix}
+10 & c \\
+0 & 1 \end{pmatrix}
+\begin{pmatrix} A_i \\
+1 \end{pmatrix}
+$$
 
 から、
 
-$\begin{pmatrix} A_{i} \\ 1 \end{pmatrix} = {\begin{pmatrix} 10 & c \\ 0 & 1 \end{pmatrix}}^i \begin{pmatrix} 0 \\ 1 \end{pmatrix}$
+$$
+\begin{pmatrix}
+A_{i} \\
+1 \end{pmatrix}
+= {\begin{pmatrix}
+10 & c \\
+0 & 1 \end{pmatrix}}^i
+\begin{pmatrix} 0 \\
+1 \end{pmatrix}
+$$
 
 であり、行列の累乗をダブリングして、1行2列目の成分が $A_i$ である。
 
