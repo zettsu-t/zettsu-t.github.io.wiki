@@ -518,6 +518,14 @@ Num power(Num base, Num index, Num mod) {
 
 ある条件の下で、 $a^{b^c} mod M = a^{b^c mod (M-1)} mod M$ になる。
 
+### floor(A/B) mod M
+
+$A,B,M$ が正の整数の時、 $\lfloor A/B \rfloor mod M$ を求める。$A$ は巨大な数、 $B$ は素数とは限らない、 $M$ は素数とする。こちらの [説明](https://x.com/tau0529/status/2030287155697004671) を参考にした。
+
+$D = BM$ とする。 $A = SD + R , 0 \leq R < D$ と表現できる。
+
+$A/B = SD/B + R/B = SBM/B + R/B = SM + R/B$ と表現できる。 $A/B = SM + R/B$ を $M$ で割った余りは、 $A/B \equiv R/B mod M$ である。よって $A$ を何らかの方法で構築するときに、 $A mod BM$ を取りながら計算して、 $B$ で割って、 $M$ で割った余りを求めればよい。
+
 ### 2のべき乗のべき乗
 
 2のべき乗と、2のべき乗のべき乗 2, 4, 16, 256,... を求める。まずRとgmpパッケージで求める。
