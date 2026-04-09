@@ -431,6 +431,34 @@ README.mdの手順書を覚えるのはめんどくさいので、すべて `mak
 
 いずれもClaude Codeに叩き台を作らせて、人間がレビューして納得した内容をGitリポジトリで管理する。プロジェクトが進行すると様々な課題が出て解決策が出るので、そのたびに規約を追記・修正する。そのためにも規約をGitで管理する。
 
+#### よい要求が満たす性質
+
+よい要求(requirements) が満たす性質を、Claudeが表にまとめたのでここに記す。IEEE 29148:2018 が有名だが、他にもよく挙がる性質がある。これらを満たすように、やりたいことを文章にまとめる。
+
+|性質|個別要求|要求セット|説明|
+|:---|:------:|:--------:|:---|
+|Correct|+||本当にやりたいことを正確に述べている|
+|Unambiguous|+||曖昧ではない|
+|Singular / Atomic|+||一つの要求に複数の事柄を混ぜていない|
+|Measurable|+||測定可能である|
+|Necessary|+||実現する必要がある|
+|Implementation-free|+||何をしたいかは手段と分離されている|
+|Conforming|+||プロジェクト規約に沿っている|
+|Consistent||+|要求セットに矛盾がない|
+|Complete||+|必要なものが全部揃っている|
+|Bounded / Scoped||+|スコープが有界である|
+|Prioritized / Ranked||+|優先順位がついている|
+|Modifiable||+|変更可能である|
+|Affordable||+|予算・人員の制約内に収まる|
+|Traceable|+|+|要求がどこから来たか分かる|
+|Understandable|+|+|理解できる|
+|Verifiable|+|+|仕様に対して正しいか検証できる|
+|Testable|+|+|実装に対してテストできる|
+|Current / Up-to-date|+|+|更新されている|
+|Feasible|+|+|技術的・物理的に実現できる|
+
+Implementation-free つまり、手段と目的を混ぜない、ということは忘れやすいので注意する。
+
 #### コーディング規約
 
 コードそのものはどれほど読みにくくても実行できる。しかし読みにくいコードは人間が読めないので保守できない。今書いたコードを、将来他人あるいは物覚えの悪い自分が保守できるように、コーディング規約を設ける。コーディング規約に従っているかどうかは、機械的に判定する仕組みを導入する。
@@ -816,6 +844,8 @@ Claude Codeを活用するには、ガードレールを上手く敷くことが
 |書名|著者|発行年|出版社/リンク|
 |:---|:---|:---|:---|
 |システム構築の上流工程強化(要件定義・システム再構築・非機能要求グレード)関連情報|独立行政法人情報処理推進機構|-|[IPA](https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/index.html)|
+|ISO/IEC/IEEE 29148:2018|IEEE/ISO/IEC|-|[IEEE Xplore](https://ieeexplore.ieee.org/document/8559686)|
+|CPRE Foundation Level Syllabus|IREB|-|[IREB](https://www.ireb.org/)|
 |改訂2版 わかばちゃんと学ぶ Git使い方入門|湊川あい 著, DQNEO 監修|2021/06|C&R研究所|
 |マンガでわかるDocker|湊川あい 著|2018/04|[購入サイト](https://note.com/llminatoll/n/n4f419db0effc)|
 |Docker実践ガイド第2版|古賀政純 著|2019/02|インプレス|
