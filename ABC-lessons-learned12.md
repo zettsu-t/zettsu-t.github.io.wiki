@@ -785,7 +785,7 @@ $u,v$ をマージし、新たな代表元を $L$ とする。 $L \ne Lv$ なら
 
 最後に答え $A$ に $|B[L]| - |B[Lu]| - |B[Lv]|$ を加えて更新する。
 
-### ABC 451-A
+### ABC 452-A
 
 コンテストを休んで翌日解いた。
 
@@ -793,13 +793,13 @@ $u,v$ をマージし、新たな代表元を $L$ とする。 $L \ne Lv$ なら
 
 `const std::vector<std::pair<Num,Num>> vs {{1,7}, {3,3}, {5,5}, {7,7}, {9,9}};` に含まれるかどうか調べる。
 
-### ABC 451-B
+### ABC 452-B
 
 コードは[こちら](https://atcoder.jp/contests/abc452/submissions/74700764)
 
 上下の端は `#####`  , それ以外は `#...#` を出力する。
 
-### ABC 451-C
+### ABC 452-C
 
 コードは[こちら](https://atcoder.jp/contests/abc452/submissions/74701100)
 
@@ -809,7 +809,7 @@ $|S_i| \ne N$ なら答えは `No` である。以下 $|S_i| = N$ とする。
 
 肋骨と脊椎が同じ文字列でも構わないことに注意する。 $S$ の $j$ 文字目を $X_j$ とする。 $T[A_i]T[B_i][X_j] > 0$ なら 条件 $(A_i,B_i)$ を満たす。すべての条件を満たすなら `Yes` , 満たさない条件があれば `No` である。
 
-### ABC 451-D
+### ABC 452-D
 
 コードは[こちら](https://atcoder.jp/contests/abc452/submissions/74703800)
 
@@ -819,10 +819,38 @@ $|S_i| \ne N$ なら答えは `No` である。以下 $|S_i| = N$ とする。
 
 $L$ を固定すれば、 $C = T_{1..|T|}$ 文字目の位置を二分探索で求めればいい。 $L$ を全列挙して答えを足す。
 
-### ABC 451-E
+### ABC 452-E
 
 コードは[こちら](https://atcoder.jp/contests/abc452/submissions/74702690)
 
 $A_0 = 0$ として、 $A_i$ の累積和を $S_i = \sum_{j=1}^i A_i$ , $i \times A_i$ の総和を $C = \sum_{j=1}^N i \times A_i$ とする。
 
 $\sum_{i=1}^N i \times A_i \sum_{j=1}^M B_i$ と式変形し、 $j$ ごとに区切る。半開区間 $[jk,j(k+1))$ について、 $k \times \sum_{i=jk}^{j(k+1)-1} A_i = k(S_{jk} - S_{j(k+1)-1})$ を $C$ から引けばよい。
+
+### ABC 453-A
+
+コンテストを休んで数日後に解いた。
+
+コードは[こちら](https://atcoder.jp/contests/abc453/submissions/74961315)
+
+$S$ を反転して、末尾から連続する `o` を除いて、 $S$ を反転して出力する。
+
+### ABC 453-B
+
+コードは[こちら](https://atcoder.jp/contests/abc453/submissions/74961548)
+
+$(index, value)$ の列を答え $S$ として保持する。初期要素は $(0,A_0)$ である。 $i=1..T$ について、 $S$ の末尾の要素 $(last, A_{last})$ について、 $|A_{last} - A_i| \geq X$ なら、 $S$ の末尾に $(i,A_i)$ を追加する。
+
+### ABC 453-C
+
+コードは[こちら](https://atcoder.jp/contests/abc453/submissions/74962072)
+
+座標をすべて2倍する。総当たりしても $O(N2^N)$ である。しかし移動前後の座標 $P,Q$ が0をまたいだかどうかを、 $PQ < 0$ で判定すると、int64ではオーバーフローする。int128にするか、符号判定を [条件文にする](https://atcoder.jp/contests/abc453/submissions/74962256) 。
+
+### ABC 453-D
+
+コードは[こちら](https://atcoder.jp/contests/abc453/submissions/74969025)
+
+座標と方向という超頂点を作ってBFSかDFSするだけ、と分かったのに解けなかった。解説はまさにBFSかDFSである。
+
+DFSは一度探索した超頂点は二度訪れなくていい。このことが分からなかったが、要するに迷路の行き詰まりである。
