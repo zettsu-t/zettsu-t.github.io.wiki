@@ -96,6 +96,7 @@
 |Test Driven Development for Embedded C|James W. Grenning|2011|Pragmatic Bookshelf|
 |Testing Computer Software 2nd Edition|Cem Kaner, Hung Quoc Nguyen, and Jack Falk|1993|Coriolis Group|
 |Software Testing Techniques|Boris Beizer|1990|Van Nostrand Reinhold|
+|Effective Software Testing|Mauricio Aniche|2022|Manning|
 |Refactoring: Improving the Design of Existing Code|Martin Fowler|1999|Addison-Wesley Professional|
 |Working Effectively with Legacy Code|Michael C. Feathers|2004|Prentice Hall|
 |Peer Reviews in Software: A Practical Guide|Karl E.Wiegers|2001|Addison-Wesley Professional|
