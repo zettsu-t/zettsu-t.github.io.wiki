@@ -1430,6 +1430,96 @@ size_t lis(const std::vector<Num>& xs) {
 
 わかりやすい実装を他の方が[記事](https://ei1333.hateblo.jp/entry/2017/09/11/211011) にまとめている。
 
+### 遅延セグメント木
+
+#### 区間加算、区間和
+
+AWC 0014-E の解説を見た。
+
+```cpp
+struct Node {
+    Num value {0};
+    Num width {0};
+};
+
+using Op = Num;
+
+Node func_operate(Node a, Node b) {
+    const Node c {a.value + b.value, a.width + b.width};
+    return c;
+}
+
+Node func_unit() {
+    const Node node {0, 0};
+    return node;
+}
+
+Node func_map(Op a, Node b) {
+    const Node node {b.value + a * b.width, b.width};
+    return node;
+}
+
+Op func_compose(Op a, Op b) {
+    return a + b;
+}
+
+Op func_id() {
+    const Op op {0};
+    return op;
+}
+
+atcoder::lazy_segtree<
+    Node, func_operate, func_unit, Op, func_map, func_compose, func_id
+> tree(n);
+```
+
+#### 区間加算、区間和(二乗和)
+
+ABC 455-Fの他の方の実装を見た。
+
+```cpp
+struct Node {
+    ModInt size {0};
+    ModInt sum {0};
+    ModInt sqsum {0};
+};
+
+Node func_operate(Node a, Node b) {
+    const Node node {
+        a.size + b.size,
+        a.sum + b.sum,
+        a.sqsum + b.sqsum,
+    };
+    return node;
+}
+
+Node func_unit() {
+    const Node node;
+    return node;
+}
+
+Node func_map(ModInt f, Node a) {
+    const Node node {
+        a.size,
+        a.sum + a.size * f,
+        a.sqsum + 2 * f * a.sum + f * f * a.size,
+    };
+    return node;
+}
+
+ModInt func_compose(ModInt f, ModInt g) {
+    return f + g;
+}
+
+ModInt func_id() {
+    return 0;
+}
+
+atcoder::lazy_segtree<
+    Node, func_operate, func_unit, ModInt, func_map, func_compose, func_id
+> tree(n);
+```
+
 ## コーディングスタイル
 
 ### インクルード文

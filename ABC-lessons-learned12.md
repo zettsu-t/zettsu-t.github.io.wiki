@@ -403,7 +403,9 @@ Op func_id() {
     return op;
 }
 
-atcoder::lazy_segtree<Node, func_operate, func_unit, Op, func_map, func_compose, func_id> tree(n);
+atcoder::lazy_segtree<
+    Node, func_operate, func_unit, Op, func_map, func_compose, func_id
+> tree(n);
 const auto nd = tree.prod(l, r);
 tree.apply(l, r, v);
 ```
@@ -940,6 +942,8 @@ Union-find木で実装できると勘違いし、ポインタ実装に切り替�
 
 緊張のあまりついポインタで実装してしまったが、単に [番号を付け替える](https://atcoder.jp/contests/abc455/submissions/75276489) だけでもよい。個人的には、ポインタの方が分かりやすい。
 
+実は公式解説にある通り、Union-find木で実装できる。ただしクエリを [逆再生する](https://atcoder.jp/contests/abc455/submissions/75291279) 。他の山に付け替えたカードについては山は空なので0枚、そうでなければ他の山とunion-find木で結合したカード数である。
+
 ### ABC 455-E
 
 コードは[こちら](https://atcoder.jp/contests/abc455/submissions/75271375)
@@ -951,3 +955,52 @@ $G_{AB}$ の求め方を示す。 $A$ の出現回数と $B$ の出現回数の�
 $F$ の求め方を示す。 $A$ の出現回数と $B$ の出現回数の差を $A - B$ で表す。 $A$ の出現回数と $C$ の出現回数の差を $(N + 1)(A - C)$ で表す。つまり両者を足したものが、出現回数の差のシグネチャである。これを累積和で求め、上記と同じ要領で求める。Zobrist Hashing の要領である。公式解説は、ペア $(A - B, A - C)$ を使っているが、実質的には同じことをしている。
 
 実装をきれいにすると [こう](https://atcoder.jp/contests/abc455/submissions/75276759) なる。分かってしまえばそれほど複雑ではないが、実装力がなさ過ぎて締め切りギリギリになってしまった。
+
+### ABC 455-F
+
+コードは[こちら](https://atcoder.jp/contests/abc455/submissions/75290643)
+
+解説を見るまで全く分からなかった。他の方の実装を見た。
+
+```cpp
+struct Node {
+    ModInt size {0};
+    ModInt sum {0};
+    ModInt sqsum {0};
+};
+
+Node func_operate(Node a, Node b) {
+    const Node node {
+        a.size + b.size,
+        a.sum + b.sum,
+        a.sqsum + b.sqsum,
+    };
+    return node;
+}
+
+Node func_unit() {
+    const Node node;
+    return node;
+}
+
+Node func_map(ModInt f, Node a) {
+    const Node node {
+        a.size,
+        a.sum + a.size * f,
+        a.sqsum + 2 * f * a.sum + f * f * a.size,
+    };
+    return node;
+}
+
+ModInt func_compose(ModInt f, ModInt g) {
+    return f + g;
+}
+
+ModInt func_id() {
+    return 0;
+}
+
+atcoder::lazy_segtree<
+    Node, func_operate, func_unit, ModInt, func_map, func_compose, func_id
+> tree(n);
+```
