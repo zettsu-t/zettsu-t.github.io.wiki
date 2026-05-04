@@ -8,6 +8,7 @@
 |The Practice of Programming|Brian W.Kernighan and Rob Pike|1999|Addison-Wesley|
 |Programming Pearls 2nd Edition|Jon Bentley|1999|Addison-Wesley Professional|
 |Code That Fits in Your Head: Heuristics for Software Engineering|Mark Seemann|2021|Addison-Wesley Professional|
+|Beyond Legacy Code|David Scott Bernstein|2015|Pragmatic Bookshelf|
 |The UNIX Philosophy|Mike Gancarz|1994|Digital Press|
 |Hacker's Delight 2nd Edition|Henry S. Warren Jr.|2012|Addison-Wesley Professional|
 |Efficient Linux at the Command Line|Daniel J. Barrett|2022|O'Reilly Media|
