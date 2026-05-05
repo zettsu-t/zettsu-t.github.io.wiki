@@ -1608,3 +1608,9 @@ Gray code の発想だが、Gray code そのままだと上手くいかない。
 要素が1ならばそれを取るしか選択肢が無く、1より大きければ1余して相手に渡せば相手は1を取って自分のターンに戻る。ここから最適行動を導く。しかし実装方法が全く分からなかった。Backward induction で [解く](https://atcoder.jp/contests/arc218/submissions/75516582) ことができる。
 
 公式解説1を forward induction で実装すると [こう](https://atcoder.jp/contests/arc218/submissions/75516517) なる。
+
+### ARC 218-C
+
+コードは[こちら](https://atcoder.jp/contests/arc218/submissions/75532391)
+
+コンテストの翌々日に解説ACした。シフトというヒントが見えてしまったのでどのみち自力ACではないが、シフト + 交換1か所でも実装が分からなかった。交換したい数字を先頭に持ってくる方法だと上手くいかない。公式解説のように、バブルソートのアルゴリズムを、カーソルの代わりにシフトすると上手くいく。
