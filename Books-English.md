@@ -102,7 +102,7 @@
 |Working Effectively with Legacy Code|Michael C. Feathers|2004|Prentice Hall|
 |Peer Reviews in Software: A Practical Guide|Karl E.Wiegers|2001|Addison-Wesley Professional|
 |A Guide to the Project Management Body of Knowledge : Sixth Edition|Project Management Institute|2017|Project Management Institute|
-|Guide to the Software Engineering Body of Knowledge|Hironori Washizaki et al.|2025|IEEE Computer Society|
+|Guide to the Software Engineering Body of Knowledge v4.0a|Hironori Washizaki et al.|2025|IEEE Computer Society|
 |Making Software: What Really Works, and Why We Believe It|Andy Oram and Greg Wilson|2010|O'Reilly Media|
 
 ## Real software development
