@@ -669,12 +669,20 @@ ChangeTemperatureResult:
 
 ## 少しずつ前進する
 
+### Stepwise refinement
+
 最低限動くコードができたので、機能を追加したり、コードを改善したりしよう。主な流れは以下の通りである。
 
 1. どんな変更を加えるか決める
 2. Gitにブランチを作る
 3. 実装してテストする
 4. 上手くいったら、mainブランチにマージする。上手くいかなければ捨てる。
+
+Claude Codeに対する最初の指示として、今回はこういうことを実現したい、という目標を明確に示す。実現したいことを仕様に落とし込み、どう実装するかに細分化する。これをstepwise refinementと呼ぶ。
+
+ユーザから見てこういう機能が実現できるとうれしい、出力はこうなっているというユースケースを最初に決める。出力する内容をどこから持ってくるか、そのためにどんな入力が必要か、という仕様を次に考える。実装つまりどうやって実現するかという詳細は、さらに後で決める。
+
+テストと仕様を書いた経験が無いと、最初にClaude Codeに実装案を示して、これでやりたいことはできているか、と問いがちである。この方法は迂遠であり、変更を通じて実現したいことを達成するのが難しい。最初に目標を明確にして、そこからぶれないようにClaude Codeとの対話を進めるとよい。Claude Codeとの対話は、山頂を示して登り方を考えましょう、というのが基本である。手持ちの装備はこれだけど登れそうか、という対話だと上手くいかない。
 
 ### どんな変更を加えるか決める
 
@@ -841,12 +849,14 @@ Claude Codeを活用するには、ガードレールを上手く敷くことが
 
 ## 参考文献
 
-|書名|著者|発行年|出版社/リンク|
-|:---|:---|:---|:---|
+ソフトウェア開発について述べた書籍は多数あるので、本文書を理解するために最低限必要な書籍を列挙する。Guide to the Software Engineering Body of Knowledge (SWEBOK) を読むと、ソフトウェアを開発するには、単にコードを書くことと比べて10倍やることがあると分かる。
+
+|書名|著者|発行年月|出版社/リンク|
+|:---|:---|:-------|:------------|
 |システム構築の上流工程強化(要件定義・システム再構築・非機能要求グレード)関連情報|独立行政法人情報処理推進機構|-|[IPA](https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/index.html)|
 |ISO/IEC/IEEE 29148:2018|IEEE/ISO/IEC|-|[IEEE Xplore](https://ieeexplore.ieee.org/document/8559686)|
 |CPRE Foundation Level Syllabus|IREB|-|[IREB](https://www.ireb.org/)|
-|Guide to the Software Engineering Body of Knowledge v4.0a|Hironori Washizaki et al.|2025|[IEEE Computer Society](https://www.computer.org/education/bodies-of-knowledge/software-engineering)|
+|Guide to the Software Engineering Body of Knowledge v4.0a|Hironori Washizaki et al.|2025/09|[IEEE Computer Society](https://www.computer.org/education/bodies-of-knowledge/software-engineering)|
 |改訂2版 わかばちゃんと学ぶ Git使い方入門|湊川あい 著, DQNEO 監修|2021/06|C&R研究所|
 |マンガでわかるDocker|湊川あい 著|2018/04|[購入サイト](https://note.com/llminatoll/n/n4f419db0effc)|
 |Docker実践ガイド第2版|古賀政純 著|2019/02|インプレス|
@@ -854,6 +864,17 @@ Claude Codeを活用するには、ガードレールを上手く敷くことが
 |テスト駆動開発|Kent Beck 著/和田卓人 訳|2017/10|オーム社|
 |リファクタリング(第2版) 既存のコードを安全に改善する|Martin Fowler 著/児玉公信, 友野晶夫, 平澤章, 梅澤真史 訳|2019/12|オーム社|
 |実践Claude Code入門 現場で活用するためのAIコーディングの思考法|西見公宏，吉田真吾，大嶋勇樹 著|2025/12|技術評論社|
+
+以下は技術書典で購入した同人誌である。 Claude Code等のcoding agentを活用した体験談が載っている。Coding agentにソフトウェア開発を丸投げできないが、だとすればどこまで任せるべきかという示唆に富んでいる。
+
+|書名|著者/発行者|発行年月|
+|:---|:----------|:-------|
+|AI開発、雑にやると死ぬ|こぴぺたん 著|2026/04|
+|プロダクトが壊れるVibe-Coding|かっか 著|2026/04|
+|ハッキングを通じて学ぶ 実践的バイブコーディング手法|サイバー牛丼 発行|2025/12|
+|バイブコーディングの脆弱性 セキュリティを所有し、反脆弱な開発者になる|Kyohei Fukuda 著|2026/04|
+|技術書典とClaude Code|ひかる黄金わかめ帝国 著|2026/04|
+|ギャルがClaude Codeでカフェ探そうとして越境した話|桜庭仁愛 著|2026/04|
 
 ## 配布条件
 
