@@ -846,7 +846,7 @@ Claude Codeを活用するには、ガードレールを上手く敷くことが
 |システム構築の上流工程強化(要件定義・システム再構築・非機能要求グレード)関連情報|独立行政法人情報処理推進機構|-|[IPA](https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/index.html)|
 |ISO/IEC/IEEE 29148:2018|IEEE/ISO/IEC|-|[IEEE Xplore](https://ieeexplore.ieee.org/document/8559686)|
 |CPRE Foundation Level Syllabus|IREB|-|[IREB](https://www.ireb.org/)|
-|Guide to the Software Engineering Body of Knowledge v4.0a|Hironori Washizaki et al.|2025|IEEE Computer Society|
+|Guide to the Software Engineering Body of Knowledge v4.0a|Hironori Washizaki et al.|2025|[IEEE Computer Society](https://www.computer.org/education/bodies-of-knowledge/software-engineering)|
 |改訂2版 わかばちゃんと学ぶ Git使い方入門|湊川あい 著, DQNEO 監修|2021/06|C&R研究所|
 |マンガでわかるDocker|湊川あい 著|2018/04|[購入サイト](https://note.com/llminatoll/n/n4f419db0effc)|
 |Docker実践ガイド第2版|古賀政純 著|2019/02|インプレス|
