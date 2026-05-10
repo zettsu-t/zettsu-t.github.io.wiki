@@ -1047,3 +1047,31 @@ $DP[x]$ を、文字 $x$ で終わるような条件を満たす部分列の数�
 0-based indexing で考える。まず都市の到達可能性として、 $(U_i,V_i), (V_i,U_i)$ と自己ループ $(i,i)$ を持つ。曜日 $d$ に都市 $i$ という超頂点 $Nd + i$ を持つ。出発地が曜日 $i$ , 位置 $u$ , 到着地が曜日 $(i+1)modW$ , 位置 $v$ として、超頂点 $iN + u$ から $N((i+1)ModW) + v$ に枝を張る。これには同一都市に留まる場合を含む。
 
 このグラフをSCC分解する。ループ成分の長さが $W$ 以上かつ曜日0を含むものがあれば `Yes` 、そうでなければ `No` である。
+
+### ABC 457-A
+
+コードは[こちら](https://atcoder.jp/contests/abc457/submissions/75682807)
+
+問題文通り実装する。
+
+### ABC 457-B
+
+コードは[こちら](https://atcoder.jp/contests/abc457/submissions/75682929)
+
+### ABC 457-C
+
+コードは[こちら](https://atcoder.jp/contests/abc457/submissions/75682982)
+
+0-based indexing で考える。数列 $i$ を繰り返してできる数列の $L_i C_i$ である。これを $i=0..(N-1)$ について $K$ から順番に引いていく。
+
+$K \leq L_i C_i$ なら、 $i$ を1増やす。そうでなければ $P = K mod L_i$ として、 $A_{i,P}$ が答えである。
+
+### ABC 457-D
+
+コードは[こちら](https://atcoder.jp/contests/abc457/submissions/75683161)
+
+答え $X$ を決め打ちして二分探索すればいい。 $X$ に対して、総操作回数は非減少(広義単調増加)である。
+
+ある $A_i$ について、 $max(0, \lfloor (X-A_i)/i)$ 回だけ操作すればよいので、総操作回数が $K+1$ になるような $X$ について、 $X-1$ が答えである。
+
+`__int128` を使った場合、注意深く実装しないとオーバーフローする。全部 `boost::multiprecision::cpp_int` したら 1288 ms で [AC](https://atcoder.jp/contests/abc457/submissions/75683239) する。
