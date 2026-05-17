@@ -1098,3 +1098,39 @@ $K \leq L_i C_i$ なら、 $i$ を1増やす。そうでなければ $P = K mod 
 5. $C[L,R] = 0$ なら、 $[L,R1]$ の布と $[L1,R]$ の布を重ねる。詳細は下記。
 
 左端が $L$ で、 $L < R1 < R$ つまり右側にはみ出さない最も長い布を選ぶ。これは $U[L]$ に `std::set::lower_bound` を使うと求まる。右端が $R$ で、 $L < L1 < R$ つまり左にはみ出さない最も長い布を $V[R]$ から選ぶ。このような布を選ぶことができ、かつ長さが足りる $R1 - L + R - L1 \geq R - L$ なら答えは `Yes` である。そうでなければ答えは `No` である。
+
+### ABC 458-A
+
+A,B,C,D 4完までは早かった。その後が全く続かなかった。なぜか水パフォである。
+
+コードは[こちら](https://atcoder.jp/contests/abc458/submissions/75834810)
+
+2分を超えてしまった。最初の $N$ 文字を捨てて、残りを $|S| - N$ 文字にresizeする。実は `substr` だけで[解ける](https://atcoder.jp/contests/abc458/submissions/75895310)。
+
+### ABC 458-B
+
+コードは[こちら](https://atcoder.jp/contests/abc458/submissions/75841225)
+
+それぞれのマスについて、上下左右にマスがあるか数える。
+
+### ABC 458-C
+
+コードは[こちら](https://atcoder.jp/contests/abc458/submissions/75845423)
+
+それぞれの 'C' について、左右に伸ばせるだけ伸ばす。位置 $i$ について、 $1 + min(i-1, N-i)$ まで伸ばせる。
+
+### ABC 458-D
+
+コードは[こちら](https://atcoder.jp/contests/abc458/submissions/75858156)
+
+ライブラリを作っておくべきだったか。
+
+`std::multiset<Num>` で、小さい要素 $L$ 、大きい要素 $R$ を作る。 $0 \leq |L| - |R| \leq 1$ を維持するように要素数を調整し、 $L$ の最大要素が中央値なので返す。
+
+公式解説通り、 `std::priority_queue<Num>` を使う方が [高速](https://atcoder.jp/contests/abc458/submissions/75895520) で、イテレータ周りのややこしさに悩まされない。
+
+### ABC 458-E
+
+コードは[こちら](https://atcoder.jp/contests/abc458/submissions/75900699)
+
+2を仕切りにすればいいとは気が付いたが、その後の考察が全くできなかった。公式解説2にある通りである。
