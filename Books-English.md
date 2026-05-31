@@ -35,6 +35,7 @@
 |System Design Interview - An insider's guide|Alex Xu|2020|Independently published|
 |Acing the System Design Interview|Zhiyong Tan|2024|Manning|
 |Site Reliability Engineering|Niall Richard Murphy, Betsy Beyer, Chris Jones, and Jennifer Petoff|2016|O'Reilly Media|
+|Ansible: Up and Running, 3rd Edition|Bas Meijer, Lorin Hochstein, and René Moser|2022|O'Reilly Media|
 |Cloud Native Architectures: Design high-availability and cost-effective applications for the cloud|Tom Laszewski, Kamal Arora, Erik Farr, Piyum Zonooz|2018|Packt|
 |Learning Domain-Driven Design|Vlad Khononov|2021|O'Reilly Media|
 |The Design of Web APIs|Arnaud Lauret|2019|Manning|
