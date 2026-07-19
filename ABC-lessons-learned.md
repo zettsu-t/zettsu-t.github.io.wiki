@@ -1046,6 +1046,40 @@ Numeric ternary_search(Numeric lower, Numeric upper, Func func) {
 }
 ```
 
+```cpp
+namespace {
+    using Num = long long int;
+    using FuncResult = long long int;
+    using Func = FuncResult(&)(Num);
+    using SearchResult = std::pair<FuncResult,Num>;
+}
+
+SearchResult ternary_search(Num lower, Num upper, Func func) {
+    Num left {lower};
+    Num right {upper};
+
+    while(std::abs(left - right) > 3) {
+        const Num midleft = (left * 2 + right) / 3;
+        const Num midright = (left + right * 2) / 3;
+        const auto value_midleft = func(midleft);
+        const auto value_midright = func(midright);
+
+        if (value_midleft > value_midright) {
+            left = midleft;
+        } else {
+            right = midright;
+        }
+    }
+
+    std::vector<SearchResult> ps;
+    for(Num i{left}; i<=right; ++i) {
+        ps.emplace_back(func(i), i);
+    }
+
+    return *std::ranges::min_element(ps);
+}
+```
+
 ### 尺取り法
 
 229-Dの一部である。ほぼ公式解説の実装そのままである。Rightをできるだけ伸ばし、rightが伸びきったらleftを伸ばしていく。
