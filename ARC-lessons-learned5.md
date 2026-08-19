@@ -211,11 +211,91 @@ $A,B$ を0-based indexing に読み直す。 $A_i$ について、値の多重�
 
 コンテスト中は9 WAsが取れずACできなかった。後日自力ACした。
 
-文字列 $S$ が長さ $W$ で 周期 $C$ の文字列 $X$ を持つとする。周期は整数で $N = CK$ である。このような周期があったとして、最短文字列長 $W$ に対して $C,X$ が答えである。 $X$ は100万文字を超えない範囲で $X$ を繰り返したものを $L,X$ として答える。
+文字列 $S$ が、長さ $W$ で 周期 $C$ の文字列 $X$ からなるとする。言い換えると、 $S$ は $X$ を $C$ 回繰り返した文字列である。このような周期があったとして、最短文字列長 $W$ (あるいは最長周期 $C$) に対して $K=C$ が答えである。100万文字を超えない範囲で $X$ を繰り返した文字列 $T$ について $L=|T|,X=T$ として答える。
 
-コンテスト中になんとなくこれであっていると思ったら、なんとこれで正解だった。最長文字列長ではなく最短文字列長だった。この発想がコンテスト中にできなかった。文字列を生成して実験すると反例が見つからない。 $S$ を繰り返して100万字にして構わないと思ったし、それで正解だった。
+コンテスト中になんとなくこれであっていると思ったら、なんとこれで正解だった。最長文字列長(最短周期)ではなく最短文字列長(最長周期)だった。この発想がコンテスト中にできなかった。 $S$ を繰り返して100万字にして構わないと思ったし、それで正解だった。
 
 例外扱いを先に作っておく必要がある。ある文字 $d$ が1回しか出現しないなら、 $d$ 一文字からなる文字列が答であり、 $K=1, L=1, X=d$ である。 $S$ が $d$ のみからなるなら、 $K=N, L=S$ , $X$ は $S$ を100万文字を超えない範囲で繰り返した文字列である。これは文字列長1の周期に含めて [構わない](https://atcoder.jp/contests/arc227/submissions/78528604) 。
+
+文字列を生成して実験すると反例が見つからない。このような実験をコンテストに書けないとこの問題は獲れない。
+
+```cpp
+void exec(const std::string& vs, std::ostream& os) {
+    const auto size = vs.size();
+    auto ts = vs;
+    std::copy(vs.begin(), vs.end(), std::back_inserter(ts));
+
+    size_t cursor {0};
+    size_t ans {size};
+    std::vector<size_t> ps(size, 1);
+    const auto limit = size * size * 2;
+
+    for(size_t loop{0}; (ans > 1) && (loop < limit); ++loop) {
+        const auto p = ts.at(cursor);
+        std::vector<size_t> qs(size, 0);
+
+        for(size_t from {0}; from<size; ++from) {
+            for(size_t to {from+1}; to<size*2; ++to) {
+                if (ts.at(to) == p) {
+                    qs.at(to % size) += ps.at(from);
+                    break;
+                }
+            }
+        }
+
+        size_t cnt {0};
+        for(const auto& x : qs) {
+            cnt += (x > 0);
+        }
+
+        cursor = (cursor + 1) % size;
+        ans = cnt;
+        std::swap(ps, qs);
+    }
+
+    if (ans > 1) {
+        os << ans << ": " << vs << "\n";
+    }
+}
+
+void solve(const std::string& vs, std::mt19937& engine, std::ostream& os) {
+#if 1
+    for(Num i{0}; i<200; ++i) {
+        auto ts = vs;
+        std::shuffle(ts.begin(), ts.end(), engine);
+        exec(ts, os);
+    }
+#endif
+
+#if 1
+    auto ts = vs;
+    do {
+       exec(ts, os);
+    } while(std::next_permutation(ts.begin(), ts.end()));
+#endif
+}
+
+void find_cases(std::ostream& os) {
+    std::random_device seed_gen;
+    std::uint32_t seed = seed_gen();
+    std::mt19937 engine(seed);
+
+    for(Num a{3}; a<=5; ++a) {
+        const std::string va(a, 'a');
+        for(Num b{a}; b<=5; ++b) {
+            const std::string vb(b, 'b');
+            for(Num c{b}; c<=6; ++c) {
+                const std::string vc(c, 'c');
+                std::string ts;
+                std::copy(va.begin(), va.end(), std::back_inserter(ts));
+                std::copy(vb.begin(), vb.end(), std::back_inserter(ts));
+                std::copy(vc.begin(), vc.end(), std::back_inserter(ts));
+                solve(ts, engine, os);
+            }
+        }
+    }
+}
+```
 
 ## 棚卸し
 
