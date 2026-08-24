@@ -1941,7 +1941,7 @@ std::string concat(std::vector<std::string>& ss) {
 
 コードは[こちら](https://atcoder.jp/contests/abc472/submissions/78598895)
 
-$A$ を全部セグメント木に載せる。おやつを食べなかった日 $i$ について、　$A_i = 0$ とする。
+$A$ を全部セグメント木に載せる。おやつを食べなかった日 $i$ について、 $A_i = 0$ とする。
 
 ### ABC 472-D
 
