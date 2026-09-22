@@ -90,6 +90,7 @@
 
 |Title|Author(s)|Year|Publisher|
 |:---|:---|:---|:---|
+|Fundamentals of Software Engineering|Nathaniel Schutta and Dan Vega|2025|O'Reilly Media|
 |Learning UML 2.0: A Pragmatic Introduction to UML|Russ Miles and Kim Hamilton|2006|O'Reilly Media|
 |Design Patterns: Elements of Reusable Object-Oriented Software|Erich Gamma, Ralph Johnson, Richard Helm, and John Vlissides|1994|Addison-Wesley Professional|
 |The Pragmatic Programmer: From Journeyman to Master|Andrew Hunt and David Thomas|1999|Addison-Wesley Professional|
