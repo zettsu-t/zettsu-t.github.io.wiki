@@ -163,6 +163,7 @@
 |ゆとりの法則 誰も書かなかったプロジェクト管理の誤解|Tom DeMarco 著/伊豆原弓 訳|2001/11|日経BP社|
 |デスマーチ 第2版 ソフトウエア開発プロジェクトはなぜ混乱するのか|Edward Yourdon 著/松原友夫, 山浦恒央 訳|2006/05|日経BP社|
 |アドレナリンジャンキー プロジェクトの現在と未来を映す86パターン|Tom DeMarco, Peter Hruschka, Tim Lister, Steve McMenamin, James Robertson, Suzanne Robertson 著/伊豆原弓 訳|2009/10|日経BP社|
+|シニアエンジニアリングリーダーのしごと 組織を導き、育てる力を磨く|James Stanier 著/風間勇志, 高口太朗 訳|2026/05|オライリー・ジャパン|
 |人月の神話 新装版|Frederick P. Brooks Jr. 著/滝沢徹, 牧野祐子, 富澤昇 訳|2014/04|丸善出版|
 |新装版 アンチパターン ソフトウェア危篤患者の救出|William J. Brown, Raphael C. Malveau, Hays W. "Skip" McCormick III, Thomas J. Mowbray 著/岩谷宏 訳|2002/07|ソフトバンククリエイティブ|
 |闘うプログラマー 新装版|G. Pascal Zachary 著/ 山岡洋一 訳|2009/07|日経BP社|

@@ -117,6 +117,7 @@
 |Slack: Getting Past Burnout, Busywork, and the Myth of Total Efficiency|Tom Demarco|2001|Broadway|
 |Death March 2nd Edition|Edward Yourdon|2003|Prentice Hall|
 |Adrenaline Junkies and Template Zombies: Understanding Patterns of Project Behavior|Tom DeMarco, Peter Hruschka, Tim Lister, Steve McMenamin, James Robertson, and Suzanne Robertson|2008|Dorset House|
+|Become a Great Engineering Leader Build Effective Skills to Lead and Grow|James Stanier|2024|Pragmatic Bookshelf|
 |The Mythical Man-Month: Essays on Software Engineering  Anniversary Edition|Frederick P. Brooks Jr.|1995|Addison-Wesley Professional|
 |Your Code as a Crime Scene, Second Edition|Adam Tornhill|2024|Pragmatic Bookshelf|
 |Learning Systems Thinking|Diana Montalion|2024|O'Reilly Media|
